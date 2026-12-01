@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       tarea:
-        description: "episodio | respuestas | historia"
+        description: "episodio | respuestas | historia | ensayo"
         default: "episodio"
 permissions:
   contents: write
@@ -67,7 +67,7 @@ jobs:
           pip install -q -r requisitos_nube.txt
 
       - name: Modelos de voz (caché, solo se descargan la primera vez)
-        if: steps.que.outputs.tarea == 'episodio'
+        if: steps.que.outputs.tarea == 'episodio' || steps.que.outputs.tarea == 'ensayo'
         uses: actions/cache@v4
         with:
           path: |
@@ -75,9 +75,21 @@ jobs:
             voz_humana/whisper_small
           key: modelos-voz-v1
 
-      - name: Episodio del día
-        if: steps.que.outputs.tarea == 'episodio'
+      - name: Episodio del día (solo si la nube ya publica: existe el archivo NUBE_EPISODIOS)
+        if: steps.que.outputs.tarea == 'episodio' && hashFiles('NUBE_EPISODIOS') != ''
         run: python motor/piloto.py
+
+      - name: Ensayo (monta el siguiente episodio sin publicar nada)
+        if: steps.que.outputs.tarea == 'ensayo'
+        run: python motor/piloto.py --ensayo --ya
+
+      - name: Guardar el vídeo del ensayo para revisarlo
+        if: steps.que.outputs.tarea == 'ensayo'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ensayo
+          path: salida/**/*.mp4
+          retention-days: 3
 
       - name: Responder comentarios
         if: steps.que.outputs.tarea == 'respuestas'
