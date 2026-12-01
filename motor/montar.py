@@ -189,9 +189,18 @@ def voces(g, trabajo):
         (crudo / "pendientes.json").write_text(json.dumps(faltan, ensure_ascii=False), encoding="utf-8")
         if humana:
             log(f"Voz: generando {len(faltan)} frases con Chatterbox (voz humana; ~25 s por cada segundo de voz)…")
-            subprocess.run([str(PY_HUMANA), str(VOZ_HUMANA / "voz_humana.py"), str(crudo / "pendientes.json"), str(crudo),
-                            "--rehacer"], check=True, stderr=subprocess.DEVNULL,
-                           env={**os.environ, "HF_HUB_OFFLINE": "1", "PYTHONIOENCODING": "utf-8"})
+            # sin internet solo si los modelos ya están descargados (en la nube, la primera vez hay que bajarlos)
+            hub = Path(os.environ.get("HF_HOME", VOZ_HUMANA / "hf")) / "hub"
+            offline = "1" if hub.exists() and any(hub.glob("models--ResembleAI*")) else "0"
+            errores = crudo / "voz_errores.txt"
+            with errores.open("w", encoding="utf-8") as fe:
+                r = subprocess.run([str(PY_HUMANA), str(VOZ_HUMANA / "voz_humana.py"), str(crudo / "pendientes.json"),
+                                    str(crudo), "--rehacer"], stderr=fe,
+                                   env={**os.environ, "HF_HUB_OFFLINE": offline, "PYTHONIOENCODING": "utf-8"})
+            if r.returncode != 0:
+                cola = "\n".join(l for l in errores.read_text(encoding="utf-8", errors="replace").splitlines()
+                                 if "Sampling" not in l)[-1500:]
+                raise SystemExit(f"la voz falló:\n{cola}")
         else:
             log(f"Voz: generando {len(faltan)} frases con MeloTTS (la carga del modelo tarda ~2 min)…")
             subprocess.run([str(PY_VOZ), str(AQUI / "voz.py"), str(crudo / "pendientes.json"), str(crudo), "--rehacer"],
