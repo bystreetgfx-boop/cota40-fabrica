@@ -103,6 +103,42 @@ def mejor_comentario(db, cfg, n):
     return {"autor": autor[:30], "texto": c["texto"].strip().replace("\n", " ")}
 
 
+def especial(arbol, ultimo, n):
+    """Episodio de emergencia hecho solo con lo que ya existe: repaso de lo votado + la misma pregunta otra vez."""
+    previo = leer(GUION / f"{ultimo['guion']}.json", {})
+    planos = [p for p in previo.get("planos", []) if p.get("imagen") != "tarjetas"]
+    tarjetas = next((p for p in previo.get("planos", []) if p.get("imagen") == "tarjetas"), None)
+    historia = leer(HISTORIA, [])
+    resumen = " ".join(" ".join((h.get("narracion") or "").replace("*", "").split()[:22]) for h in historia[-1:])
+    resumen = " ".join(w for w in resumen.split() if not any(c.isdigit() for c in w))   # sin números para la voz
+    resumen = resumen or "una alerta, una puerta y una decisión"
+    textos = ["Esta noche el búnker no ha dejado salir a *nadie*.",
+              f"Recuerda lo que pasó: {resumen}",
+              "Lo que decidisteis sigue *pesando*. Y abajo, algo espera vuestra respuesta.",
+              "La votación sigue *abierta*. Elegid bien: mañana no habrá vuelta atrás."]
+    nuevos = []
+    for k, (p, t) in enumerate(zip((planos * 4)[:4], textos)):
+        q = {key: p[key] for key in ("imagen", "camara", "compone") if key in p}
+        q.update({"id": f"s{k + 1}", "voces": [{"id": f"s{k + 1}", "tipo": "narrador", "texto": t}], "voz_en": 0.1, "pausa": 0.25})
+        if k == 0:
+            q["sonidos"] = [{"s": "golpe_metal", "en": 0.0, "vol": 0.8}]
+        nuevos.append(q)
+    if tarjetas:
+        nuevos.append(tarjetas)
+    id_e = f"especial_ep{n:02d}"
+    g = {"_ayuda": "Episodio especial automático (no había guion).", "serie": previo.get("serie", "COTA −40"),
+         "duracion_max": 55, "gancho": "Especial: la votación sigue abierta",
+         "titulo": f"COTA -40 · Especial: la votación sigue abierta", "votos": previo.get("votos", {}),
+         "publicacion": {"texto": (previo.get("publicacion", {}).get("texto", "") +
+                                   "\n\n⚠️ Especial: repetimos la votación. Comenta A o B 👇"),
+                         "comentario_fijado": "🗳️ Votación abierta otra vez. ¿A o B?"},
+         "portada": {"plano": "s1", "texto": "VOTACIÓN ABIERTA"}, "planos": nuevos}
+    escribir(GUION / f"{id_e}.json", g)
+    arbol["episodios"][id_e] = dict(arbol["episodios"].get(ultimo["guion"], {}), escrito_por="especial")
+    escribir(GUION / "arbol.json", arbol)
+    return id_e
+
+
 def opcion_ganadora(ultimo, gana):
     historia = leer(HISTORIA, [])
     h = next((x for x in reversed(historia) if x["ep"] == ultimo["ep"]), {})
@@ -303,8 +339,14 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
             escribir(GUION / "arbol.json", arbol)
             publicar.telegram(cfg, f"✍️ COTA −40: la IA local ha escrito el EP {n} («{nuevo.get('gancho', '')}»). "
                                    f"Lo monto y te lo mando para que lo apruebes.")
+    if (not siguiente or not (GUION / f"{siguiente}.json").exists()) and ultimo:
+        # ÚLTIMO RECURSO (nunca se queda un día sin episodio): «especial» que repasa lo decidido y repite la
+        # votación; el árbol vuelve a apuntar al guion que faltaba, así que mañana se intenta escribir otra vez
+        log(f"no hay guion para «{siguiente}»: monto un episodio ESPECIAL y repito la votación")
+        siguiente = especial(arbol, ultimo, n)
+        camino = None
     if not siguiente or not (GUION / f"{siguiente}.json").exists():
-        aviso = f"☢️ COTA −40: no hay guion para «{siguiente}» y la IA local no ha podido escribirlo. El piloto se para."
+        aviso = f"☢️ COTA −40: no hay guion para «{siguiente}». El piloto se para."
         log(aviso)
         publicar.telegram(cfg, aviso)
         escribir(ESTADO, estado)

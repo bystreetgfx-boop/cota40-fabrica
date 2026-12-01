@@ -7,6 +7,7 @@ name: COTA-40
 on:
   schedule:
     - cron: "45 20 * * *"
+    - cron: "0 22 * * *"
     - cron: "15 */2 * * *"
     - cron: "0 19 * * *"
   workflow_dispatch:
@@ -30,6 +31,7 @@ jobs:
       HF_HOME: ${{ github.workspace }}/voz_humana/hf
       PY_VOZ: python
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ESCRITOR_MODELO: qwen2.5:7b
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +42,7 @@ jobs:
           T="${{ github.event.inputs.tarea }}"
           if [ -z "$T" ]; then
             case "${{ github.event.schedule }}" in
-              "45 20 * * *") T=episodio ;;
+              "45 20 * * *"|"0 22 * * *") T=episodio ;;
               "0 19 * * *") T=historia ;;
               *) T=respuestas ;;
             esac
@@ -75,6 +77,15 @@ jobs:
             voz_humana/hf
             voz_humana/whisper_small
           key: modelos-voz-v1
+
+      - name: IA local de reserva (Ollama, por si Gemini está saturado)
+        if: steps.que.outputs.tarea == 'episodio' && hashFiles('NUBE_EPISODIOS') != ''
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
+          (OLLAMA_KEEP_ALIVE=0 ollama serve > /tmp/ollama.log 2>&1 &) ; sleep 5
+          ollama pull qwen2.5:7b > /dev/null 2>&1 || ollama pull qwen2.5:3b > /dev/null 2>&1
+          ollama list
 
       - name: "Episodio del día (solo si existe el archivo NUBE_EPISODIOS)"
         if: steps.que.outputs.tarea == 'episodio' && hashFiles('NUBE_EPISODIOS') != ''

@@ -93,7 +93,7 @@ def _ollama(cfg, mensajes):
     ia = cfg.get("escritor", {})
     url = ia.get("url", "http://localhost:11434").rstrip("/")
     r = pedir(f"{url}/api/chat", "POST", intentos=1, espera=1800, json_body={  # en CPU tarda varios minutos
-        "model": ia.get("modelo", "qwen2.5:7b"), "messages": mensajes, "stream": False, "format": "json",
+        "model": __import__("os").environ.get("ESCRITOR_MODELO") or ia.get("modelo", "qwen2.5:7b"), "messages": mensajes, "stream": False, "format": "json",
         "options": {"temperature": ia.get("temperatura", 0.8), "num_ctx": 6144, "num_predict": 1400, "num_gpu": 0}})
     return r.get("message", {}).get("content", "")
 
