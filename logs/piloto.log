@@ -29,3 +29,16 @@ subprocess.CalledProcessError: Command '['F:\\BUNKER_IA\\voz_humana\\env\\Script
 2026-12-01 00:35 APROBADO por ti: EP 1
 2026-12-01 00:37 EP 1 publicado · auto: ['youtube'] · a mano: ['instagram', 'tiktok'] · errores: ['instagram: Instagram no aceptó el archivo (400): {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}']
 2026-12-01 12:00 === vuelta del piloto ===
+2026-12-01 18:09 === vuelta del piloto ===
+2026-12-01 18:09 ERROR
+Traceback (most recent call last):
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/piloto.py", line 447, in <module>
+    vuelta(ya="--ya" in sys.argv, ensayo="--ensayo" in sys.argv, escribir_ia="--escribir" in sys.argv)
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/piloto.py", line 238, in vuelta
+    analista.ejecutar()                                   # métricas y comentarios al día
+    ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/analista/analista.py", line 32, in ejecutar
+    for nombre, fn in [("YouTube", fuentes.youtube), ("Instagram", fuentes.instagram),
+                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'fuentes' has no attribute 'youtube'
+
