@@ -7,6 +7,18 @@
       "vistas": 1008,
       "comentarios": 25,
       "retencion": null,
+      "votos": {
+        "A": 8,
+        "B": 4
+      }
+    },
+    "2": {
+      "hora": 0,
+      "duracion": 41.5,
+      "guion": "ms01_p2a",
+      "vistas": 2,
+      "comentarios": 0,
+      "retencion": null,
       "votos": null
     }
   },
