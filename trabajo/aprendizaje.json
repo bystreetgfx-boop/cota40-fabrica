@@ -1,5 +1,15 @@
 {
-  "episodios": {},
+  "episodios": {
+    "1": {
+      "hora": 0,
+      "duracion": 52.8,
+      "guion": "ms01_p1",
+      "vistas": 982,
+      "comentarios": 23,
+      "retencion": null,
+      "votos": null
+    }
+  },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0

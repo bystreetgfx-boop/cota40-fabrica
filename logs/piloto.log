@@ -55,3 +55,30 @@ Traceback (most recent call last):
                                    ^^^^^^^^^^^^^^^
 AttributeError: module 'fuentes' has no attribute 'youtube'
 
+2026-12-01 18:14 === vuelta del piloto ===
+2026-12-01 18:14 EP 1: A=7 B=4 → gana A → ms01_p2a
+2026-12-01 18:14 montando EP 2 (ms01_p2a)…
+2026-12-01 18:14 ERROR
+Traceback (most recent call last):
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/piloto.py", line 447, in <module>
+    vuelta(ya="--ya" in sys.argv, ensayo="--ensayo" in sys.argv, escribir_ia="--escribir" in sys.argv)
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/piloto.py", line 317, in vuelta
+    video = montar_seguro(ruta)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/piloto.py", line 194, in montar_seguro
+    return montar.montar(str(ruta))
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/montar.py", line 549, in montar
+    audio = voces(g, trabajo)
+            ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/montar.py", line 196, in voces
+    subprocess.run([str(PY_VOZ), str(AQUI / "voz.py"), str(crudo / "pendientes.json"), str(crudo), "--rehacer"],
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'F:\\PZF_MEDIA\\04_MODELOS\\voz_personal\\env\\Scripts\\python.exe'
+
