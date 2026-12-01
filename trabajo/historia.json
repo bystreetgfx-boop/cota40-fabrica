@@ -8,6 +8,16 @@
       "A": "Abres a Dani",
       "B": "Dejas que se selle"
     },
-    "eligieron": "A (Abres a Dani) con 7 votos A y 4 votos B"
+    "eligieron": "A (Abres a Dani) con 8 votos A y 4 votos B"
+  },
+  {
+    "ep": 2,
+    "guion": "ms01_p2a",
+    "resumen": "",
+    "narracion": "Abres. Dani entra cubierto de ceniza. La puerta se sella detrás. Ramiro pasa un contador Geiger por todos. Nada. Hasta que llega a Dani. Cuatro: lo que entra después del minuto treinta y nueve, no se queda. Esa noche le oyes contar. Uno, dos, tres, cuatro… cinco. Por la mañana faltan cinco litros. Y Dani tiene los labios mojados. Ramiro coge la palanca. Lucía se pone en medio. Todos te miran a ti.",
+    "opciones": {
+      "A": "Echas a Dani fuera",
+      "B": "Lo encierras en la sala de filtros"
+    }
   }
 ]

@@ -14,7 +14,30 @@
         "tiktok"
       ],
       "sello": null,
-      "eco": null
+      "eco": null,
+      "votos_recibidos": {
+        "A": 8,
+        "B": 4
+      }
+    },
+    {
+      "ep": 2,
+      "guion": "ms01_p2a",
+      "fecha": "2026-12-02T00:36",
+      "hora": 0,
+      "duracion": 41.5,
+      "ids": {
+        "instagram": "17999077361868202",
+        "youtube": "NueuuCZmR-s"
+      },
+      "a_mano": [
+        "tiktok"
+      ],
+      "sello": "EL 67 %\nABRISTEIS",
+      "eco": {
+        "autor": "@r.a.u.k.y.22",
+        "texto": "La a al mil por mil familia es familia"
+      }
     }
   ]
 }

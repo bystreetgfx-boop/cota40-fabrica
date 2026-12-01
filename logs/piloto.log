@@ -108,3 +108,8 @@ subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x6
 2026-12-01 18:26 EP 1: A=7 B=4 → gana A → ms01_p2a
 2026-12-01 18:26 montando EP 2 (ms01_p2a)…
 2026-12-01 18:32 ENSAYO: EP 2 montado en /home/runner/work/cota40-fabrica/cota40-fabrica/salida/ep02_ms01_p2a/ep02_ms01_p2a.mp4; no se publica
+2026-12-01 23:20 === vuelta del piloto ===
+2026-12-01 23:23 EP 1: A=8 B=4 → gana A → ms01_p2a
+2026-12-01 23:23 montando EP 2 (ms01_p2a)…
+2026-12-01 23:31 listo; espero a las 00:35 para publicar
+2026-12-02 00:36 EP 2 publicado · auto: ['instagram', 'youtube'] · a mano: ['tiktok']
