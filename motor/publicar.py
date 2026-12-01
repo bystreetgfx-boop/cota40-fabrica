@@ -109,7 +109,11 @@ def facebook(cfg, video, texto):
         raise ErrorAPI("falta facebook.page_id en config.json")
     v = c.get("version", "v25.0")
     base_tok = c.get("token") if rellenado(c.get("token")) else cfg["instagram"]["token"]
-    tok = pedir(f"https://graph.facebook.com/{v}/{pagina}", params={"fields": "access_token", "access_token": base_tok})["access_token"]
+    try:                                   # facebook.token ya es token de página; si no, se saca de él
+        tok = pedir(f"https://graph.facebook.com/{v}/{pagina}", params={"fields": "access_token",
+                                                                         "access_token": base_tok}).get("access_token") or base_tok
+    except ErrorAPI:
+        tok = base_tok
     ini = pedir(f"https://graph.facebook.com/{v}/{pagina}/video_reels", "POST",
                 form={"upload_phase": "start", "access_token": tok})
     estado, cuerpo, _ = _put_binario("rupload.facebook.com", f"/video-upload/{v}/{ini['video_id']}",
