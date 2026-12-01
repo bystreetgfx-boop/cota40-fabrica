@@ -83,7 +83,7 @@ class Lienzo:
 
     def texto(self, x, y, txt, tam=0.05, tono=0.0, centrado=True):
         """Letras grabadas en la escena (por ejemplo, «COTA −40» en la trampilla). tam en fracción del ancho."""
-        from fuentes import letra
+        from tipografia import letra
         f = letra(max(8, int(tam * self.w)))
         txt = txt.replace("\u2212", "\u2013")
         caja = self.dt.textbbox((0, 0), txt, font=f)

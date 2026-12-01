@@ -19,7 +19,7 @@ sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(RAIZ / "analista"))
 
 EPISODIOS_POR_TEMPORADA = 15
-from fuentes import ruta_ffmpeg  # noqa: E402
+from tipografia import ruta_ffmpeg  # noqa: E402
 FUENTE = ruta_ffmpeg()
 PAPEL, TINTA, VERDE = "0xECE4CF", "0x141210", "0xB6FF3B"
 ESTADO = RAIZ / "trabajo" / "piloto_estado.json"

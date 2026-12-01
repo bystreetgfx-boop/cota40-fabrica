@@ -17,7 +17,7 @@ C_PAPEL, C_TINTA, C_VERDE = tuple(int(v) for v in PAPEL), tuple(int(v) for v in 
 
 
 def fuente(tam, estilo=b"Bold Condensed"):
-    from fuentes import letra
+    from tipografia import letra
     return letra(tam, estilo)
 
 

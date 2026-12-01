@@ -18,7 +18,7 @@ PAYPAL = "paypal.me/shatterprince"
 
 
 def letra(t, estilo=b"Bold Condensed"):
-    from fuentes import letra as _l
+    from tipografia import letra as _l
     return _l(t, estilo)
 
 
