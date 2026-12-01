@@ -45,11 +45,17 @@ def main():
         "client_id": app, "client_secret": secreto, "redirect_uri": REDIR, "code": codigo["c"]})["access_token"]
     largo = pedir(f"https://graph.facebook.com/{V}/oauth/access_token", params={
         "grant_type": "fb_exchange_token", "client_id": app, "client_secret": secreto, "fb_exchange_token": corto})["access_token"]
-    pg = pedir(f"https://graph.facebook.com/{V}/{pagina}", params={"fields": "name,access_token", "access_token": largo})
+    pg = pedir(f"https://graph.facebook.com/{V}/{pagina}", params={"fields": "name,access_token,instagram_business_account",
+                                                                    "access_token": largo})
+    print("Instagram de la página:", pg.get("instagram_business_account"))
     cfg = cargar_config()
     cfg["facebook"]["token"] = pg["access_token"]
     cfg["facebook"]["_ayuda"] = "Token de la página COTA -40 (sacado de un token largo de usuario: no caduca)."
     cfg["publicar"]["facebook"] = "auto"
+    ig = (pg.get("instagram_business_account") or {}).get("id")
+    if ig == str(cfg["instagram"]["ig_user_id"]):       # el token de página también publica en Instagram
+        cfg["instagram"]["token"] = pg["access_token"]
+        print("Instagram también actualizado.")
     guardar_config(cfg)
     print("PÁGINA CONECTADA:", pg.get("name"))
 
