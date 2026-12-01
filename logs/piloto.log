@@ -1,0 +1,31 @@
+2026-11-29 12:00 === vuelta del piloto ===
+2026-11-29 12:00 piloto apagado (config.json → publicar → activo: false). Enciéndelo cuando las cuentas estén listas.
+2026-11-30 12:00 === vuelta del piloto ===
+2026-11-30 12:00 piloto apagado (config.json → publicar → activo: false). Enciéndelo cuando las cuentas estén listas.
+2026-11-30 23:12 === vuelta del piloto ===
+2026-11-30 23:26 montando EP 1 (ms01_p1)…
+2026-12-01 00:08 === vuelta del piloto ===
+2026-12-01 00:09 montando EP 1 (ms01_p1)…
+2026-12-01 00:12 ERROR
+Traceback (most recent call last):
+  File "F:\BUNKER_IA\motor\piloto.py", line 400, in <module>
+    vuelta(ya="--ya" in sys.argv, ensayo="--ensayo" in sys.argv, escribir_ia="--escribir" in sys.argv)
+  File "F:\BUNKER_IA\motor\piloto.py", line 294, in vuelta
+    video = montar_seguro(ruta)
+            ^^^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\piloto.py", line 194, in montar_seguro
+    return montar.montar(str(ruta))
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\montar.py", line 517, in montar
+    audio = voces(g, trabajo)
+            ^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\montar.py", line 189, in voces
+    subprocess.run([str(PY_HUMANA), str(VOZ_HUMANA / "voz_humana.py"), str(crudo / "pendientes.json"), str(crudo),
+  File "C:\Users\unlimitedwifi\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['F:\\BUNKER_IA\\voz_humana\\env\\Scripts\\python.exe', 'F:\\BUNKER_IA\\voz_humana\\voz_humana.py', 'F:\\BUNKER_IA\\trabajo\\ep01_ms01_p1\\voz_cruda\\pendientes.json', 'F:\\BUNKER_IA\\trabajo\\ep01_ms01_p1\\voz_cruda', '--rehacer']' returned non-zero exit status 3221225477.
+
+2026-12-01 00:34 EP 1 montado en F:\BUNKER_IA\salida\ep01_ms01_p1\ep01_ms01_p1.mp4. Esperando aprobación (--aprobar / --descartar)
+2026-12-01 00:35 APROBADO por ti: EP 1
+2026-12-01 00:37 EP 1 publicado · auto: ['youtube'] · a mano: ['instagram', 'tiktok'] · errores: ['instagram: Instagram no aceptó el archivo (400): {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}']
+2026-12-01 12:00 === vuelta del piloto ===

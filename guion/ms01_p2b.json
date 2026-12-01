@@ -1,0 +1,53 @@
+{
+  "_ayuda": "EP 2 si en el EP 1 ganó B (dejaste que se sellara).",
+  "serie": "COTA −40", "miniserie": "LA ALARMA", "parte": 2, "duracion_max": 60, "velocidad_voz": 1.0,
+  "gancho": "No le abriste… y sonó un teléfono muerto desde 1986",
+  "titulo": "COTA -40 · EP 2 · No le abriste… y sonó un teléfono muerto desde 1986",
+  "votos": {"A": ["tapar", "tapa", "tapad", "rejilla", "taparla"], "B": ["bajar", "baja", "bajad", "tunel", "linterna"]},
+  "publicacion": {
+    "texto": "No le abriste… y a las cinco sonó un teléfono que lleva 40 años muerto 📞\nA = Tapas la rejilla  ·  B = Bajas al túnel con la linterna\nComenta A o B 👇 Lo más votado decide el final de LA ALARMA.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ Votos abiertos 24 h. ¿Quién llamaba de verdad? 👀"
+  },
+  "portada": {"plano": "06", "texto": "¿ADÓNDE LLEVA?"},
+  "planos": [
+    {"id": "01", "imagen": "puerta_dentro", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 4",
+     "camara": {"zoom": [1.0, 1.2], "centro": [[0.5, 0.5], [0.4, 0.55]]},
+     "voces": [{"id": "n01", "tipo": "narrador", "texto": "La puerta se sella. Pero los golpes *no paran*."}],
+     "voz_en": 0.3, "pausa": 0.3,
+     "sonidos": [{"s": "golpe_metal", "en": 0.2, "vol": 0.7}, {"s": "golpe_metal", "fin": -1.2, "vol": 0.6}, {"s": "golpe_metal", "fin": -0.6, "vol": 0.6}],
+     "temblor": [["fin-1.2", 0.3, 0.015], ["fin-0.6", 0.4, 0.018]]},
+
+    {"id": "02", "imagen": "espalda_puerta", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 4",
+     "camara": {"zoom": [1.0, 1.15], "centro": [[0.5, 0.5], [0.5, 0.62]]},
+     "voces": [{"id": "n02", "tipo": "narrador", "texto": "Dani suplica durante horas. Sabe cosas que solo sabéis *vosotros*."}],
+     "voz_en": 0.1, "pausa": 0.2},
+
+    {"id": "03", "imagen": "telefono", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 4",
+     "camara": {"zoom": [1.0, 1.25], "centro": [[0.5, 0.45], [0.52, 0.4]]},
+     "voces": [{"id": "n03", "tipo": "narrador", "texto": "A las cinco, silencio. Y suena un teléfono muerto desde *1986*.", "voz": "A las cinco, silencio. Y suena un teléfono muerto desde mil novecientos ochenta y seis."}],
+     "voz_en": 0.1, "pausa": 0.2, "sonidos": [{"s": "timbre", "fin": -2.4, "dur": 2.4, "vol": 0.7}], "silencio_drone": [0.0, 1.0]},
+
+    {"id": "04", "imagen": "telefono_colgando", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 4",
+     "camara": {"zoom": [1.15, 1.3], "centro": [[0.4, 0.7], [0.3, 0.85]]},
+     "voces": [{"id": "l04", "tipo": "linea", "texto": "«Sigo en la fiesta. Lo que estaba en tu puerta *copia voces*.»", "voz": "Sigo en la fiesta. Lo que estaba en tu puerta copia voces."},
+               {"id": "l04b", "tipo": "linea", "texto": "«Y ya sabe que no le vas a *abrir*.»", "voz": "Y ya sabe que no le vas a abrir."}],
+     "voz_en": 0.15, "pausa": 0.3, "sonidos": [{"s": "siseo", "en": 0.0, "dur": "plano", "vol": 0.4}]},
+
+    {"id": "05", "imagen": "dibujo_plano",
+     "camara": {"zoom": [1.0, 1.3], "centro": [[0.5, 0.5], [0.5, 0.78]]},
+     "voces": [{"id": "n05", "tipo": "narrador", "texto": "Nerea dibuja el refugio desde arriba. Y un túnel que nadie *conocía*."}],
+     "voz_en": 0.1, "pausa": 0.2},
+
+    {"id": "06", "imagen": "rejilla", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 4",
+     "ceniza": true, "camara": {"zoom": [1.0, 1.2], "centro": [[0.5, 0.4], [0.52, 0.3]]},
+     "voces": [{"id": "n06", "tipo": "narrador", "texto": "De la rejilla empieza a caer *ceniza*."}],
+     "voz_en": 0.1, "pausa": 0.5, "sonidos": [{"s": "aranazo", "fin": -1.8, "vol": 0.6}]},
+
+    {"id": "07", "imagen": "tarjetas",
+     "tarjetas": {"A": "Tapas la rejilla", "B": "Bajas al túnel con la linterna", "pie": "VOTA A O B EN LOS COMENTARIOS",
+                  "mini_a": ["rejilla", [140, 100, 940, 800]], "mini_b": ["dibujo_plano", [0, 1100, 800, 1800]]},
+     "camara": {"zoom": [1.0, 1.0], "centro": [[0.5, 0.5], [0.5, 0.5]]},
+     "voces": [{"id": "n07", "tipo": "narrador", "texto": "¿Tapas la rejilla, o bajas al túnel? *A o B.*"}],
+     "voz_en": 0.1, "pausa": 1.0, "sin_subtitulos": true, "sonidos": [{"s": "clic", "en": 0.05, "vol": 0.6}]}
+  ]
+}

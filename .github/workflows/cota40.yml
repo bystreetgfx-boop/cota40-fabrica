@@ -1,0 +1,99 @@
+# COTA −40 en la nube (GitHub Actions, gratis en repositorio público). No necesita el PC ni Claude.
+# Horas en UTC (Madrid = UTC+1 en invierno, UTC+2 en verano):
+#   episodio   20:45 UTC → votos + guion (si falta: Gemini) + montaje + espera + publica a las 00:35 (hora de Madrid)
+#   respuestas cada 2 h  → contesta comentarios nuevos
+#   historia   19:00 UTC → historia de Instagram con la votación
+name: COTA-40
+on:
+  schedule:
+    - cron: "45 20 * * *"
+    - cron: "15 */2 * * *"
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+    inputs:
+      tarea:
+        description: "episodio | respuestas | historia"
+        default: "episodio"
+permissions:
+  contents: write
+concurrency:
+  group: cota40-estado
+  cancel-in-progress: false
+
+jobs:
+  trabajo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TZ: Europe/Madrid
+      PYTHONIOENCODING: utf-8
+      HF_HOME: ${{ github.workspace }}/voz_humana/hf
+      PY_VOZ: python
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Qué toca
+        id: que
+        run: |
+          T="${{ github.event.inputs.tarea }}"
+          if [ -z "$T" ]; then
+            case "${{ github.event.schedule }}" in
+              "45 20 * * *") T=episodio ;;
+              "0 19 * * *") T=historia ;;
+              *) T=respuestas ;;
+            esac
+          fi
+          echo "tarea=$T" >> "$GITHUB_OUTPUT"; echo "Tarea: $T"
+
+      - name: Claves (secretos cifrados de GitHub)
+        env:
+          CFG: ${{ secrets.CONFIG_JSON }}
+          WEB: ${{ secrets.TOKEN_WEB }}
+        run: |
+          printf '%s' "$CFG" > config.json
+          printf '%s' "$WEB" > web/.token_hosting.json
+          mkdir -p trabajo logs datos salida PRUEBAS
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requisitos_nube.txt
+
+      - name: Programas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requisitos_nube.txt
+
+      - name: Modelos de voz (caché, solo se descargan la primera vez)
+        if: steps.que.outputs.tarea == 'episodio'
+        uses: actions/cache@v4
+        with:
+          path: |
+            voz_humana/hf
+            voz_humana/whisper_small
+          key: modelos-voz-v1
+
+      - name: Episodio del día
+        if: steps.que.outputs.tarea == 'episodio'
+        run: python motor/piloto.py
+
+      - name: Responder comentarios
+        if: steps.que.outputs.tarea == 'respuestas'
+        run: cd analista && python responder.py
+
+      - name: Historia de Instagram
+        if: steps.que.outputs.tarea == 'historia'
+        run: python motor/historias.py
+
+      - name: Guardar el estado en el repositorio
+        if: always()
+        run: |
+          rm -f config.json web/.token_hosting.json
+          git config user.name "cota40-bot"
+          git config user.email "cota40-bot@users.noreply.github.com"
+          git add -A trabajo/*.json trabajo/auto guion datos/bunker.db logs/*.log 2>/dev/null || true
+          git commit -m "estado: ${{ steps.que.outputs.tarea }} $(date +%F_%H%M)" || echo "sin cambios"
+          git pull --rebase -X ours || true
+          git push || true

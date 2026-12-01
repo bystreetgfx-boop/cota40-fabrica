@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "F:\BUNKER_IA\motor\piloto.py", line 400, in <module>
+    vuelta(ya="--ya" in sys.argv, ensayo="--ensayo" in sys.argv, escribir_ia="--escribir" in sys.argv)
+  File "F:\BUNKER_IA\motor\piloto.py", line 294, in vuelta
+    video = montar_seguro(ruta)
+            ^^^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\piloto.py", line 194, in montar_seguro
+    return montar.montar(str(ruta))
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\montar.py", line 517, in montar
+    audio = voces(g, trabajo)
+            ^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\montar.py", line 189, in voces
+    subprocess.run([str(PY_HUMANA), str(VOZ_HUMANA / "voz_humana.py"), str(crudo / "pendientes.json"), str(crudo),
+  File "C:\Users\unlimitedwifi\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['F:\\BUNKER_IA\\voz_humana\\env\\Scripts\\python.exe', 'F:\\BUNKER_IA\\voz_humana\\voz_humana.py', 'F:\\BUNKER_IA\\trabajo\\ep01_ms01_p1\\voz_cruda\\pendientes.json', 'F:\\BUNKER_IA\\trabajo\\ep01_ms01_p1\\voz_cruda', '--rehacer']' returned non-zero exit status 3221225477.

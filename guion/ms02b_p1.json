@@ -1,0 +1,290 @@
+{
+  "_ayuda": "Guion de reserva escrito por adelantado. ",
+  "serie": "COTA −40",
+  "miniserie": "LA COTA",
+  "parte": 1,
+  "duracion_max": 55,
+  "velocidad_voz": 1.0,
+  "gancho": "Huir del refugio también tiene un precio",
+  "titulo": "COTA -40 · Huir del refugio también tiene un precio",
+  "votos": {
+    "A": [
+      "iglesia",
+      "corred",
+      "correr",
+      "corre"
+    ],
+    "B": [
+      "coche",
+      "esconde",
+      "escondeis",
+      "esconderse"
+    ]
+  },
+  "publicacion": {
+    "texto": "Huir del refugio también tiene un precio ☢️\nA = Corréis hacia la iglesia  ·  B = Os escondéis en el coche\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ ¿A dónde correrías tú? 👇"
+  },
+  "portada": {
+    "plano": "h1",
+    "texto": "NO MIRES"
+  },
+  "planos": [
+    {
+      "id": "h1",
+      "imagen": "puerta_ayuntamiento",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.25
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "h1",
+          "tipo": "narrador",
+          "texto": "Salís por la puerta de acero. Lucía la cierra con el *pie*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "imagen": "nueva_calle_ceniza",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "h2",
+          "tipo": "narrador",
+          "texto": "El pueblo está lleno de *ceniza*. Y de gente quieta, mirando al ayuntamiento."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "calle_pueblo",
+        "elementos": [
+          {
+            "tipo": "multitud",
+            "x": 0.5,
+            "y": 0.82,
+            "tam": 0.35
+          },
+          {
+            "tipo": "farola",
+            "x": 0.2,
+            "y": 0.85,
+            "tam": 0.5
+          }
+        ],
+        "ceniza": true
+      }
+    },
+    {
+      "id": "h3",
+      "imagen": "dibujo_nerea",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "h3",
+          "tipo": "narrador",
+          "texto": "Nerea saca un dibujo nuevo: cuatro personas bajando. *Una eres tú*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "h4",
+      "imagen": "nueva_lucia_coche",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "h4",
+          "tipo": "nerea",
+          "texto": "«No miréis sus ojos», dice Lucía. «Ya no son *vecinos*.»",
+          "voz": "No miréis sus ojos. Ya no son vecinos."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "carretera",
+        "elementos": [
+          {
+            "tipo": "coche",
+            "x": 0.5,
+            "y": 0.88,
+            "tam": 0.5
+          },
+          {
+            "tipo": "ojos",
+            "x": 0.75,
+            "y": 0.55,
+            "tam": 0.2
+          }
+        ],
+        "ceniza": true
+      }
+    },
+    {
+      "id": "h5",
+      "imagen": "telefono",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "h5",
+          "tipo": "narrador",
+          "texto": "En la cabina de la plaza suena el teléfono. Una vez. Dos. *Tres*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.0,
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Corréis hacia la iglesia",
+        "B": "Os escondéis en el coche",
+        "pie": "VOTA A O B EN LOS COMENTARIOS",
+        "mini_a": [
+          "nueva_calle_ceniza",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "nueva_lucia_coche",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Corréis hacia la iglesia, o os escondéis en el coche? *A o B.*"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.0,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ]
+}

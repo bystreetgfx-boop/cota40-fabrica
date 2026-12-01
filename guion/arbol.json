@@ -1,0 +1,159 @@
+{
+  "_ayuda": "Árbol de episodios que sigue el piloto. 'siguiente' dice qué guion toca según gane A o B; 'sello' es lo que se estampa en el siguiente episodio con el % real; 'camino' elige la apertura de la parte 3; 'defecto' se usa si casi nadie vota. Si 'siguiente' apunta a un guion que no existe, el piloto se para y avisa.",
+  "inicio": "ms01_p1",
+  "episodios": {
+    "ms01_p1": {
+      "siguiente": {
+        "A": "ms01_p2a",
+        "B": "ms01_p2b"
+      },
+      "sello": {
+        "A": "ABRISTEIS",
+        "B": "CERRASTEIS"
+      },
+      "defecto": "A"
+    },
+    "ms01_p2a": {
+      "siguiente": {
+        "A": "ms01_p3",
+        "B": "ms01_p3"
+      },
+      "camino": {
+        "A": "2A-A",
+        "B": "2A-B"
+      },
+      "sello": {
+        "A": "LO ECHASTEIS",
+        "B": "LO ENCERRASTEIS"
+      },
+      "defecto": "B"
+    },
+    "ms01_p2b": {
+      "siguiente": {
+        "A": "ms01_p3",
+        "B": "ms01_p3"
+      },
+      "camino": {
+        "A": "2B-A",
+        "B": "2B-B"
+      },
+      "sello": {
+        "A": "TAPASTEIS LA REJILLA",
+        "B": "BAJASTEIS AL TÚNEL"
+      },
+      "defecto": "B"
+    },
+    "ms01_p3": {
+      "siguiente": {
+        "A": "ms02a_p1",
+        "B": "ms02b_p1"
+      },
+      "sello": {
+        "A": "BAJÁIS CON RAMIRO",
+        "B": "HUÍS"
+      },
+      "defecto": "A"
+    },
+    "ms02a_p1": {
+      "siguiente": {
+        "A": "ms02_p2",
+        "B": "ms02_p2"
+      },
+      "camino": {
+        "A": "4A-A",
+        "B": "4A-B"
+      },
+      "sello": {
+        "A": "SEGUISTEIS BAJANDO",
+        "B": "VOLVISTEIS A POR NEREA"
+      },
+      "defecto": "A"
+    },
+    "ms02b_p1": {
+      "siguiente": {
+        "A": "ms02_p2",
+        "B": "ms02_p2"
+      },
+      "camino": {
+        "A": "4B-A",
+        "B": "4B-B"
+      },
+      "sello": {
+        "A": "CORRISTEIS A LA IGLESIA",
+        "B": "OS ESCONDISTEIS"
+      },
+      "defecto": "A"
+    },
+    "ms02_p2": {
+      "siguiente": {
+        "A": "ms02_p3",
+        "B": "ms02_p3"
+      },
+      "camino": {
+        "A": "A",
+        "B": "B"
+      },
+      "sello": {
+        "A": "OS SENTASTEIS",
+        "B": "ROMPISTEIS LA LUZ"
+      },
+      "defecto": "B"
+    },
+    "ms02_p3": {
+      "siguiente": {
+        "A": "ms03_p1",
+        "B": "ms03_p1"
+      },
+      "camino": {
+        "A": "A",
+        "B": "B"
+      },
+      "sello": {
+        "A": "CONTESTASTEIS",
+        "B": "SUBISTEIS"
+      },
+      "defecto": "A"
+    },
+    "ms03_p1": {
+      "siguiente": {
+        "A": "ms03_p2",
+        "B": "ms03_p2"
+      },
+      "camino": {
+        "A": "A",
+        "B": "B"
+      },
+      "sello": {
+        "A": "ENTRASTEIS",
+        "B": "BAJASTEIS AL POZO"
+      },
+      "defecto": "A"
+    },
+    "ms03_p2": {
+      "siguiente": {
+        "A": "ms03_p3",
+        "B": "ms03_p3"
+      },
+      "camino": {
+        "A": "A",
+        "B": "B"
+      },
+      "sello": {
+        "A": "LE DISTEIS LA MANO",
+        "B": "DIJISTEIS SU NOMBRE"
+      },
+      "defecto": "B"
+    },
+    "ms03_p3": {
+      "siguiente": {
+        "A": "ms04a_p1",
+        "B": "ms04b_p1"
+      },
+      "sello": {
+        "A": "CERRASTEIS LA TAPA",
+        "B": "OS QUEDASTEIS"
+      },
+      "defecto": "B"
+    }
+  }
+}

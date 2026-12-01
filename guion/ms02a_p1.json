@@ -1,0 +1,274 @@
+{
+  "_ayuda": "Guion de reserva escrito por adelantado. ",
+  "serie": "COTA −40",
+  "miniserie": "LA COTA",
+  "parte": 1,
+  "duracion_max": 55,
+  "velocidad_voz": 1.0,
+  "gancho": "Cuarenta metros bajo el pueblo hay nombres en la pared",
+  "titulo": "COTA -40 · Cuarenta metros bajo el pueblo hay nombres en la pared",
+  "votos": {
+    "A": [
+      "sigue",
+      "sigues",
+      "bajar",
+      "baja",
+      "abajo"
+    ],
+    "B": [
+      "vuelve",
+      "vuelves",
+      "nerea",
+      "subir",
+      "volver"
+    ]
+  },
+  "publicacion": {
+    "texto": "Cuarenta metros bajo el pueblo hay nombres en la pared ☢️\nA = Sigues bajando  ·  B = Vuelves a por Nerea\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ ¿Bajarías tú? 👇"
+  },
+  "portada": {
+    "plano": "b1",
+    "texto": "40 METROS"
+  },
+  "planos": [
+    {
+      "id": "b1",
+      "imagen": "tunel",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.35
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.7
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "b1",
+          "tipo": "narrador",
+          "texto": "Bajas detrás de Ramiro. *Doscientos* escalones. El aire huele a pilas viejas."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "imagen": "nueva_pared_nombres",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "b2",
+          "tipo": "narrador",
+          "texto": "En la pared hay nombres rayados a mano. El último es *el tuyo*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "pozo_dentro",
+        "elementos": [
+          {
+            "tipo": "letrero",
+            "x": 0.5,
+            "y": 0.55,
+            "tam": 0.45
+          },
+          {
+            "tipo": "linterna",
+            "x": 0.3,
+            "y": 0.85,
+            "tam": 0.25
+          }
+        ],
+        "ceniza": false
+      }
+    },
+    {
+      "id": "b3",
+      "imagen": "cuaderno_1986",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "b3",
+          "tipo": "ramiro",
+          "texto": "«En el ochenta y seis bajamos cuatro. Subí *yo solo*.»",
+          "voz": "En el ochenta y seis bajamos cuatro. Subí yo solo."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "b4",
+      "imagen": "radiocasete",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "b4",
+          "tipo": "narrador",
+          "texto": "Abajo suena una cinta. Es *tu voz*, pidiendo que no bajes."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "siseo",
+          "en": 0.0,
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "imagen": "rejilla",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "b5",
+          "tipo": "narrador",
+          "texto": "Arriba, muy lejos, Nerea grita tu nombre. Y algo, abajo, *repite* el grito."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Sigues bajando",
+        "B": "Vuelves a por Nerea",
+        "pie": "VOTA A O B EN LOS COMENTARIOS",
+        "mini_a": [
+          "tunel",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "dibujo_nerea",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Sigues bajando, o vuelves a por Nerea? *A o B.*"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.0,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ]
+}

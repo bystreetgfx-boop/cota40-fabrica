@@ -1,0 +1,121 @@
+19:11:38 1/5 Escenas
+19:11:40   escena puerta_abierta: 1.5 s
+19:11:41   escena sala_filtros: 1.5 s
+19:11:43   escena cuaderno_1986: 1.2 s
+19:11:44   escena pantalla_remitente: 1.0 s
+19:11:45   escena tres_siluetas: 1.1 s
+19:11:45   escena dibujo_trampilla: 0.4 s
+19:11:46   escena eco_eco: 0.8 s
+19:11:47   escena sala_filtros: 1.0 s
+19:11:48   escena tunel: 1.2 s
+19:11:49   escena tarjetas_c6: 3.4 s
+19:11:49 2/5 Voz
+19:11:49 Voz: generando 7 frases con MeloTTS (la carga del modelo tarda ~2 min)…
+ok a1_a01a14ffba.wav
+ok c1_7dff0602ae.wav
+ok r2_064f3c0a07.wav
+ok c3_461261f2a7.wav
+ok r4_df5dc1d827.wav
+ok e5_f7036ea911.wav
+ok c6_6c358172bc.wav
+19:14:07      duración: 40.5 s
+19:14:07 3/5 Sonido
+19:14:36 4/5 Imagen y codificación
+19:14:36        0.0 / 40.5 s
+19:14:39       10.0 / 40.5 s
+19:14:43       20.0 / 40.5 s
+19:14:47       30.0 / 40.5 s
+19:14:50       40.0 / 40.5 s
+19:14:51 5/5 Revisión y textos
+19:14:52 Hecho en 3.2 min → F:\BUNKER_IA\salida\ensayo_ep03_ms01_p3_2A-A\ensayo_ep03_ms01_p3_2A-A_PREVIA.mp4
+--- ensayo_ep03_ms01_p3_2A-A: 193 s
+19:14:52 1/5 Escenas
+19:14:53   escena sala_filtros: 1.0 s
+19:14:54   escena cuaderno_1986: 0.9 s
+19:14:54   escena pantalla_remitente: 0.8 s
+19:14:55   escena tres_siluetas: 0.9 s
+19:14:56   escena dibujo_trampilla: 0.3 s
+19:14:56   escena eco_eco: 0.8 s
+19:14:57   escena sala_filtros: 1.0 s
+19:14:59   escena tunel: 1.1 s
+19:14:59   escena tarjetas_c6: 3.0 s
+19:14:59 2/5 Voz
+19:14:59 Voz: generando 7 frases con MeloTTS (la carga del modelo tarda ~2 min)…
+ok a2_3fab51ec09.wav
+ok c1_7dff0602ae.wav
+ok r2_064f3c0a07.wav
+ok c3_461261f2a7.wav
+ok r4_df5dc1d827.wav
+ok e5_f7036ea911.wav
+ok c6_6c358172bc.wav
+19:17:05      duración: 40.7 s
+19:17:05 3/5 Sonido
+19:17:33 4/5 Imagen y codificación
+19:17:34        0.0 / 40.7 s
+19:17:37       10.0 / 40.7 s
+19:17:41       20.0 / 40.7 s
+19:17:45       30.0 / 40.7 s
+19:17:48       40.0 / 40.7 s
+19:17:49 5/5 Revisión y textos
+19:17:50 Hecho en 3.0 min → F:\BUNKER_IA\salida\ensayo_ep03_ms01_p3_2A-B\ensayo_ep03_ms01_p3_2A-B_PREVIA.mp4
+--- ensayo_ep03_ms01_p3_2A-B: 178 s
+19:17:50 1/5 Escenas
+19:17:51   escena rejilla: 0.9 s
+19:17:52   escena sala_filtros: 1.0 s
+19:17:52   escena cuaderno_1986: 0.9 s
+19:17:53   escena pantalla_remitente: 0.8 s
+19:17:54   escena tres_siluetas: 0.9 s
+19:17:55   escena dibujo_trampilla: 0.3 s
+19:17:55   escena eco_eco: 0.7 s
+19:17:56   escena sala_filtros: 0.9 s
+19:17:57   escena tunel: 1.1 s
+19:17:58   escena tarjetas_c6: 2.9 s
+19:17:58 2/5 Voz
+19:17:58 Voz: generando 7 frases con MeloTTS (la carga del modelo tarda ~2 min)…
+ok a3_7a6603bd14.wav
+ok c1_7dff0602ae.wav
+ok r2_064f3c0a07.wav
+ok c3_461261f2a7.wav
+ok r4_df5dc1d827.wav
+ok e5_f7036ea911.wav
+ok c6_6c358172bc.wav
+19:20:01      duración: 40.5 s
+19:20:01 3/5 Sonido
+19:20:33 4/5 Imagen y codificación
+19:20:33        0.0 / 40.5 s
+19:20:37       10.0 / 40.5 s
+19:20:41       20.0 / 40.5 s
+19:20:44       30.0 / 40.5 s
+19:20:48       40.0 / 40.5 s
+19:20:49 5/5 Revisión y textos
+19:20:49 Hecho en 3.0 min → F:\BUNKER_IA\salida\ensayo_ep03_ms01_p3_2B-A\ensayo_ep03_ms01_p3_2B-A_PREVIA.mp4
+--- ensayo_ep03_ms01_p3_2B-A: 180 s
+19:20:49 1/5 Escenas
+19:20:50   escena eco_eco: 0.7 s
+19:20:51   escena sala_filtros: 1.0 s
+19:20:52   escena tunel: 1.1 s
+19:20:53   escena tarjetas_c6: 3.0 s
+19:20:53 2/5 Voz
+19:20:53 Voz: generando 7 frases con MeloTTS (la carga del modelo tarda ~2 min)…
+ok a4_136ca0b6f3.wav
+ok c1_7dff0602ae.wav
+ok r2_064f3c0a07.wav
+ok c3_461261f2a7.wav
+ok r4_df5dc1d827.wav
+ok e5_f7036ea911.wav
+ok c6_6c358172bc.wav
+19:22:58      duración: 41.1 s
+19:22:58 3/5 Sonido
+19:23:29 4/5 Imagen y codificación
+19:23:29        0.0 / 41.1 s
+19:23:33       10.0 / 41.1 s
+19:23:37       20.0 / 41.1 s
+19:23:40       30.0 / 41.1 s
+19:23:44       40.0 / 41.1 s
+19:23:45 5/5 Revisión y textos
+19:23:46 Hecho en 2.9 min → F:\BUNKER_IA\salida\ensayo_ep03_ms01_p3_2B-B\ensayo_ep03_ms01_p3_2B-B_PREVIA.mp4
+--- ensayo_ep03_ms01_p3_2B-B: 176 s
+OK   ensayo_ep03_ms01_p3_2A-A: F:\BUNKER_IA\salida\ensayo_ep03_ms01_p3_2A-A\ensayo_ep03_ms01_p3_2A-A_PREVIA.mp4
+OK   ensayo_ep03_ms01_p3_2A-B: F:\BUNKER_IA\salida\ensayo_ep03_ms01_p3_2A-B\ensayo_ep03_ms01_p3_2A-B_PREVIA.mp4
+OK   ensayo_ep03_ms01_p3_2B-A: F:\BUNKER_IA\salida\ensayo_ep03_ms01_p3_2B-A\ensayo_ep03_ms01_p3_2B-A_PREVIA.mp4
+OK   ensayo_ep03_ms01_p3_2B-B: F:\BUNKER_IA\salida\ensayo_ep03_ms01_p3_2B-B\ensayo_ep03_ms01_p3_2B-B_PREVIA.mp4

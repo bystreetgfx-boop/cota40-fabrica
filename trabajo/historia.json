@@ -1,0 +1,12 @@
+[
+  {
+    "ep": 1,
+    "guion": "ms01_p1",
+    "resumen": "",
+    "narracion": "3:12. Te despierta una alerta que no habías oído nunca. Alerta nuclear. Vaya al refugio municipal. Fuera, ni una luz. Todo el pueblo duerme. El único refugio: el sótano del ayuntamiento, cerrado desde 1986. Dentro, una cinta se pone en marcha sola. Normas. Una: la puerta se sella a los cuarenta minutos. Dos: nunca abras a quien diga tu nombre. Hay tres más. Una enfermera, un viejo y Nerea, que solo dibuja. Minuto treinta y nueve. «¡Ábreme! ¡Soy Dani!» Tu hermano. Pero esta noche estaba a cincuenta kilómetros. Nerea te enseña su dibujo. Detrás de la puerta, algo mucho más alto. Queda un minuto. Y te llama por tu nombre.",
+    "opciones": {
+      "A": "Abres a Dani",
+      "B": "Dejas que se selle"
+    }
+  }
+]

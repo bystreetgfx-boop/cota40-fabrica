@@ -1,0 +1,334 @@
+{
+  "_ayuda": "Guion de reserva escrito por adelantado. El piloto pone delante UNA apertura según el camino.",
+  "serie": "COTA −40",
+  "miniserie": "LA COTA",
+  "parte": 3,
+  "duracion_max": 55,
+  "velocidad_voz": 1.0,
+  "gancho": "El pueblo de arriba lleva cuarenta años vacío",
+  "titulo": "COTA -40 · El pueblo de arriba lleva cuarenta años vacío",
+  "votos": {
+    "A": [
+      "contesta",
+      "contestas",
+      "telefono",
+      "coger"
+    ],
+    "B": [
+      "sube",
+      "subes",
+      "pueblo",
+      "subir"
+    ]
+  },
+  "publicacion": {
+    "texto": "El pueblo de arriba lleva cuarenta años vacío ☢️\nA = Contestas al teléfono  ·  B = Subes al pueblo\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ Final de LA COTA. ¿Quién llama? 📞"
+  },
+  "portada": {
+    "plano": "p1",
+    "texto": "¿QUIÉN LLAMA?"
+  },
+  "planos": [
+    {
+      "id": "p1",
+      "imagen": "pantalla_remitente",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "p1",
+          "tipo": "narrador",
+          "texto": "La alerta vuelve a salir. Esta vez la *envías tú*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "alerta",
+          "en": 0.0,
+          "vol": 0.45
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "imagen": "nueva_plaza_vacia",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "p2",
+          "tipo": "narrador",
+          "texto": "Por la rejilla ves la plaza. Vacía. Las casas *sin tejado*. Hace años."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "plaza",
+        "elementos": [
+          {
+            "tipo": "farola",
+            "x": 0.3,
+            "y": 0.85,
+            "tam": 0.5
+          },
+          {
+            "tipo": "arbol",
+            "x": 0.75,
+            "y": 0.85,
+            "tam": 0.5
+          }
+        ],
+        "ceniza": true
+      }
+    },
+    {
+      "id": "p3",
+      "imagen": "cuaderno_1986",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "p3",
+          "tipo": "ramiro",
+          "texto": "«Nunca hubo guerra. El pueblo bajó *entero*, y tú eres el último.»",
+          "voz": "Nunca hubo guerra. El pueblo bajó entero, y tú eres el último."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "p4",
+      "imagen": "telefono_colgando",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "p4",
+          "tipo": "narrador",
+          "texto": "Suena el teléfono del refugio. En la pantalla pone: *DANI*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.0,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Contestas al teléfono",
+        "B": "Subes al pueblo",
+        "pie": "VOTA A O B EN LOS COMENTARIOS",
+        "mini_a": [
+          "telefono",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "nueva_plaza_vacia",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Contestas al teléfono, o subes al pueblo? *A o B.*"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.0,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "aperturas": {
+    "A": {
+      "id": "y1",
+      "imagen": "nueva_sala_sillas",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "y1",
+          "tipo": "narrador",
+          "texto": "Te sientas. La luz se apaga. Y arriba, todo el pueblo *suspira*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "interior_casa",
+        "elementos": [
+          {
+            "tipo": "luz_verde",
+            "x": 0.5,
+            "y": 0.45,
+            "tam": 0.3
+          },
+          {
+            "tipo": "figura",
+            "x": 0.25,
+            "y": 0.85,
+            "tam": 0.3
+          },
+          {
+            "tipo": "figura",
+            "x": 0.75,
+            "y": 0.85,
+            "tam": 0.3
+          }
+        ],
+        "ceniza": false
+      }
+    },
+    "B": {
+      "id": "y1",
+      "imagen": "geiger_loco",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "y1",
+          "tipo": "narrador",
+          "texto": "Rompes la luz. El refugio se queda a oscuras… y algo *respira* aliviado."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_grave",
+          "en": 0.2,
+          "vol": 0.8
+        }
+      ]
+    }
+  }
+}

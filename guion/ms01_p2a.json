@@ -1,0 +1,56 @@
+{
+  "_ayuda": "EP 2 si en el EP 1 ganó A (abriste a Dani). El piloto pone insignia, título, sello con el % y el comentario destacado.",
+  "serie": "COTA −40", "miniserie": "LA ALARMA", "parte": 2, "duracion_max": 60, "velocidad_voz": 1.0,
+  "gancho": "Abriste a tu hermano… y el Geiger solo se dispara con él",
+  "titulo": "COTA -40 · EP 2 · Abriste a tu hermano… y el Geiger solo se dispara con él",
+  "votos": {"A": ["echar", "echarle", "echadle", "fuera", "sacarle"], "B": ["encerrar", "encierra", "encerradle", "filtros"]},
+  "publicacion": {
+    "texto": "Abriste a tu hermano… y el contador Geiger solo se dispara con él ☢️\nA = Echas a Dani fuera  ·  B = Lo encierras en la sala de filtros\nComenta A o B 👇 Lo más votado decide el final de LA ALARMA.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ Votos abiertos 24 h. ¿Qué es Dani en realidad? 👀"
+  },
+  "portada": {"plano": "03", "texto": "¿QUÉ ES DANI?"},
+  "planos": [
+    {"id": "01", "imagen": "puerta_abierta", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 5",
+     "camara": {"zoom": [1.1, 1.3], "centro": [[0.5, 0.5], [0.51, 0.45]]},
+     "voces": [{"id": "n01", "tipo": "narrador", "texto": "Abres. Dani entra cubierto de *ceniza*. La puerta se sella detrás."}],
+     "voz_en": 0.3, "pausa": 0.2, "sonidos": [{"s": "volante", "fin": -1.4, "dur": 1.2, "vol": 0.4}, {"s": "golpe_metal", "fin": -0.3, "vol": 0.5}]},
+
+    {"id": "02", "imagen": "geiger", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 5",
+     "camara": {"zoom": [1.0, 1.15], "centro": [[0.5, 0.5], [0.46, 0.46]]},
+     "voces": [{"id": "n02", "tipo": "narrador", "texto": "Ramiro pasa un contador Geiger por todos. *Nada.*"}],
+     "voz_en": 0.1, "pausa": 0.2, "sonidos": [{"s": "geiger", "en": 0.0, "dur": "plano", "vol": 0.5}]},
+
+    {"id": "03", "imagen": "geiger_loco", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 5",
+     "camara": {"zoom": [1.15, 1.35], "centro": [[0.46, 0.46], [0.46, 0.46]]},
+     "voces": [{"id": "n03", "tipo": "narrador", "texto": "Hasta que llega a *Dani*."}],
+     "voz_en": 0.1, "min": 2.6, "pausa": 0.6, "sonidos": [{"s": "geiger_loco", "en": 0.6, "dur": 2.2, "vol": 0.7}],
+     "temblor": [[0.6, 1.4, 0.008]]},
+
+    {"id": "04", "imagen": "radiocasete", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 5",
+     "camara": {"zoom": [1.1, 1.3], "centro": [[0.5, 0.47], [0.5, 0.47]]},
+     "voces": [{"id": "c04", "tipo": "cinta", "texto": "*Cuatro:* lo que entra después del minuto treinta y nueve, no se queda."}],
+     "voz_en": 0.2, "pausa": 0.2, "sonidos": [{"s": "clac_casete", "en": 0.0, "vol": 0.7}, {"s": "siseo", "en": 0.0, "dur": "plano", "vol": 0.6}]},
+
+    {"id": "05", "imagen": "dani_litera", "marcador": "AGUA 40 L   PILAS 6   PERSONAS 5",
+     "camara": {"zoom": [1.0, 1.25], "centro": [[0.5, 0.5], [0.43, 0.58]]},
+     "voces": [{"id": "n05", "tipo": "narrador", "texto": "Esa noche le oyes contar. Uno, dos, tres, cuatro… *cinco*."}],
+     "voz_en": 0.2, "pausa": 0.3, "sonidos": [{"s": "susurro", "fin": -2.0, "dur": 1.6, "vol": 0.5}]},
+
+    {"id": "06", "imagen": "bidones", "marcador": "AGUA 35 L   PILAS 6   PERSONAS 5",
+     "camara": {"zoom": [1.0, 1.2], "centro": [[0.5, 0.5], [0.52, 0.8]]},
+     "voces": [{"id": "n06", "tipo": "narrador", "texto": "Por la mañana faltan cinco litros. Y Dani tiene los labios *mojados*."}],
+     "voz_en": 0.1, "pausa": 0.2, "sonidos": [{"s": "clic", "en": 0.1, "vol": 0.7}]},
+
+    {"id": "07", "imagen": "palanca", "marcador": "AGUA 35 L   PILAS 6   PERSONAS 5",
+     "camara": {"zoom": [1.2, 1.0], "centro": [[0.45, 0.5], [0.5, 0.5]]},
+     "voces": [{"id": "n07", "tipo": "narrador", "texto": "Ramiro coge la palanca. Lucía se pone en medio. Todos te miran a *ti*."}],
+     "voz_en": 0.1, "pausa": 0.3, "sonidos": [{"s": "golpe_grave", "fin": -0.8, "vol": 0.6}]},
+
+    {"id": "08", "imagen": "tarjetas",
+     "tarjetas": {"A": "Echas a Dani fuera", "B": "Lo encierras en la sala de filtros", "pie": "VOTA A O B EN LOS COMENTARIOS",
+                  "mini_a": ["puerta_abierta", [140, 300, 940, 1000]], "mini_b": ["geiger_loco", [140, 500, 940, 1200]]},
+     "camara": {"zoom": [1.0, 1.0], "centro": [[0.5, 0.5], [0.5, 0.5]]},
+     "voces": [{"id": "n08", "tipo": "narrador", "texto": "¿Lo echas, o lo encierras? *A o B.*"}],
+     "voz_en": 0.1, "pausa": 1.0, "sin_subtitulos": true, "sonidos": [{"s": "clic", "en": 0.05, "vol": 0.6}]}
+  ]
+}

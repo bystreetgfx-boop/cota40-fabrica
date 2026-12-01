@@ -1,0 +1,85 @@
+{
+ "_ayuda": "Copia este archivo como config.json (el analista lo hace solo la primera vez) y rellena lo que tengas. Lo que siga con PEGA_... se ignora: esa plataforma se lee solo por la entrada manual.",
+ "youtube": {
+  "api_key": "PEGA_AQUI_LA_CLAVE_API_DE_GOOGLE",
+  "canal_id": "PEGA_AQUI_EL_ID_DEL_CANAL_UC...",
+  "_analytics": "Opcional: retención, duración media y suscriptores por vídeo. Se rellena solo con: python analista\\autorizar_youtube.py",
+  "client_id": "PEGA_",
+  "client_secret": "PEGA_",
+  "refresh_token": "PEGA_"
+ },
+ "instagram": {
+  "_ayuda": "Token de usuario del sistema de Meta (no caduca). Pasos en GUIA_PARA_CHATGPT.md §5. Se rellena solo con: python web\token_instagram.py",
+  "token": "PEGA_",
+  "version": "v25.0",
+  "app_id": "PEGA_ID_DE_LA_APP_DE_META",
+  "app_secret": "PEGA_CLAVE_SECRETA_DE_LA_APP",
+  "config_id": "PEGA_ID_DE_CONFIGURACION",
+  "redirect_uri": "https://PEGA_TU_PROYECTO.web.app/ok.html",
+  "ig_user_id": "PEGA_ID_DE_LA_CUENTA_DE_INSTAGRAM"
+ },
+ "tiktok": {
+  "_ayuda": "Fase 2: cuando tengas app aprobada en developers.tiktok.com. Mientras, usa entrada\\metricas_manual.csv y entrada\\comentarios\\tiktok__EP01.txt",
+  "client_key": "PEGA_",
+  "client_secret": "PEGA_",
+  "refresh_token": "PEGA_"
+ },
+ "votaciones": [
+  {
+   "nombre": "EP01",
+   "_ayuda": "Vídeos que pertenecen a este episodio: trozo del título o ID del vídeo. Las palabras extra cuentan como voto además de la letra A/B.",
+   "videos": [
+    "DÍA 1",
+    "EP01"
+   ],
+   "A": [
+    "abrir",
+    "abre",
+    "abrid",
+    "puerta"
+   ],
+   "B": [
+    "esperar",
+    "espera",
+    "quedarse",
+    "no abrir"
+   ]
+  }
+ ],
+ "ia_local": {
+  "_ayuda": "Conclusiones con un modelo que corre en tu PC (Ollama). Si no está instalado, el analista saca conclusiones por reglas.",
+  "url": "http://localhost:11434",
+  "modelo": "qwen2.5:7b"
+ },
+ "alertas": {
+  "retencion_minima": 40,
+  "margen_empate_votos": 10,
+  "porcentaje_negativos": 30,
+  "quejas_ia_al_dia": 3
+ },
+ "telegram": {
+  "_ayuda": "Opcional: te manda el resumen al móvil. Crea un bot con @BotFather.",
+  "bot_token": "PEGA_",
+  "chat_id": "PEGA_"
+ },
+ "publicar": {
+  "_ayuda": "activo: true enciende el piloto. aprobacion: true = cada vídeo se monta y te llega al móvil, y NO se publica hasta que tú digas «python piloto.py --aprobar». Cada plataforma: 'auto', 'manual' o 'no'.",
+  "activo": false,
+  "instagram": "manual",
+  "youtube": "manual",
+  "tiktok": "manual",
+  "youtube_privacidad": "private",
+  "aprobacion": true
+ },
+ "escritor": {
+  "_ayuda": "IA local (Ollama). automatico: false = solo escribe cuando tú se lo pides con «python piloto.py --escribir».",
+  "url": "http://localhost:11434",
+  "modelo": "qwen2.5:7b",
+  "temperatura": 0.8,
+  "automatico": false
+ },
+ "web": {
+  "_ayuda": "Proyecto de Google Cloud con Firebase Hosting para la web con política de privacidad (la exige Google para que el permiso de YouTube no caduque).",
+  "proyecto": "PEGA_ID_DEL_PROYECTO"
+ }
+}

@@ -1,0 +1,32 @@
+2026-12-01 00:08 === vuelta del piloto ===
+2026-12-01 00:08 · lectura real
+YouTube: sin configurar
+Instagram: 0 publicaciones
+TikTok: sin configurar (usa la entrada manual)
+Entrada manual: 0 filas de métricas, 0 comentarios pegados
+Informe: F:\BUNKER_IA\informes\informe_2026-12-01.html
+2026-12-01 00:09 montando EP 1 (ms01_p1)…
+00:09:11 1/5 Escenas
+00:09:26   escena puerta_pies: 9.0 s
+00:09:35   escena mano_volante: 8.8 s
+00:09:35 2/5 Voz
+00:09:39 Voz: generando 4 frases con Chatterbox (voz humana; ~25 s por cada segundo de voz)…
+2026-12-01 00:12 ERROR
+Traceback (most recent call last):
+  File "F:\BUNKER_IA\motor\piloto.py", line 400, in <module>
+    vuelta(ya="--ya" in sys.argv, ensayo="--ensayo" in sys.argv, escribir_ia="--escribir" in sys.argv)
+  File "F:\BUNKER_IA\motor\piloto.py", line 294, in vuelta
+    video = montar_seguro(ruta)
+            ^^^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\piloto.py", line 194, in montar_seguro
+    return montar.montar(str(ruta))
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\montar.py", line 517, in montar
+    audio = voces(g, trabajo)
+            ^^^^^^^^^^^^^^^^^
+  File "F:\BUNKER_IA\motor\montar.py", line 189, in voces
+    subprocess.run([str(PY_HUMANA), str(VOZ_HUMANA / "voz_humana.py"), str(crudo / "pendientes.json"), str(crudo),
+  File "C:\Users\unlimitedwifi\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['F:\\BUNKER_IA\\voz_humana\\env\\Scripts\\python.exe', 'F:\\BUNKER_IA\\voz_humana\\voz_humana.py', 'F:\\BUNKER_IA\\trabajo\\ep01_ms01_p1\\voz_cruda\\pendientes.json', 'F:\\BUNKER_IA\\trabajo\\ep01_ms01_p1\\voz_cruda', '--rehacer']' returned non-zero exit status 3221225477.
+

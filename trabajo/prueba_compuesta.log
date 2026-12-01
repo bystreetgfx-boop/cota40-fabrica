@@ -1,0 +1,25 @@
+18:35:28 1/5 Escenas
+18:35:29   escena comp_576429bafc: 1.4 s
+18:35:30   escena tunel: 1.4 s
+18:35:32   escena comp_2f0c828846: 1.4 s
+18:35:32   escena dibujo_trampilla: 0.4 s
+18:35:33   escena comp_6df530a2d9: 1.2 s
+18:35:35   escena comp_6df530a2d9: 1.0 s
+18:35:36   escena comp_2f0c828846: 1.0 s
+18:35:37   escena tarjetas_99: 3.1 s
+18:35:37 2/5 Voz
+18:35:37 Voz: generando 6 frases con MeloTTS (la carga del modelo tarda ~2 min)…
+ok g01_66079c0d70.wav
+ok g02_264c7c902c.wav
+ok g03_be1b41a764.wav
+ok g04_cb68c140f0.wav
+ok g05_60fb71aa50.wav
+ok g99_1a74f3f3d6.wav
+18:37:19      duración: 20.2 s
+18:37:19 3/5 Sonido
+18:37:29 4/5 Imagen y codificación
+18:37:29        0.0 / 20.2 s
+18:37:33       10.0 / 20.2 s
+18:37:37       20.0 / 20.2 s
+18:37:38 5/5 Revisión y textos
+18:37:38 Hecho en 2.2 min → F:\BUNKER_IA\salida\_prueba_compuesta\_prueba_compuesta_PREVIA.mp4

@@ -1,0 +1,29 @@
+# secretos (van en GitHub Secrets, nunca en el repositorio)
+config.json
+CUENTAS_COTA40_privado.txt
+web/.token_hosting.json
+# pesado o regenerable
+salida/
+PRUEBAS/
+ENTREGAS/
+assets/
+audio/
+informes/
+trabajo/*/
+!trabajo/auto/
+web/herramientas/
+web/public/v/
+voz_humana/env/
+voz_humana/hf/
+voz_humana/cache/
+voz_humana/python/
+voz_humana/whisper_small/
+__pycache__/
+*.pyc
+*.wav
+!voz_humana/voces/*.wav
+*.mp4
+!marca/cta_final.mp4
+*.mp3
+datos/demo.db
+entrada/

@@ -1,0 +1,113 @@
+19:02:59 1/5 Escenas
+19:03:01   escena puerta_abierta: 1.2 s
+19:03:02   escena geiger: 1.1 s
+19:03:03   escena geiger_loco: 1.0 s
+19:03:04   escena radiocasete: 1.0 s
+19:03:05   escena dani_litera: 1.0 s
+19:03:06   escena bidones: 1.0 s
+19:03:07   escena palanca: 1.0 s
+19:03:07   escena eco_eco: 0.7 s
+19:03:08   escena puerta_abierta: 1.0 s
+19:03:10   escena geiger_loco: 1.1 s
+19:03:11   escena tarjetas_08: 3.2 s
+19:03:11 2/5 Voz
+19:03:11 Voz: generando 8 frases con MeloTTS (la carga del modelo tarda ~2 min)…
+ok n01_fc13830c67.wav
+ok n02_050a2ac1c3.wav
+ok n03_bdb318107d.wav
+ok c04_6e1fe700f3.wav
+ok n05_7dfd452c97.wav
+ok n06_0fec60d99a.wav
+ok n07_ff190edf7f.wav
+ok n08_43ff553d8a.wav
+19:05:52      duración: 41.2 s
+19:05:52 3/5 Sonido
+19:06:24 4/5 Imagen y codificación
+19:06:24        0.0 / 41.2 s
+19:06:28       10.0 / 41.2 s
+19:06:32       20.0 / 41.2 s
+19:06:36       30.0 / 41.2 s
+19:06:40       40.0 / 41.2 s
+19:06:42 5/5 Revisión y textos
+19:06:42 Hecho en 3.7 min → F:\BUNKER_IA\salida\ensayo_ep02_ms01_p2a_x\ensayo_ep02_ms01_p2a_x_PREVIA.mp4
+--- ensayo_ep02_ms01_p2a_x: 223 s
+19:06:42 1/5 Escenas
+19:06:43   escena puerta_dentro: 1.1 s
+19:06:44   escena espalda_puerta: 1.1 s
+19:06:46   escena telefono: 1.1 s
+19:06:47   escena telefono_colgando: 1.1 s
+19:06:47   escena dibujo_plano: 0.4 s
+19:06:48   escena rejilla: 1.1 s
+19:06:49   escena eco_eco: 0.8 s
+19:06:50   escena rejilla: 1.1 s
+19:06:50   escena dibujo_plano: 0.4 s
+19:06:51   escena tarjetas_07: 2.5 s
+19:06:51 2/5 Voz
+19:06:51 Voz: generando 8 frases con MeloTTS (la carga del modelo tarda ~2 min)…
+ok n01_17b554513d.wav
+ok n02_3040d111c8.wav
+ok n03_36b54769be.wav
+ok l04_888b3eaa9e.wav
+ok l04b_b2d35f303b.wav
+ok n05_e1cf07914a.wav
+ok n06_2b6bfd188c.wav
+ok n07_322fa69342.wav
+19:09:11      duración: 38.2 s
+19:09:11 3/5 Sonido
+19:09:35 4/5 Imagen y codificación
+19:09:35        0.0 / 38.2 s
+19:09:39       10.0 / 38.2 s
+19:09:43       20.0 / 38.2 s
+19:09:46       30.0 / 38.2 s
+19:09:50 5/5 Revisión y textos
+19:09:51 Hecho en 3.1 min → F:\BUNKER_IA\salida\ensayo_ep02_ms01_p2b_x\ensayo_ep02_ms01_p2b_x_PREVIA.mp4
+--- ensayo_ep02_ms01_p2b_x: 188 s
+19:09:51 1/5 Escenas
+19:09:52   escena puerta_abierta: 1.0 s
+19:09:52   escena sala_filtros: 1.0 s
+19:09:53   escena cuaderno_1986: 0.9 s
+19:09:54   escena pantalla_remitente: 0.8 s
+19:09:55   escena tres_siluetas: 0.9 s
+19:09:56   escena dibujo_trampilla: 0.4 s
+19:09:56   escena eco_eco: 0.7 s
+19:09:57   escena sala_filtros: 0.9 s
+19:09:58   escena tunel: 1.0 s
+--- ensayo_ep03_ms01_p3_2A-A: 9 s
+19:09:59 1/5 Escenas
+19:10:00   escena sala_filtros: 1.0 s
+19:10:01   escena cuaderno_1986: 0.9 s
+19:10:02   escena pantalla_remitente: 0.9 s
+19:10:03   escena tres_siluetas: 1.0 s
+19:10:03   escena dibujo_trampilla: 0.4 s
+19:10:04   escena eco_eco: 0.7 s
+19:10:05   escena sala_filtros: 1.0 s
+19:10:06   escena tunel: 1.1 s
+--- ensayo_ep03_ms01_p3_2A-B: 8 s
+19:10:07 1/5 Escenas
+19:10:08   escena rejilla: 1.0 s
+19:10:09   escena sala_filtros: 1.0 s
+19:10:10   escena cuaderno_1986: 0.9 s
+19:10:11   escena pantalla_remitente: 0.8 s
+19:10:12   escena tres_siluetas: 1.0 s
+19:10:12   escena dibujo_trampilla: 0.3 s
+19:10:13   escena eco_eco: 0.7 s
+19:10:14   escena sala_filtros: 0.9 s
+19:10:15   escena tunel: 1.1 s
+--- ensayo_ep03_ms01_p3_2B-A: 9 s
+19:10:16 1/5 Escenas
+19:10:17   escena tunel: 1.0 s
+19:10:18   escena sala_filtros: 0.9 s
+19:10:19   escena cuaderno_1986: 0.9 s
+19:10:19   escena pantalla_remitente: 0.9 s
+19:10:20   escena tres_siluetas: 0.9 s
+19:10:21   escena dibujo_trampilla: 0.3 s
+19:10:21   escena eco_eco: 0.7 s
+19:10:22   escena sala_filtros: 1.0 s
+19:10:24   escena tunel: 1.0 s
+--- ensayo_ep03_ms01_p3_2B-B: 9 s
+OK   ensayo_ep02_ms01_p2a_x: F:\BUNKER_IA\salida\ensayo_ep02_ms01_p2a_x\ensayo_ep02_ms01_p2a_x_PREVIA.mp4
+OK   ensayo_ep02_ms01_p2b_x: F:\BUNKER_IA\salida\ensayo_ep02_ms01_p2b_x\ensayo_ep02_ms01_p2b_x_PREVIA.mp4
+FALLO ensayo_ep03_ms01_p3_2A-A: UnicodeEncodeError('charmap', '9e07dff2c9[{"A": "Bajas con Ramiro a la cota −40", "B": "Huyes con Lucía y Nerea", "pie": "LO MÁS VOTADO DECIDE LA MINISERIE 2", "mini_a": ["sala_filtros", [140, 1200, 940, 1800]], "mini_b": ["tunel", [140, 700, 940, 1400]]}, null]', 45, 46, 'character maps to <undefined>')
+FALLO ensayo_ep03_ms01_p3_2A-B: UnicodeEncodeError('charmap', '9e07dff2c9[{"A": "Bajas con Ramiro a la cota −40", "B": "Huyes con Lucía y Nerea", "pie": "LO MÁS VOTADO DECIDE LA MINISERIE 2", "mini_a": ["sala_filtros", [140, 1200, 940, 1800]], "mini_b": ["tunel", [140, 700, 940, 1400]]}, null]', 45, 46, 'character maps to <undefined>')
+FALLO ensayo_ep03_ms01_p3_2B-A: UnicodeEncodeError('charmap', '9e07dff2c9[{"A": "Bajas con Ramiro a la cota −40", "B": "Huyes con Lucía y Nerea", "pie": "LO MÁS VOTADO DECIDE LA MINISERIE 2", "mini_a": ["sala_filtros", [140, 1200, 940, 1800]], "mini_b": ["tunel", [140, 700, 940, 1400]]}, null]', 45, 46, 'character maps to <undefined>')
+FALLO ensayo_ep03_ms01_p3_2B-B: UnicodeEncodeError('charmap', '9e07dff2c9[{"A": "Bajas con Ramiro a la cota −40", "B": "Huyes con Lucía y Nerea", "pie": "LO MÁS VOTADO DECIDE LA MINISERIE 2", "mini_a": ["sala_filtros", [140, 1200, 940, 1800]], "mini_b": ["tunel", [140, 700, 940, 1400]]}, null]', 45, 46, 'character maps to <undefined>')

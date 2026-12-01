@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>COTA −40 · Conectado</title>
+<style>body{margin:0;background:#141210;color:#ece4cf;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}h1{color:#b6ff3b}</style></head>
+<body><main><h1>Conectado</h1><p id="m">Ya puedes cerrar esta pestaña.</p></main>
+<script>
+// Si el programa de COTA −40 está esperando en este ordenador, le pasa el código de autorización (no sale de tu PC).
+const p = new URLSearchParams(location.search);
+if (p.get("code")) {
+  fetch("http://127.0.0.1:8767/?code=" + encodeURIComponent(p.get("code")), {mode: "no-cors"})
+    .then(() => { document.getElementById("m").textContent = "Código entregado al programa de COTA −40. Ya puedes cerrar esta pestaña."; })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
