@@ -73,6 +73,12 @@ def episodios_de(temporada, prueba=False):
         if ini <= n <= fin:
             nombre = f"ep{n:02d}_{h['guion']}"
             v = RAIZ / "salida" / nombre / f"{nombre}.mp4"
+            if not v.exists():                     # en la nube: se baja del almacén de GitHub
+                try:
+                    import almacen
+                    almacen.traer(v.name, v)
+                except Exception:
+                    pass
             if v.exists():
                 out.append((n, v, eligieron.get(n, "")))
     if prueba and not out:                                   # sin historial: usa el EP 1 ya montado

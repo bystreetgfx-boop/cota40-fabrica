@@ -44,7 +44,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 PY_VOZ = Path(r"F:\PZF_MEDIA\04_MODELOS\voz_personal\env\Scripts\python.exe")          # MeloTTS (reserva)
 VOZ_HUMANA = Path(__file__).resolve().parents[1] / "voz_humana"                                            # Chatterbox es-ES
-PY_HUMANA = next((x for x in (Path(os.environ["PY_VOZ"]) if os.environ.get("PY_VOZ") else None,
+import shutil  # noqa: E402
+PY_HUMANA = next((x for x in (Path(shutil.which(os.environ["PY_VOZ"]) or os.environ["PY_VOZ"]) if os.environ.get("PY_VOZ") else None,
                                VOZ_HUMANA / "env" / "Scripts" / "python.exe", VOZ_HUMANA / "env" / "bin" / "python")
                   if x and x.exists()), VOZ_HUMANA / "env" / "Scripts" / "python.exe")   # Windows, Linux o la nube (PY_VOZ)
 # qué voz de referencia usa cada personaje con Chatterbox

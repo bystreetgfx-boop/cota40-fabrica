@@ -29,6 +29,7 @@ jobs:
       PYTHONIOENCODING: utf-8
       HF_HOME: ${{ github.workspace }}/voz_humana/hf
       PY_VOZ: python
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4

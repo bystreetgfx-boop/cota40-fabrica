@@ -359,6 +359,11 @@ def publicar_y_registrar(cfg, estado, pend):
     g = leer(Path(pend["ruta_guion"]), {})
     n = pend["ep"]
     ids, a_mano, errores = publicar.publicar(video.parent)
+    try:                                              # en la nube: guarda el vídeo para la temporada
+        import almacen
+        almacen.guardar(video)
+    except Exception as e:
+        log(f"no se pudo guardar el vídeo en el almacén: {e}")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
                                capture_output=True, text=True).stdout or 0)
     tj = next((p["tarjetas"] for p in g["planos"] if p.get("tarjetas")), {})
