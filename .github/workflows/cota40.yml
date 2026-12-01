@@ -75,7 +75,7 @@ jobs:
             voz_humana/whisper_small
           key: modelos-voz-v1
 
-      - name: Episodio del día (solo si la nube ya publica: existe el archivo NUBE_EPISODIOS)
+      - name: "Episodio del día (solo si existe el archivo NUBE_EPISODIOS)"
         if: steps.que.outputs.tarea == 'episodio' && hashFiles('NUBE_EPISODIOS') != ''
         run: python motor/piloto.py
 
