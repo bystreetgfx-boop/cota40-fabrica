@@ -42,7 +42,7 @@ def recortar(a, sr):
     return a[max(voz[0] - m, 0): voz[-1] + m]
 
 
-INTENTOS = 3
+INTENTOS = int(os.environ.get("VOZ_INTENTOS", 6))   # tomas por frase (Whisper elige la mejor)
 _oido = None
 
 
@@ -128,11 +128,10 @@ def main():
         else:
             trozos = [linea["texto"]]
         hueco = np.zeros(int(modelo.sr * linea.get("silencio", 0.55)), np.float32)
-        partes = []
-        for k, trozo in enumerate(trozos):
+        def decir(trozo, tomas):
             # control de calidad: Whisper escucha cada toma; si no dice lo que debe (o el ritmo es raro), se repite
             mejor, nota_mejor = None, -1.0
-            for intento in range(INTENTOS):
+            for intento in range(tomas):
                 if intento:
                     torch.manual_seed(int(linea.get("semilla", 7)) + 101 * intento)
                 wav = modelo.generate(trozo, language_id="es", audio_prompt_path=str(voz),
@@ -145,6 +144,18 @@ def main():
                 if nota >= 0.8:
                     break
                 print(f"   toma {intento + 1} floja ({nota:.2f}), repito…", flush=True)
+            return mejor, nota_mejor
+
+        partes = []
+        for k, trozo in enumerate(trozos):
+            mejor, nota = decir(trozo, INTENTOS)
+            frases = [x.strip() for x in re.split(r"(?<=[.?!…:;])\s+", trozo) if x.strip()]
+            if nota < 0.8 and len(frases) > 1:     # plan B: frase por frase, que salen mucho más limpias
+                print(f"   ninguna toma pasó ({nota:.2f}): la digo frase a frase", flush=True)
+                trozos_b = [decir(f, INTENTOS) for f in frases]
+                if min(n for _, n in trozos_b) > nota:
+                    pausa = np.zeros(int(modelo.sr * 0.3), np.float32)
+                    mejor = np.concatenate([x for a, _ in trozos_b for x in (a, pausa)][:-1])
             partes.append(mejor)
             if k < len(trozos) - 1:
                 partes.append(hueco)

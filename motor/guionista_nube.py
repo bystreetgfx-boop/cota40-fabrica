@@ -1,7 +1,7 @@
 """GUIONISTA SIN CLAUDE: escribe el siguiente guion con la API gratuita de Gemini (Google AI Studio).
 Clave en config.json → escritor.gemini_key (o variable de entorno GEMINI_API_KEY). Modelo gratis: gemini-2.5-flash.
   python guionista_nube.py <id_guion> <n_episodio> "<lo que eligió el público>"
-Valida el guion igual que los de reserva (escenas que existen, 55–100 palabras, tarjetas A/B) y lo reintenta 3 veces.
+Valida el guion igual que los de reserva (escenas que existen, 120–140 palabras, 10–11 planos, tarjetas A/B) y lo reintenta 3 veces.
 """
 import json
 import os
@@ -44,7 +44,14 @@ LO QUE HA PASADO (últimos episodios):
 EL PÚBLICO ACABA DE ELEGIR: {eleccion}. El episodio empieza mostrando la consecuencia de esa decisión.
 
 REGLAS:
-- 5 o 6 planos + el plano final de tarjetas (id "99", imagen "tarjetas"). Entre 60 y 90 palabras habladas en total.
+- DURACIÓN: el episodio debe durar unos 50 segundos de voz. Por eso: 10 u 11 planos + el plano final de tarjetas
+  (id "99", imagen "tarjetas") y ENTRE 120 Y 140 PALABRAS habladas en total (cuéntalas). Nunca menos de 120.
+- CALIDAD (es lo más importante):
+  · Plano 1: gancho brutal en la primera frase (consecuencia directa de lo que eligió el público).
+  · Escalada: cada plano añade una pista, una amenaza o un detalle sensorial concreto (olor, sonido, frío, luz).
+  · Al menos 2 personajes hablan con su propia voz (ramiro, nerea, dani, cinta o linea), no solo el narrador.
+  · Un giro inesperado hacia el final que cambia lo que creíamos. Nada de relleno ni frases genéricas.
+  · Cada plano usa una imagen DISTINTA (no repitas escenas).
 - Narrador en segunda persona, frases cortas, suspense. Marca 1 palabra clave por frase con *asteriscos*.
 - El plano 1 lleva "sonidos": [{{"s": "golpe_metal", "en": 0.0, "vol": 0.8}}].
 - La pregunta final con dos opciones A/B igual de tentadoras (máx. 6 palabras cada una). Pie: "VOTA A O B EN LOS COMENTARIOS".
@@ -52,7 +59,7 @@ REGLAS:
 - "imagen" SOLO puede ser una de estas escenas: {escenas}
   o un nombre nuevo que empiece por "nueva_" con un campo "compone": {{"fondo": uno de {fondos}, "elementos": [{{"tipo": uno de {tipos}, "x": 0-1, "y": 0-1, "tam": 0-1}}], "ceniza": true/false}} (máx. 5 elementos).
 - "mini_a"/"mini_b" de las tarjetas usan escenas de la lista o de tus "nueva_".
-- No incluyas "aperturas". "duracion_max": 55.
+- No incluyas "aperturas". "duracion_max": 60.
 
 EJEMPLO DE FORMATO:
 {ejemplo}
@@ -77,8 +84,15 @@ def validar(g):
                 if o not in montar.ESCENAS and o not in comp:
                     fallos.append(f"miniatura «{o}» no existe")
     palabras = sum(len(re.sub(r"\*", "", v.get("voz") or v.get("texto", "")).split()) for p in planos for v in p.get("voces", []))
-    if not 50 <= palabras <= 105:
-        fallos.append(f"{palabras} palabras (hacen falta 60–90)")
+    if not 115 <= palabras <= 150:
+        fallos.append(f"{palabras} palabras (hacen falta 120–140)")
+    escenas = [p.get("imagen") for p in planos if p.get("imagen") != "tarjetas"]
+    if len(escenas) < 9:
+        fallos.append(f"solo {len(escenas)} planos (hacen falta 10 u 11 más las tarjetas)")
+    if len(escenas) - len(set(escenas)) > 1:
+        fallos.append("se repiten escenas: cada plano debe usar una imagen distinta")
+    if len({v.get("tipo") for p in planos for v in p.get("voces", [])} - {"narrador"}) < 1:
+        fallos.append("solo habla el narrador: hace falta al menos otro personaje")
     if not planos or planos[-1].get("imagen") != "tarjetas":
         fallos.append("falta el plano final de tarjetas")
     if re.search(r"\b(the|and|you|with|door)\b", json.dumps(g, ensure_ascii=False), re.I):

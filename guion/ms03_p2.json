@@ -1,332 +1,410 @@
 {
-  "_ayuda": "Guion de reserva escrito por adelantado. El piloto pone delante UNA apertura según el camino.",
-  "serie": "COTA −40",
-  "miniserie": "EL PUEBLO",
-  "parte": 2,
-  "duracion_max": 55,
-  "velocidad_voz": 1.0,
-  "gancho": "Dani te espera donde empezó todo",
-  "titulo": "COTA -40 · Dani te espera donde empezó todo",
-  "votos": {
-    "A": [
-      "mano",
-      "das",
-      "dale"
-    ],
-    "B": [
-      "nombre",
-      "dices",
-      "llamale",
-      "dani"
-    ]
-  },
-  "publicacion": {
-    "texto": "Dani te espera donde empezó todo ☢️\nA = Le das la mano  ·  B = Le dices su nombre\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
-    "comentario_fijado": "🗳️ ¿Confías en Dani? 👀"
-  },
-  "portada": {
-    "plano": "w1",
-    "texto": "DANI"
-  },
-  "planos": [
-    {
-      "id": "w1",
-      "imagen": "espalda_puerta",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "w1",
-          "tipo": "narrador",
-          "texto": "Dani está de espaldas, en mitad de la plaza. Lleva *tu* chaqueta."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2,
-      "sonidos": [
-        {
-          "s": "golpe_metal",
-          "en": 0.0,
-          "vol": 0.8
-        }
-      ]
-    },
-    {
-      "id": "w2",
-      "imagen": "dani_litera",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "w2",
-          "tipo": "dani",
-          "texto": "«Te esperé cuarenta años», dice. «Solo tienes que darme la *mano*.»",
-          "voz": "Te esperé cuarenta años. Solo tienes que darme la mano."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2
-    },
-    {
-      "id": "w3",
-      "imagen": "cuaderno_1986",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "w3",
-          "tipo": "ramiro",
-          "texto": "«Si le llamas por su nombre de verdad, se *acuerda*. Y si se acuerda…»",
-          "voz": "Si le llamas por su nombre de verdad, se acuerda. Y si se acuerda..."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2
-    },
-    {
-      "id": "w4",
-      "imagen": "nueva_multitud",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "w4",
-          "tipo": "narrador",
-          "texto": "Todo el pueblo se gira hacia ti. A la vez. *Sin ruido*."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2,
-      "compone": {
-        "fondo": "plaza",
-        "elementos": [
-          {
-            "tipo": "multitud",
-            "x": 0.5,
-            "y": 0.85,
-            "tam": 0.4
-          },
-          {
-            "tipo": "ojos",
-            "x": 0.5,
-            "y": 0.45,
-            "tam": 0.25
-          }
-        ],
-        "ceniza": true
-      }
-    },
-    {
-      "id": "99",
-      "imagen": "tarjetas",
-      "tarjetas": {
-        "A": "Le das la mano",
-        "B": "Le dices su nombre",
-        "pie": "VOTA A O B EN LOS COMENTARIOS",
-        "mini_a": [
-          "dani_litera",
-          [
-            140,
-            700,
-            940,
-            1400
-          ]
-        ],
-        "mini_b": [
-          "nueva_multitud",
-          [
-            140,
-            700,
-            940,
-            1400
-          ]
-        ]
-      },
-      "camara": {
-        "zoom": [
-          1.0,
-          1.0
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.5
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "q99",
-          "tipo": "narrador",
-          "texto": "¿Le das la mano, o le dices su nombre? *A o B.*"
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 1.0,
-      "sin_subtitulos": true,
-      "sonidos": [
-        {
-          "s": "clic",
-          "en": 0.05,
-          "vol": 0.6
-        }
-      ]
-    }
+ "_ayuda": "Guion de reserva escrito por adelantado. El piloto pone delante UNA apertura según el camino.",
+ "serie": "COTA −40",
+ "miniserie": "EL PUEBLO",
+ "parte": 2,
+ "duracion_max": 60,
+ "velocidad_voz": 1.0,
+ "gancho": "Dani te espera donde empezó todo",
+ "titulo": "COTA -40 · Dani te espera donde empezó todo",
+ "votos": {
+  "A": [
+   "mano",
+   "das",
+   "dale"
   ],
-  "aperturas": {
-    "A": {
-      "id": "v1",
-      "imagen": "nueva_iglesia_dentro",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "v1",
-          "tipo": "narrador",
-          "texto": "En la iglesia, los bancos están llenos de gente *dormida*. Respiran a la vez."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2,
-      "compone": {
-        "fondo": "iglesia",
-        "elementos": [
-          {
-            "tipo": "multitud",
-            "x": 0.5,
-            "y": 0.85,
-            "tam": 0.35
-          },
-          {
-            "tipo": "cruz",
-            "x": 0.5,
-            "y": 0.35,
-            "tam": 0.25
-          }
-        ],
-        "ceniza": false
-      }
-    },
-    "B": {
-      "id": "v1",
-      "imagen": "nueva_pozo",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "v1",
-          "tipo": "narrador",
-          "texto": "Bajas al pozo. Abajo no hay agua: hay una *escalera* que sube."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2,
-      "compone": {
-        "fondo": "pozo",
-        "elementos": [
-          {
-            "tipo": "luz_verde",
-            "x": 0.5,
-            "y": 0.75,
-            "tam": 0.25
-          },
-          {
-            "tipo": "valla",
-            "x": 0.2,
-            "y": 0.9,
-            "tam": 0.4
-          }
-        ],
-        "ceniza": false
-      }
+  "B": [
+   "nombre",
+   "dices",
+   "llamale",
+   "dani"
+  ]
+ },
+ "publicacion": {
+  "texto": "Dani te espera donde empezó todo ☢️\nA = Le das la mano  ·  B = Le dices su nombre\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+  "comentario_fijado": "🗳️ ¿Confías en Dani? 👀"
+ },
+ "portada": {
+  "plano": "w1",
+  "texto": "DANI"
+ },
+ "planos": [
+  {
+   "id": "w1",
+   "imagen": "espalda_puerta",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "w1",
+     "tipo": "narrador",
+     "texto": "Dani está de espaldas, en mitad de la plaza. Lleva *tu* chaqueta."
     }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "sonidos": [
+    {
+     "s": "golpe_metal",
+     "en": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "imagen": "tunel",
+   "voces": [
+    {
+     "id": "x10",
+     "tipo": "narrador",
+     "texto": "Por debajo de la plaza, la tierra *vibra* como un tren que nunca llega."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "x2",
+   "imagen": "puerta_pies",
+   "voces": [
+    {
+     "id": "x20",
+     "tipo": "narrador",
+     "texto": "Das un paso. Sus pies están descalzos y no dejan *huella*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "w2",
+   "imagen": "dani_litera",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "w2",
+     "tipo": "dani",
+     "texto": "«Te esperé cuarenta años», dice. «Solo tienes que darme la *mano*.»",
+     "voz": "Te esperé cuarenta años. Solo tienes que darme la mano."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "x3",
+   "imagen": "movil_mesilla",
+   "voces": [
+    {
+     "id": "x30",
+     "tipo": "narrador",
+     "texto": "Miras su mano. Tiene la misma cicatriz que tú. En el mismo *sitio*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "w3",
+   "imagen": "cuaderno_1986",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "w3",
+     "tipo": "ramiro",
+     "texto": "«Si le llamas por su nombre de verdad, se *acuerda*. Y si se acuerda…»",
+     "voz": "Si le llamas por su nombre de verdad, se acuerda. Y si se acuerda..."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "x4",
+   "imagen": "dibujo_nerea",
+   "voces": [
+    {
+     "id": "x40",
+     "tipo": "nerea",
+     "texto": "«Su nombre de verdad no es *Dani*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "w4",
+   "imagen": "nueva_multitud",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "w4",
+     "tipo": "narrador",
+     "texto": "Todo el pueblo se gira hacia ti. A la vez. *Sin ruido*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "compone": {
+    "fondo": "plaza",
+    "elementos": [
+     {
+      "tipo": "multitud",
+      "x": 0.5,
+      "y": 0.85,
+      "tam": 0.4
+     },
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.45,
+      "tam": 0.25
+     }
+    ],
+    "ceniza": true
+   }
+  },
+  {
+   "id": "x5",
+   "imagen": "telefono_colgando",
+   "voces": [
+    {
+     "id": "x50",
+     "tipo": "linea",
+     "texto": "«Faltan *dos* minutos.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "x6",
+   "imagen": "geiger_loco",
+   "voces": [
+    {
+     "id": "x60",
+     "tipo": "narrador",
+     "texto": "El contador se dispara. Todo lo que tienes delante *no está vivo*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "99",
+   "imagen": "tarjetas",
+   "tarjetas": {
+    "A": "Le das la mano",
+    "B": "Le dices su nombre",
+    "pie": "VOTA A O B EN LOS COMENTARIOS",
+    "mini_a": [
+     "dani_litera",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ],
+    "mini_b": [
+     "nueva_multitud",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ]
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "q99",
+     "tipo": "narrador",
+     "texto": "¿Le das la mano, o le dices su nombre? *A o B.*"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 1.0,
+   "sin_subtitulos": true,
+   "sonidos": [
+    {
+     "s": "clic",
+     "en": 0.05,
+     "vol": 0.6
+    }
+   ]
   }
+ ],
+ "aperturas": {
+  "A": {
+   "id": "v1",
+   "imagen": "nueva_iglesia_dentro",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "v1",
+     "tipo": "narrador",
+     "texto": "En la iglesia, los bancos están llenos de gente *dormida*. Respiran a la vez."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "compone": {
+    "fondo": "iglesia",
+    "elementos": [
+     {
+      "tipo": "multitud",
+      "x": 0.5,
+      "y": 0.85,
+      "tam": 0.35
+     },
+     {
+      "tipo": "cruz",
+      "x": 0.5,
+      "y": 0.35,
+      "tam": 0.25
+     }
+    ],
+    "ceniza": false
+   }
+  },
+  "B": {
+   "id": "v1",
+   "imagen": "nueva_pozo",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "v1",
+     "tipo": "narrador",
+     "texto": "Bajas al pozo. Abajo no hay agua: hay una *escalera* que sube."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "compone": {
+    "fondo": "pozo",
+    "elementos": [
+     {
+      "tipo": "luz_verde",
+      "x": 0.5,
+      "y": 0.75,
+      "tam": 0.25
+     },
+     {
+      "tipo": "valla",
+      "x": 0.2,
+      "y": 0.9,
+      "tam": 0.4
+     }
+    ],
+    "ceniza": false
+   }
+  }
+ }
 }

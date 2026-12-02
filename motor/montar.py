@@ -257,6 +257,14 @@ def voz_rota(ruta):
 
 
 # ======================= LÍNEA DE TIEMPO =======================
+def _tempo(a, f):
+    """Acelera una frase (f > 1) sin cambiar el tono, con el filtro atempo de ffmpeg."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                        "-af", f"atempo={f:.3f}", "-f", "f32le", "-"], input=a.astype(np.float32).tobytes(),
+                       capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).copy()
+
+
 def linea_de_tiempo(g, audio):
     t, plan = 0.0, []
     for p in g["planos"]:
@@ -565,6 +573,19 @@ def montar(ruta_guion, previa=False, solo_audio=False):
     audio = voces(g, trabajo)
     plan, total = linea_de_tiempo(g, audio)
     tope = g.get("duracion_max", 60)
+    hueco_cta = 4.5 if (not previa and g.get("cta", True) and (RAIZ / "marca" / "cta_final.mp4").exists()) else 0
+    objetivo = tope - hueco_cta                      # que quepa el cierre de PayPal y no se pase nunca del minuto
+    if total > objetivo:                             # 1) pausas más cortas
+        for p in g["planos"]:
+            p["pausa"] = min(p.get("pausa", 0.3), 0.12)
+            p["voz_en"] = min(p.get("voz_en", 0.25), 0.08)
+        plan, total = linea_de_tiempo(g, audio)
+        log(f"     pausas recortadas: {total:.1f} s")
+    if total > objetivo:                             # 2) voz un poco más rápida (sin cambiar el tono), como mucho +12 %
+        f = min(1.12, total / objetivo * 1.01)
+        audio = {k: _tempo(a, f) for k, a in audio.items()}
+        plan, total = linea_de_tiempo(g, audio)
+        log(f"     voz acelerada ×{f:.2f}: {total:.1f} s")
     if total > tope:
         detalle = " · ".join(f"plano {b['p']['id']}: {b['dur']:.1f} s" for b in plan)
         raise SystemExit(f"El vídeo dura {total:.1f} s y el máximo es {tope} s. Acorta el texto de algún plano. {detalle}")

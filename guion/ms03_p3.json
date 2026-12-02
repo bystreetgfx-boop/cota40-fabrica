@@ -1,310 +1,375 @@
 {
-  "_ayuda": "Guion de reserva escrito por adelantado. El piloto pone delante UNA apertura según el camino.",
-  "serie": "COTA −40",
-  "miniserie": "EL PUEBLO",
-  "parte": 3,
-  "duracion_max": 55,
-  "velocidad_voz": 1.0,
-  "gancho": "Lo que hay a cuarenta metros tiene un nombre",
-  "titulo": "COTA -40 · Lo que hay a cuarenta metros tiene un nombre",
-  "votos": {
-    "A": [
-      "cerrar",
-      "cerrais",
-      "tapa",
-      "cierra"
-    ],
-    "B": [
-      "escuchar",
-      "quedais",
-      "quedarse",
-      "escucha"
-    ]
-  },
-  "publicacion": {
-    "texto": "Lo que hay a cuarenta metros tiene un nombre ☢️\nA = Cerráis la tapa para siempre  ·  B = Os quedáis a escucharlo\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
-    "comentario_fijado": "🗳️ Final de temporada… ¿o no? 👇"
-  },
-  "portada": {
-    "plano": "f1",
-    "texto": "¿LO ESCUCHAS?"
-  },
-  "planos": [
-    {
-      "id": "f1",
-      "imagen": "nueva_amanecer",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "f1",
-          "tipo": "narrador",
-          "texto": "Por primera vez en cuarenta años, sale el *sol* en Valdecruces."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2,
-      "compone": {
-        "fondo": "campo",
-        "elementos": [
-          {
-            "tipo": "arbol",
-            "x": 0.3,
-            "y": 0.85,
-            "tam": 0.5
-          },
-          {
-            "tipo": "figura",
-            "x": 0.6,
-            "y": 0.85,
-            "tam": 0.3
-          }
-        ],
-        "ceniza": false
-      }
-    },
-    {
-      "id": "f2",
-      "imagen": "dibujo_trampilla",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "f2",
-          "tipo": "nerea",
-          "texto": "Pero Nerea sigue dibujando la trampilla. «Aún tiene *hambre*».",
-          "voz": "Aún tiene hambre."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2
-    },
-    {
-      "id": "f3",
-      "imagen": "radiocasete",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "f3",
-          "tipo": "narrador",
-          "texto": "La cinta de 1986 termina con una frase nueva: «*Gracias* por bajar»."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2,
-      "sonidos": [
-        {
-          "s": "siseo",
-          "en": 0.0,
-          "vol": 0.5
-        }
-      ]
-    },
-    {
-      "id": "f4",
-      "imagen": "sala_filtros",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "f4",
-          "tipo": "narrador",
-          "texto": "La trampilla está abierta. Y desde abajo, algo *dice tu nombre*."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2,
-      "sonidos": [
-        {
-          "s": "golpe_grave",
-          "fin": -0.6,
-          "vol": 0.9
-        }
-      ],
-      "temblor": [
-        [
-          "fin-0.6",
-          0.5,
-          0.015
-        ]
-      ]
-    },
-    {
-      "id": "99",
-      "imagen": "tarjetas",
-      "tarjetas": {
-        "A": "Cerráis la tapa para siempre",
-        "B": "Os quedáis a escucharlo",
-        "pie": "VOTA A O B EN LOS COMENTARIOS",
-        "mini_a": [
-          "sala_filtros",
-          [
-            140,
-            700,
-            940,
-            1400
-          ]
-        ],
-        "mini_b": [
-          "radiocasete",
-          [
-            140,
-            700,
-            940,
-            1400
-          ]
-        ]
-      },
-      "camara": {
-        "zoom": [
-          1.0,
-          1.0
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.5
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "q99",
-          "tipo": "narrador",
-          "texto": "¿Cerráis la tapa para siempre, o os quedáis a escucharlo? *A o B.*"
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 1.0,
-      "sin_subtitulos": true,
-      "sonidos": [
-        {
-          "s": "clic",
-          "en": 0.05,
-          "vol": 0.6
-        }
-      ]
-    }
+ "_ayuda": "Guion de reserva escrito por adelantado. El piloto pone delante UNA apertura según el camino.",
+ "serie": "COTA −40",
+ "miniserie": "EL PUEBLO",
+ "parte": 3,
+ "duracion_max": 60,
+ "velocidad_voz": 1.0,
+ "gancho": "Lo que hay a cuarenta metros tiene un nombre",
+ "titulo": "COTA -40 · Lo que hay a cuarenta metros tiene un nombre",
+ "votos": {
+  "A": [
+   "cerrar",
+   "cerrais",
+   "tapa",
+   "cierra"
   ],
-  "aperturas": {
-    "A": {
-      "id": "u1",
-      "imagen": "mano_volante",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "u1",
-          "tipo": "narrador",
-          "texto": "Le das la mano. Está *caliente*. Y por fin te suelta el recuerdo."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2
-    },
-    "B": {
-      "id": "u1",
-      "imagen": "dani_litera",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
-      "voces": [
-        {
-          "id": "u1",
-          "tipo": "narrador",
-          "texto": "Dices su nombre. Dani llora: «Llevaba *cuarenta años* sin oírlo»."
-        }
-      ],
-      "voz_en": 0.1,
-      "pausa": 0.2
+  "B": [
+   "escuchar",
+   "quedais",
+   "quedarse",
+   "escucha"
+  ]
+ },
+ "publicacion": {
+  "texto": "Lo que hay a cuarenta metros tiene un nombre ☢️\nA = Cerráis la tapa para siempre  ·  B = Os quedáis a escucharlo\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+  "comentario_fijado": "🗳️ Final de temporada… ¿o no? 👇"
+ },
+ "portada": {
+  "plano": "f1",
+  "texto": "¿LO ESCUCHAS?"
+ },
+ "planos": [
+  {
+   "id": "f1",
+   "imagen": "nueva_amanecer",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f1",
+     "tipo": "narrador",
+     "texto": "Por primera vez en cuarenta años, sale el *sol* en Valdecruces."
     }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "compone": {
+    "fondo": "campo",
+    "elementos": [
+     {
+      "tipo": "arbol",
+      "x": 0.3,
+      "y": 0.85,
+      "tam": 0.5
+     },
+     {
+      "tipo": "figura",
+      "x": 0.6,
+      "y": 0.85,
+      "tam": 0.3
+     }
+    ],
+    "ceniza": false
+   }
+  },
+  {
+   "id": "x1",
+   "imagen": "balcon_calle",
+   "voces": [
+    {
+     "id": "x10",
+     "tipo": "narrador",
+     "texto": "Los vecinos salen a los balcones. Se tapan los ojos. Hace mucho que no veían la *luz*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f2",
+   "imagen": "dibujo_trampilla",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f2",
+     "tipo": "nerea",
+     "texto": "Pero Nerea sigue dibujando la trampilla. «Aún tiene *hambre*».",
+     "voz": "Aún tiene hambre."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "x2",
+   "imagen": "cuaderno_1986",
+   "voces": [
+    {
+     "id": "x20",
+     "tipo": "ramiro",
+     "texto": "«Una tapa no se cierra. Solo se *aguanta*. Y yo ya estoy viejo.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f3",
+   "imagen": "radiocasete",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f3",
+     "tipo": "narrador",
+     "texto": "La cinta de 1986 termina con una frase nueva: «*Gracias* por bajar»."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "sonidos": [
+    {
+     "s": "siseo",
+     "en": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "imagen": "telefono_colgando",
+   "voces": [
+    {
+     "id": "x30",
+     "tipo": "linea",
+     "texto": "«Te esperamos en la cota *menos cuarenta*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f4",
+   "imagen": "sala_filtros",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f4",
+     "tipo": "narrador",
+     "texto": "La trampilla está abierta. Y desde abajo, algo *dice tu nombre*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "sonidos": [
+    {
+     "s": "golpe_grave",
+     "fin": -0.6,
+     "vol": 0.9
+    }
+   ],
+   "temblor": [
+    [
+     "fin-0.6",
+     0.5,
+     0.015
+    ]
+   ]
+  },
+  {
+   "id": "x4",
+   "imagen": "tres_siluetas",
+   "voces": [
+    {
+     "id": "x40",
+     "tipo": "narrador",
+     "texto": "Lucía, Ramiro y Nerea te miran. Sois *cuatro*. Como siempre."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "x5",
+   "imagen": "pasillo",
+   "voces": [
+    {
+     "id": "x50",
+     "tipo": "narrador",
+     "texto": "Las luces del pasillo parpadean al ritmo de una respiración *enorme*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "99",
+   "imagen": "tarjetas",
+   "tarjetas": {
+    "A": "Cerráis la tapa para siempre",
+    "B": "Os quedáis a escucharlo",
+    "pie": "VOTA A O B EN LOS COMENTARIOS",
+    "mini_a": [
+     "sala_filtros",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ],
+    "mini_b": [
+     "radiocasete",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ]
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "q99",
+     "tipo": "narrador",
+     "texto": "¿Cerráis la tapa para siempre, o os quedáis a escucharlo? *A o B.*"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 1.0,
+   "sin_subtitulos": true,
+   "sonidos": [
+    {
+     "s": "clic",
+     "en": 0.05,
+     "vol": 0.6
+    }
+   ]
   }
+ ],
+ "aperturas": {
+  "A": {
+   "id": "u1",
+   "imagen": "mano_volante",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "u1",
+     "tipo": "narrador",
+     "texto": "Le das la mano. Está *caliente*. Y por fin te suelta el recuerdo."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  "B": {
+   "id": "u1",
+   "imagen": "dani_litera",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "u1",
+     "tipo": "narrador",
+     "texto": "Dices su nombre. Dani llora: «Llevaba *cuarenta años* sin oírlo»."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  }
+ }
 }
