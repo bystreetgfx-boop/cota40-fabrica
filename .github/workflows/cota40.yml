@@ -12,10 +12,11 @@ on:
     - cron: "15 */2 * * *"
     - cron: "43 1-23/2 * * *"   # 2 dic: GitHub se salta turnos; con este hay respuestas cada hora
     - cron: "0 19 * * *"
+    - cron: "0 13 * * *"       # resumen de 15 s a mediodía: recuerda que la votación sigue abierta
   workflow_dispatch:
     inputs:
       tarea:
-        description: "episodio | respuestas | historia | ensayo | comprobar"
+        description: "episodio | respuestas | historia | ensayo | comprobar | resumen"
         default: "episodio"
 permissions:
   contents: write
@@ -47,6 +48,7 @@ jobs:
             case "${{ github.event.schedule }}" in
               "45 20 * * *"|"0 22 * * *"|"50 23 * * *") T=episodio ;;
               "0 19 * * *") T=historia ;;
+              "0 13 * * *") T=resumen ;;
               *) T=respuestas ;;
             esac
           fi
@@ -123,6 +125,11 @@ jobs:
       - name: Comprobar redes (sin publicar nada)
         if: steps.que.outputs.tarea == 'comprobar'
         run: python motor/comprobar_redes.py
+
+      - name: Resumen de mediodía (15 s, YouTube + Facebook)
+        if: steps.que.outputs.tarea == 'resumen'
+        continue-on-error: true
+        run: python motor/resumen.py
 
       - name: Historia de Instagram
         if: steps.que.outputs.tarea == 'historia'

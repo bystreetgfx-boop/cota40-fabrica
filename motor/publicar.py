@@ -160,7 +160,7 @@ def youtube(cfg, video, titulo, texto, privacidad="public", largo=False):
 LISTA_YT = RAIZ / "trabajo" / "youtube_lista.json"
 
 
-def youtube_extras(cfg, video_id, comentario):
+def youtube_extras(cfg, video_id, comentario, lista=True):
     """Tras subir: comenta la pregunta desde el canal (más comentarios = más votos) y mete el vídeo en la lista
     de la temporada para que se vean seguidos. Nada de esto puede tumbar la publicación."""
     c = cfg["youtube"]
@@ -173,6 +173,8 @@ def youtube_extras(cfg, video_id, comentario):
             hechos.append("comentario")
         except Exception as e:
             print("youtube: no se pudo comentar:", e)
+    if not lista:                                   # los resúmenes no van a la lista de la serie
+        return hechos
     try:
         lista = json.loads(LISTA_YT.read_text(encoding="utf-8")).get("id") if LISTA_YT.exists() else None
         if not lista:
