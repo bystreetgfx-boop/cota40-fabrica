@@ -37,7 +37,30 @@
       "eco": {
         "autor": "@r.a.u.k.y.22",
         "texto": "La a al mil por mil familia es familia"
+      },
+      "votos_recibidos": {
+        "A": 0,
+        "B": 3
       }
+    },
+    {
+      "ep": 3,
+      "guion": "ms01_p3",
+      "fecha": "2026-12-03T00:35",
+      "hora": 0,
+      "duracion": 63.3,
+      "ids": {
+        "youtube": "b19XDlf2EzQ",
+        "facebook": "1181173044775722"
+      },
+      "a_mano": [
+        "instagram",
+        "tiktok"
+      ],
+      "sello": "EL 100 %\nLO ENCERRASTEIS",
+      "eco": null,
+      "cta": "para",
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep03_ms01_p3.json"
     }
   ]
 }

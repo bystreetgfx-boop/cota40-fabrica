@@ -19,6 +19,16 @@
       "A": "Echas a Dani fuera",
       "B": "Lo encierras en la sala de filtros"
     },
-    "eligieron": "B (Lo encierras en la sala de filtros) con 0 votos A y 1 votos B"
+    "eligieron": "B (Lo encierras en la sala de filtros) con 0 votos A y 3 votos B"
+  },
+  {
+    "ep": 3,
+    "guion": "ms01_p3",
+    "resumen": "",
+    "narracion": "Encierras a Dani en la sala de filtros. Al amanecer, la puerta está abierta y el candado, mordido. El Geiger se vuelve loco. Pero no apunta a la puerta: apunta al suelo. Ramiro aparta un bidón. Debajo, una trampilla oxidada con unos números pintados: menos cuarenta. «En el 86, a cuarenta metros, encontramos algo. Esto no es un refugio: es una tapa.» La alerta de las 3:12 no la mandó Protección Civil. Salió de este sótano. Suena el teléfono de la pared. No está conectado. «Faltan tres.» Lucía cuenta en voz baja. Contigo, sois cuatro. Ramiro baja la mirada. Nerea te da su último dibujo: cuatro figuras bajando. «Ya está despierto.» Y entonces lo oyes. Desde abajo, alguien te llama con la voz de Dani.",
+    "opciones": {
+      "A": "Bajas con Ramiro a la cota −40",
+      "B": "Huyes con Lucía y Nerea"
+    }
   }
 ]

@@ -6,7 +6,7 @@
       "guion": "ms01_p1",
       "vistas": 1190,
       "comentarios": 25,
-      "retencion": null,
+      "retencion": 71.1,
       "votos": {
         "A": 8,
         "B": 4
@@ -24,6 +24,7 @@
   },
   "ajustes": {
     "duracion_max": 60,
-    "velocidad_voz": 1.0
+    "velocidad_voz": 1.0,
+    "retencion_media": 71.1
   }
 }

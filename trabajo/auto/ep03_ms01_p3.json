@@ -25,7 +25,7 @@
     ]
   },
   "publicacion": {
-    "texto": "El refugio no se construyó para una guerra. Se construyó como una tapa 🕳️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Bajas con Ramiro a la cota −40  ·  B = Huyes con Lucía y Nerea\nComenta A o B 👇 Lo más votado decide dónde empieza la miniserie 2.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "texto": "El refugio no se construyó para una guerra. Se construyó como una tapa 🕳️\n⚠️ Sin vuestros votos la historia SE PARA. Comenta A o B 👇\nA = Bajas con Ramiro a la cota −40  ·  B = Huyes con Lucía y Nerea\nComenta A o B 👇 Lo más votado decide dónde empieza la miniserie 2.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
     "comentario_fijado": "🗳️ Final de LA ALARMA. ¿Qué hay a cuarenta metros? 👀"
   },
   "portada": {
@@ -224,7 +224,7 @@
       "tarjetas": {
         "A": "Bajas con Ramiro a la cota −40",
         "B": "Huyes con Lucía y Nerea",
-        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
+        "pie": "COMENTA A O B · SIN VOTOS NO HAY EP 4",
         "mini_a": [
           "sala_filtros",
           [
@@ -253,7 +253,7 @@
         {
           "id": "cta",
           "tipo": "narrador",
-          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
+          "texto": "Comenta A o B. Sin tus votos, la historia se *para*."
         }
       ],
       "voz_en": 0.1,
@@ -270,5 +270,5 @@
   ],
   "insignia": "EP 3",
   "sello": "EL 100 %\nLO ENCERRASTEIS",
-  "cta": "bunker"
+  "cta": "para"
 }
