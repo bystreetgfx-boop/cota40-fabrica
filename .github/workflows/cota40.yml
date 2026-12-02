@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: "45 20 * * *"
     - cron: "0 22 * * *"
+    - cron: "50 23 * * *"      # rescate: si los dos turnos anteriores no salieron, monta y publica ya
     - cron: "15 */2 * * *"
     - cron: "43 1-23/2 * * *"   # 2 dic: GitHub se salta turnos; con este hay respuestas cada hora
     - cron: "0 19 * * *"
@@ -44,7 +45,7 @@ jobs:
           T="${{ github.event.inputs.tarea }}"
           if [ -z "$T" ]; then
             case "${{ github.event.schedule }}" in
-              "45 20 * * *"|"0 22 * * *") T=episodio ;;
+              "45 20 * * *"|"0 22 * * *"|"50 23 * * *") T=episodio ;;
               "0 19 * * *") T=historia ;;
               *) T=respuestas ;;
             esac

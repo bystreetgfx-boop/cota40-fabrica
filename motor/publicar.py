@@ -157,6 +157,53 @@ def youtube(cfg, video, titulo, texto, privacidad="public", largo=False):
     return json.loads(cuerpo)["id"]
 
 
+LISTA_YT = RAIZ / "trabajo" / "youtube_lista.json"
+
+
+def youtube_extras(cfg, video_id, comentario):
+    """Tras subir: comenta la pregunta desde el canal (más comentarios = más votos) y mete el vídeo en la lista
+    de la temporada para que se vean seguidos. Nada de esto puede tumbar la publicación."""
+    c = cfg["youtube"]
+    cab = {"Authorization": f"Bearer {_token_youtube(c)}"}
+    hechos = []
+    if comentario:
+        try:
+            pedir("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", "POST", cabeceras=cab,
+                  json_body={"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": comentario}}}})
+            hechos.append("comentario")
+        except Exception as e:
+            print("youtube: no se pudo comentar:", e)
+    try:
+        lista = json.loads(LISTA_YT.read_text(encoding="utf-8")).get("id") if LISTA_YT.exists() else None
+        if not lista:
+            lista = pedir("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", "POST", cabeceras=cab,
+                          json_body={"snippet": {"title": "COTA −40 · La serie (en orden)", "defaultLanguage": "es",
+                                                 "description": "Serie de terror interactiva: tú decides con A o B en "
+                                                                "los comentarios. Empieza por el EP 1."},
+                                     "status": {"privacyStatus": "public"}})["id"]
+            LISTA_YT.write_text(json.dumps({"id": lista}), encoding="utf-8")
+        pedir("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", "POST", cabeceras=cab,
+              json_body={"snippet": {"playlistId": lista, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+        hechos.append("lista")
+    except Exception as e:
+        print("youtube: no se pudo añadir a la lista:", e)
+    return hechos
+
+
+def facebook_comentar(cfg, video_id, comentario):
+    """La página comenta la pregunta en su propio reel (si el token lo permite)."""
+    c = cfg.get("facebook", {})
+    if not comentario or not rellenado(c.get("token")):
+        return False
+    try:
+        pedir(f"https://graph.facebook.com/{c.get('version', 'v25.0')}/{video_id}/comments", "POST",
+              form={"message": comentario, "access_token": c["token"]})
+        return True
+    except Exception as e:
+        print("facebook: no se pudo comentar:", e)
+        return False
+
+
 # ======================= TIKTOK =======================
 def tiktok(cfg, video, texto):
     c = cfg["tiktok"]
@@ -298,6 +345,12 @@ def publicar(carpeta, prueba=False):
     def pie(red):
         nombres = {"youtube": "▶️ YouTube", "instagram": "📸 Instagram", "facebook": "📘 Facebook"}
         lineas = [f"{v} {en[k]}" for k, v in nombres.items() if k != red and rellenado(en.get(k))]
+        try:
+            lista = json.loads(LISTA_YT.read_text(encoding="utf-8")).get("id") if LISTA_YT.exists() else None
+        except Exception:
+            lista = None
+        if lista:
+            lineas.insert(0, f"📺 La serie entera, en orden: https://www.youtube.com/playlist?list={lista}")
         if rellenado(en.get("paypal")):
             lineas.append(f"☕ Apoya al creador: {en['paypal']}")
         return ("\n\n" + "\n".join(lineas)) if lineas else ""
@@ -315,6 +368,11 @@ def publicar(carpeta, prueba=False):
         try:
             resultado[nombre] = fn()
             print(f"{nombre}: publicado ({resultado[nombre]})")
+            comentario = meta.get("comentario") or "🗳️ ¿A o B? Comenta tu voto: lo más votado decide el próximo episodio."
+            if nombre == "youtube":
+                print("youtube extras:", youtube_extras(cfg, resultado[nombre], comentario))
+            elif nombre == "facebook":
+                print("facebook comentario:", facebook_comentar(cfg, resultado[nombre], comentario))
         except Exception as e:  # una plataforma caída no para las demás: pasa a manual
             errores.append(f"{nombre}: {e}")
             a_mano.append(nombre)

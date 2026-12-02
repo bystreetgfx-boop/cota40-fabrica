@@ -350,7 +350,7 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
             g = leer(ruta, {})
             asegurar_votacion(cfg, n, g.get("votos", {}))
             video = montar_seguro(ruta)
-            escribir(video.parent / "episodio.json", {"video": video.name, "titulo": g["titulo"],
+            escribir(video.parent / "episodio.json", {"video": video.name, "titulo": g["titulo"], "comentario": g.get("publicacion", {}).get("comentario_fijado", ""),
                                                       "texto": g.get("publicacion", {}).get("texto", "")})
             pend = {"ep": n, "guion": f"especial_ep{n:02d}", "ruta_guion": str(ruta), "video": str(video),
                     "hora": elegir_hora(ap), "sello": None, "eco": None, "cta": g.get("cta"),
@@ -424,7 +424,7 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
     log(f"montando EP {n} ({siguiente})…")
     video = montar_seguro(ruta)
     carpeta = video.parent
-    escribir(carpeta / "episodio.json", {"video": video.name, "titulo": g["titulo"],
+    escribir(carpeta / "episodio.json", {"video": video.name, "titulo": g["titulo"], "comentario": g.get("publicacion", {}).get("comentario_fijado", ""),
                                          "texto": g.get("publicacion", {}).get("texto", "")})
 
     hora = elegir_hora(ap)
@@ -452,8 +452,12 @@ def esperar_hora(cfg, ya, hora=None):
     if fija and "--ahora" not in sys.argv:
         hh, mm = (int(x) for x in fija.split(":"))
         momento = dt.datetime.combine(dt.date.today(), dt.time(hh, mm))
-        if momento < dt.datetime.now() - dt.timedelta(minutes=30):
+        tarde = (dt.datetime.now() - momento).total_seconds()
+        if tarde > 6 * 3600:                              # la hora de hoy pasó hace mucho: toca la de mañana
             momento += dt.timedelta(days=1)
+        elif tarde > 0:                                   # GitHub se retrasó: se publica ya, no 24 h después
+            log(f"voy {int(tarde // 60)} min tarde sobre las {fija}: publico ya")
+            return
         espera = (momento - dt.datetime.now()).total_seconds()
         if espera > 0:
             log(f"listo; espero a las {fija} para publicar")
