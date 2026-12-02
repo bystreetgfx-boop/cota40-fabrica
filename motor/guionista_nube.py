@@ -1,7 +1,7 @@
 """GUIONISTA SIN CLAUDE: escribe el siguiente guion con la API gratuita de Gemini (Google AI Studio).
 Clave en config.json → escritor.gemini_key (o variable de entorno GEMINI_API_KEY). Modelo gratis: gemini-2.5-flash.
   python guionista_nube.py <id_guion> <n_episodio> "<lo que eligió el público>"
-Valida el guion igual que los de reserva (escenas que existen, 120–140 palabras, 10–11 planos, tarjetas A/B) y lo reintenta 3 veces.
+Valida el guion igual que los de reserva (escenas que existen, 135–150 palabras, 10–11 planos, tarjetas A/B) y lo reintenta 3 veces.
 """
 import json
 import os
@@ -44,8 +44,8 @@ LO QUE HA PASADO (últimos episodios):
 EL PÚBLICO ACABA DE ELEGIR: {eleccion}. El episodio empieza mostrando la consecuencia de esa decisión.
 
 REGLAS:
-- DURACIÓN: el episodio debe durar unos 50 segundos de voz. Por eso: 10 u 11 planos + el plano final de tarjetas
-  (id "99", imagen "tarjetas") y ENTRE 120 Y 140 PALABRAS habladas en total (cuéntalas). Nunca menos de 120.
+- DURACIÓN: el episodio debe durar casi 60 segundos de voz (la promo va aparte, después). Por eso: 10 u 11 planos + el plano final de tarjetas
+  (id "99", imagen "tarjetas") y ENTRE 135 Y 150 PALABRAS habladas en total (cuéntalas). Nunca menos de 135.
 - CALIDAD (es lo más importante):
   · Plano 1: gancho brutal en la primera frase (consecuencia directa de lo que eligió el público).
   · Escalada: cada plano añade una pista, una amenaza o un detalle sensorial concreto (olor, sonido, frío, luz).
@@ -84,8 +84,8 @@ def validar(g):
                 if o not in montar.ESCENAS and o not in comp:
                     fallos.append(f"miniatura «{o}» no existe")
     palabras = sum(len(re.sub(r"\*", "", v.get("voz") or v.get("texto", "")).split()) for p in planos for v in p.get("voces", []))
-    if not 115 <= palabras <= 150:
-        fallos.append(f"{palabras} palabras (hacen falta 120–140)")
+    if not 130 <= palabras <= 160:
+        fallos.append(f"{palabras} palabras (hacen falta 135–150)")
     escenas = [p.get("imagen") for p in planos if p.get("imagen") != "tarjetas"]
     if len(escenas) < 9:
         fallos.append(f"solo {len(escenas)} planos (hacen falta 10 u 11 más las tarjetas)")

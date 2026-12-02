@@ -140,6 +140,19 @@
    "pausa": 0.2
   },
   {
+   "id": "y1",
+   "imagen": "telefono_colgando",
+   "voces": [
+    {
+     "id": "y10",
+     "tipo": "narrador",
+     "texto": "Un teléfono sin cable cuelga de la pared. Gotea. Huele a *hierro*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
    "id": "s3",
    "imagen": "geiger_loco",
    "camara": {

@@ -80,6 +80,19 @@
    "pausa": 0.2
   },
   {
+   "id": "y1",
+   "imagen": "geiger",
+   "voces": [
+    {
+     "id": "y10",
+     "tipo": "narrador",
+     "texto": "El contador de Ramiro chasquea cada vez que pasáis junto a un *vecino*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
    "id": "h2",
    "imagen": "nueva_calle_ceniza",
    "camara": {
@@ -176,6 +189,24 @@
      "id": "x30",
      "tipo": "narrador",
      "texto": "Tu móvil vibra. Un mensaje de Dani: «¿Por qué os vais *sin mí*?»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "y2",
+   "imagen": "pasillo",
+   "voces": [
+    {
+     "id": "y20",
+     "tipo": "dani",
+     "texto": "«Os estoy viendo desde *dentro*.»"
+    },
+    {
+     "id": "y21",
+     "tipo": "narrador",
+     "texto": "La voz no sale del móvil. Sale del refugio."
     }
    ],
    "voz_en": 0.1,

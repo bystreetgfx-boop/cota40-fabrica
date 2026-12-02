@@ -91,6 +91,19 @@
    "pausa": 0.2
   },
   {
+   "id": "y1",
+   "imagen": "telefono",
+   "voces": [
+    {
+     "id": "y10",
+     "tipo": "narrador",
+     "texto": "En la plaza, la cabina suena por última vez. Nadie la coge. Y se *calla*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
    "id": "f2",
    "imagen": "dibujo_trampilla",
    "camara": {
@@ -128,6 +141,19 @@
      "id": "x20",
      "tipo": "ramiro",
      "texto": "«Una tapa no se cierra. Solo se *aguanta*. Y yo ya estoy viejo.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "y2",
+   "imagen": "geiger_loco",
+   "voces": [
+    {
+     "id": "y20",
+     "tipo": "narrador",
+     "texto": "El contador vuelve a moverse. Despacio. Desde abajo, desde la *cota menos cuarenta*."
     }
    ],
    "voz_en": 0.1,

@@ -135,6 +135,20 @@
    "pausa": 0.2
   },
   {
+   "id": "y1",
+   "imagen": "radiocasete",
+   "voces": [
+    {
+     "id": "y10",
+     "tipo": "narrador",
+     "texto": "En algún sitio, la cinta de 1986 repite la norma: no abras a quien diga tu *nombre*.",
+     "voz": "En algún sitio, la cinta de mil novecientos ochenta y seis repite la norma: no abras a quien diga tu nombre."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
    "id": "w3",
    "imagen": "cuaderno_1986",
    "camara": {

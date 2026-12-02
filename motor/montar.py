@@ -573,8 +573,7 @@ def montar(ruta_guion, previa=False, solo_audio=False):
     audio = voces(g, trabajo)
     plan, total = linea_de_tiempo(g, audio)
     tope = g.get("duracion_max", 60)
-    hueco_cta = 4.5 if (not previa and g.get("cta", True) and (RAIZ / "marca" / "cta_final.mp4").exists()) else 0
-    objetivo = tope - hueco_cta                      # que quepa el cierre de PayPal y no se pase nunca del minuto
+    objetivo = tope                                  # el episodio dura hasta 60 s; el cierre de PayPal va DESPUÉS
     if total > objetivo:                             # 1) pausas más cortas
         for p in g["planos"]:
             p["pausa"] = min(p.get("pausa", 0.3), 0.12)
@@ -624,9 +623,9 @@ def montar(ruta_guion, previa=False, solo_audio=False):
     proc.stdin.close()
     proc.wait()
 
-    # cierre: me gusta · sígueme · PayPal (marca\cta_final.mp4), solo si el total sigue en 60 s o menos
+    # cierre: me gusta · sígueme · PayPal (marca\cta_final.mp4), SIEMPRE después del minuto de episodio
     cta = RAIZ / "marca" / "cta_final.mp4"
-    if not previa and g.get("cta", True) and cta.exists() and total + 4.5 <= g.get("duracion_max", 60):
+    if not previa and g.get("cta", True) and cta.exists():
         log("     añadiendo el cierre (me gusta · sígueme · PayPal)")
         tmp = destino.with_name(destino.stem + "_cta.mp4")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(destino), "-i", str(cta), "-filter_complex",

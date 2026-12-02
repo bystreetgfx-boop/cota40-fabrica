@@ -142,6 +142,19 @@
    "pausa": 0.2
   },
   {
+   "id": "y1",
+   "imagen": "dibujo_nerea",
+   "voces": [
+    {
+     "id": "y10",
+     "tipo": "narrador",
+     "texto": "Recuerdas el dibujo de Nerea: cuatro figuras bajando. Una de ellas llevaba tu *chaqueta*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
    "id": "b3",
    "imagen": "cuaderno_1986",
    "camara": {

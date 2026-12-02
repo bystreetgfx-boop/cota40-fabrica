@@ -140,6 +140,19 @@
    "pausa": 0.2
   },
   {
+   "id": "y1",
+   "imagen": "tunel",
+   "voces": [
+    {
+     "id": "y10",
+     "tipo": "narrador",
+     "texto": "Las calles terminan en el túnel. Todas. Como si el pueblo hubiera *bajado* andando."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
    "id": "p3",
    "imagen": "cuaderno_1986",
    "camara": {

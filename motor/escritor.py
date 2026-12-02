@@ -53,7 +53,7 @@ CATALOGO = {
 }
 VOCES = {"narrador": "el narrador (te habla de tú)", "cinta": "la cinta de 1986 (normas)", "ramiro": "Ramiro, viejo y grave",
          "nerea": "Nerea, niña (habla muy poco, frases de 2-4 palabras)", "dani": "Dani tras una puerta", "linea": "voz por teléfono"}
-MAX_PALABRAS = 145                # unos 50 s de voz: el episodio llega al minuto con la promo
+MAX_PALABRAS = 150                # casi 60 s de voz; la promo de PayPal va después
 
 REGLAS = """Eres el guionista de COTA −40, una serie de terror interactiva en vídeos verticales de menos de 60 segundos.
 MUNDO: un refugio antinuclear de 1986 bajo el ayuntamiento de Valdecruces, un pueblo de Castilla. A las 3:12 llegó una alerta
@@ -64,7 +64,7 @@ segunda persona), Lucía (enfermera, quiere salvar a todos), Ramiro (viejo alba�
 Nerea (niña de 8 años que casi no habla y dibuja lo que va a pasar), Dani (tu hermano pequeño, o algo que copia su voz).
 ESTILO: frases cortas, segunda persona («abres», «oyes»), tensión que sube, un detalle raro o pista por episodio, terror
 psicológico, nada de gore explícito. El episodio termina en una decisión con dos opciones claras y cortas (A y B).
-ESTRUCTURA: 10 planos + la pregunta final. Entre 120 y {max} palabras en total (unos 50 segundos de voz). El narrador cuenta al menos 7 planos, de 12 a 18 palabras cada uno; al menos 2 personajes dicen frases cortas. Cada plano en una escena distinta. Gancho fuerte al empezar, una pista nueva en cada plano y un giro antes de la pregunta.
+ESTRUCTURA: 10 planos + la pregunta final. Entre 135 y {max} palabras en total (casi 60 segundos de voz). El narrador cuenta al menos 7 planos, de 12 a 18 palabras cada uno; al menos 2 personajes dicen frases cortas. Cada plano en una escena distinta. Gancho fuerte al empezar, una pista nueva en cada plano y un giro antes de la pregunta.
 Marca con *asteriscos* la palabra clave de cada plano (sale en verde).
 ESCENAS YA DIBUJADAS (dentro del refugio): {escenas}
 ESCENAS NUEVAS: también puedes salir del refugio componiendo una escena con "escena": "nueva" y un campo "compone":

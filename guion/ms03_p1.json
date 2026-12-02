@@ -157,6 +157,19 @@
    "pausa": 0.2
   },
   {
+   "id": "y1",
+   "imagen": "puerta_pies",
+   "voces": [
+    {
+     "id": "y10",
+     "tipo": "narrador",
+     "texto": "Junto a las huellas grandes, unas pequeñas. Del tamaño de las de *Nerea*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
    "id": "q3",
    "imagen": "dibujo_nerea",
    "camara": {
