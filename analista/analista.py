@@ -18,7 +18,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
+FALLOS = []          # plataformas que hoy no se han podido leer (el piloto no para la historia por falta de votos)
+
+
 def ejecutar(demo=False):
+    FALLOS.clear()
     cfg = cargar_config()
     hoy = dt.date.today().isoformat()
     registro = [f"{dt.datetime.now():%Y-%m-%d %H:%M} · lectura {'DEMO' if demo else 'real'}"]
@@ -29,12 +33,13 @@ def ejecutar(demo=False):
         registro.append("datos inventados para la demostración")
     else:
         db = abrir_db()
-        for nombre, fn in [("YouTube", fuentes.youtube), ("Instagram", fuentes.instagram),
+        for nombre, fn in [("YouTube", fuentes.youtube), ("Instagram", fuentes.instagram), ("Facebook", fuentes.facebook),
                            ("TikTok", fuentes.tiktok), ("Entrada manual", fuentes.manual)]:
             try:
                 registro.append(f"{nombre}: {fn(cfg, db, hoy)}")
             except Exception as ex:  # una plataforma caída no para las demás
                 registro.append(f"{nombre}: ERROR {ex}")
+                FALLOS.append(nombre)
                 (LOGS / "errores.log").open("a", encoding="utf-8").write(
                     f"\n--- {dt.datetime.now():%Y-%m-%d %H:%M} {nombre}\n{traceback.format_exc()}")
             db.commit()

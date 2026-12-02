@@ -144,6 +144,51 @@ def _instagram_renovar(c, cfg, host):
         pass  # token recién creado (menos de 24 h): se intenta otro día
 
 
+# ======================= FACEBOOK (Reels de la página) =======================
+def facebook(cfg, db, hoy):
+    """Reels de la página: me gusta, comentarios (votos A/B) y, si el token tiene read_insights, reproducciones."""
+    c = cfg.get("facebook", {})
+    if not (rellenado(c.get("token")) and rellenado(str(c.get("page_id", "")))):
+        return "sin configurar"
+    base = f"https://graph.facebook.com/{c.get('version', 'v25.0')}"
+    t, pagina = c["token"], str(c["page_id"])
+    try:
+        yo = pedir(f"{base}/{pagina}", params={"fields": "name,followers_count", "access_token": t})
+        guardar_cuenta(db, hoy, "facebook", yo.get("name", ""), yo.get("followers_count", 0) or 0)
+    except ErrorAPI:
+        pass
+    reels, url, p = [], f"{base}/{pagina}/video_reels", {
+        "fields": "id,description,created_time,permalink_url,likes.summary(true).limit(0),comments.summary(true).limit(0)",
+        "limit": 50, "access_token": t}
+    while url and len(reels) < 200:
+        r = pedir(url, params=p)
+        reels += r.get("data", [])
+        url, p = r.get("paging", {}).get("next"), None
+    for m in reels:
+        vistas = None
+        try:
+            r = pedir(f"{base}/{m['id']}/video_insights", params={"metric": "blue_reels_play_count", "access_token": t}, intentos=1)
+            vistas = next((x["values"][0]["value"] for x in r.get("data", []) if x.get("values")), None)
+        except ErrorAPI:
+            pass  # sin permiso read_insights
+        n_com = (m.get("comments") or {}).get("summary", {}).get("total_count", 0)
+        enlace = m.get("permalink_url") or ""
+        guardar_video(db, hoy, "facebook", m["id"], titulo=(m.get("description") or "").split(chr(10))[0][:90],
+                      publicado=m.get("created_time"),
+                      enlace=("https://www.facebook.com" + enlace) if enlace.startswith("/") else enlace, vistas=vistas,
+                      likes=(m.get("likes") or {}).get("summary", {}).get("total_count", 0), comentarios=n_com)
+        if n_com:
+            try:
+                r = pedir(f"{base}/{m['id']}/comments", params={
+                    "fields": "id,message,from,created_time,like_count", "limit": 100, "access_token": t}, intentos=1)
+                for co in r.get("data", []):
+                    guardar_comentario(db, hoy, "facebook", m["id"], co["id"], (co.get("from") or {}).get("name"),
+                                       co.get("message"), co.get("created_time"), co.get("like_count", 0))
+            except ErrorAPI:
+                pass
+    return f"{len(reels)} reels"
+
+
 # ======================= TIKTOK =======================
 def tiktok(cfg, db, hoy):
     c = cfg["tiktok"]

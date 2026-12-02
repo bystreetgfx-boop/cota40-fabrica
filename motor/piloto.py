@@ -329,7 +329,10 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
                 a, b = a + a2, b + b2
         total = a + b
         minimo = int(cfg.get("publicar", {}).get("votos_minimos", MIN_VOTOS))
-        if total < minimo and not str(ultimo["guion"]).startswith("especial_") and not ensayo:
+        ciegos = [x for x in analista.FALLOS if x in ("YouTube", "Instagram", "Facebook")]
+        if total < minimo and ciegos:
+            log(f"EP {ultimo['ep']}: {total} votos, pero hoy no se pudo leer {', '.join(ciegos)}: no se para; decide el búnker")
+        if total < minimo and not ciegos and not str(ultimo["guion"]).startswith("especial_") and not ensayo:
             # SIN VOTOS NO HAY HISTORIA: hoy no se avanza; especial que lo dice claro y repite la misma pregunta
             log(f"EP {ultimo['ep']}: solo {total} votos (mínimo {minimo}) → la historia se para y se repite la votación")
             n = ultimo["ep"] + 1

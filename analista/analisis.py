@@ -6,7 +6,7 @@ import statistics
 import unicodedata
 from collections import Counter, defaultdict
 
-PLATAFORMAS = ["youtube", "instagram", "tiktok"]
+PLATAFORMAS = ["youtube", "instagram", "facebook", "tiktok"]
 
 
 def normal(texto):
