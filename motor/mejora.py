@@ -199,7 +199,7 @@ def para_el_guionista():
     d = leer(LECCIONES, {})
     if not d.get("lecciones"):
         return ""
-    partes = ["LO QUE HA APRENDIDO EL EQUIPO CON LOS DATOS DEL PÚBLICO (aplícalo, es lo más importante):"]
+    partes = ["LO QUE HA APRENDIDO EL EQUIPO CON LOS DATOS DEL PÚBLICO (aplícalo, es lo más importante; pero la duración NO se toca: 135-150 palabras, unos 60 s de episodio):"]
     partes += [f"- {x}" for x in d.get("lecciones", [])]
     if d.get("evitar"):
         partes += ["EVITA:"] + [f"- {x}" for x in d["evitar"]]
