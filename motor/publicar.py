@@ -228,7 +228,9 @@ def telegram(cfg, texto, video=None):
 def publicar(carpeta, prueba=False):
     carpeta = Path(carpeta)
     cfg = cargar_config()
-    modos = cfg.get("publicar", {})
+    modos = dict(cfg.get("publicar", {}))
+    if (RAIZ / "PAUSA_INSTAGRAM").exists():   # 2 dic 2026: Meta restringió el porfolio Cota40 → Instagram a mano (Telegram)
+        modos["instagram"] = "manual"
     meta = json.loads((carpeta / "episodio.json").read_text(encoding="utf-8"))
     video = carpeta / meta["video"]
     titulo, texto = meta["titulo"], meta["texto"]

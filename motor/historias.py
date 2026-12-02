@@ -141,6 +141,9 @@ def imagen(d0):
 
 
 def main(prueba=False):
+    if not prueba and (RAIZ / "PAUSA_INSTAGRAM").exists():   # 2 dic 2026: Instagram de COTA en pausa (Meta)
+        print("Instagram en pausa (PAUSA_INSTAGRAM): no se sube la historia")
+        return
     d0 = datos()
     if not d0:
         print("Aún no hay episodios publicados")
