@@ -79,7 +79,17 @@ def recuento(db, cfg, n):
     analisis.clasificar_pendientes(db, cfg)
     r = analisis.resumen(db, dt.date.today().isoformat(), cfg)
     v = next((x for x in r["votaciones"] if x["nombre"] == f"EP {n}"), None)
-    return (v["A"], v["B"]) if v else (0, 0)
+    a, b = (v["A"], v["B"]) if v else (0, 0)
+    try:  # 2 dic 2026: votos de Instagram contados a mano y mandados por ntfy («ig A 5 B 2»)
+        import votos_ig
+        votos_ig.actualizar(cfg)
+        ia, ib = votos_ig.extra(n)
+        if ia or ib:
+            log(f"EP {n}: + votos de Instagram (a mano) A={ia} B={ib}")
+        a, b = a + ia, b + ib
+    except Exception as e:  # noqa: BLE001
+        log(f"votos de Instagram: no se pudieron sumar ({e})")
+    return a, b
 
 
 def mejor_comentario(db, cfg, n):

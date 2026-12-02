@@ -109,6 +109,11 @@ jobs:
         if: steps.que.outputs.tarea == 'respuestas'
         run: cd analista && python responder.py
 
+      - name: Votos de Instagram mandados a mano por ntfy («ig A 5 B 2»)
+        if: steps.que.outputs.tarea == 'respuestas'
+        continue-on-error: true
+        run: python motor/votos_ig.py
+
       - name: Analizar vídeos con +24 h y sacar lecciones (1 vez al día)
         if: steps.que.outputs.tarea == 'respuestas'
         continue-on-error: true

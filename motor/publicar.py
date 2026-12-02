@@ -255,11 +255,19 @@ def ntfy_manual(cfg, carpeta, video, titulo, texto, plataformas):
             url = f"https://github.com/{repo}/releases/download/{etiqueta}/{copia.name}"
         else:
             print("ntfy: no se pudo subir el vídeo a releases:", (r.stderr or "")[:200])
-    cuerpo = {"topic": tema, "title": f"COTA −40 · súbelo a {', '.join(plataformas)}", "tags": ["clapper"],
-              "message": f"{titulo}\n\n{texto}"}
+    # 2 dic 2026: el mensaje es SOLO el texto del post (mantener pulsado → copiar, sin tener que recortar nada)
+    # y los botones abren directamente cada app. El vídeo va adjunto: tocarlo → compartir → Instagram/TikTok.
+    ep = re.search(r"EP\s*(\d+)", titulo or "")
+    cuerpo = {"topic": tema, "title": f"COTA −40{' · EP ' + ep.group(1) if ep else ''} · súbelo a {', '.join(plataformas)}",
+              "tags": ["clapper"], "message": texto or titulo}
+    botones = []
     if url:
-        cuerpo.update({"attach": url, "filename": f"{Path(carpeta).name}.mp4", "click": url,
-                       "actions": [{"action": "view", "label": "Descargar vídeo", "url": url}]})
+        botones.append({"action": "view", "label": "⬇️ Vídeo", "url": url})
+    apps = {"instagram": ("📸 Instagram", "instagram://camera"), "tiktok": ("🎵 TikTok", "snssdk1233://")}
+    botones += [{"action": "view", "label": apps[p][0], "url": apps[p][1]} for p in plataformas if p in apps]
+    cuerpo["actions"] = botones[:3]
+    if url:
+        cuerpo.update({"attach": url, "filename": f"{Path(carpeta).name}.mp4", "click": url})
     req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(cuerpo).encode("utf-8"), method="POST",
                                  headers={"Content-Type": "application/json"})
     urllib.request.urlopen(req, timeout=30).read()
