@@ -25,11 +25,11 @@
     ]
   },
   "publicacion": {
-    "texto": "El refugio no se construyó para una guerra. Se construyó como una tapa 🕳️\nA = Bajas con Ramiro a la cota −40  ·  B = Huyes con Lucía y Nerea\nComenta A o B 👇 Lo más votado decide dónde empieza la miniserie 2.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "texto": "El refugio no se construyó para una guerra. Se construyó como una tapa 🕳️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Bajas con Ramiro a la cota −40  ·  B = Huyes con Lucía y Nerea\nComenta A o B 👇 Lo más votado decide dónde empieza la miniserie 2.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
     "comentario_fijado": "🗳️ Final de LA ALARMA. ¿Qué hay a cuarenta metros? 👀"
   },
   "portada": {
-    "plano": "c1",
+    "plano": "c2",
     "texto": "¿QUÉ HAY DEBAJO?"
   },
   "planos": [
@@ -56,7 +56,7 @@
         {
           "id": "a2",
           "tipo": "narrador",
-          "texto": "Encierras a Dani en la sala de filtros. Al amanecer, la puerta está *abierta*."
+          "texto": "Encierras a Dani en la sala de filtros. Al amanecer, la puerta está abierta y el candado, *mordido*."
         }
       ],
       "voz_en": 0.3,
@@ -65,58 +65,32 @@
     },
     {
       "id": "c1",
-      "imagen": "sala_filtros",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.3
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.78
-          ]
-        ]
-      },
+      "imagen": "geiger_loco",
       "voces": [
         {
           "id": "c1",
           "tipo": "narrador",
-          "texto": "Todo acaba en la sala de filtros. En el suelo, una trampilla: *cota menos cuarenta*."
+          "texto": "El Geiger se vuelve loco. Pero no apunta a la puerta: apunta al *suelo*."
         }
       ],
       "voz_en": 0.1,
-      "pausa": 0.2
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.6
+        }
+      ]
     },
     {
       "id": "c2",
-      "imagen": "cuaderno_1986",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.25
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.71,
-            0.6
-          ]
-        ]
-      },
+      "imagen": "bidones",
       "voces": [
         {
-          "id": "r2",
-          "tipo": "ramiro",
-          "texto": "«En el ochenta y seis, a cuarenta metros, encontramos *algo*. Esto no es un refugio. Es una *tapa*.»",
-          "voz": "En el ochenta y seis, a cuarenta metros, encontramos algo. Esto no es un refugio. Es una tapa."
+          "id": "c2",
+          "tipo": "narrador",
+          "texto": "Ramiro aparta un bidón. Debajo, una trampilla oxidada con unos números pintados: *menos cuarenta*."
         }
       ],
       "voz_en": 0.1,
@@ -124,59 +98,28 @@
     },
     {
       "id": "c3",
-      "imagen": "pantalla_remitente",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.15
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.65
-          ]
-        ]
-      },
+      "imagen": "cuaderno_1986",
       "voces": [
         {
-          "id": "c3",
-          "tipo": "narrador",
-          "texto": "La alerta de las 3:12 salió de aquí. De este *sótano*.",
-          "voz": "La alerta de las tres y doce salió de aquí. De este sótano."
+          "id": "r3",
+          "tipo": "ramiro",
+          "texto": "«En el 86, a cuarenta metros, encontramos *algo*. Esto no es un refugio: es una *tapa*.»",
+          "voz": "En el ochenta y seis, a cuarenta metros, encontramos algo. Esto no es un refugio: es una tapa."
         }
       ],
       "voz_en": 0.1,
-      "pausa": 0.2,
-      "sub_y": 1700
+      "pausa": 0.25
     },
     {
       "id": "c4",
-      "imagen": "tres_siluetas",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.2
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.55
-          ]
-        ]
-      },
+      "imagen": "pantalla_remitente",
+      "sub_y": 1700,
       "voces": [
         {
-          "id": "r4",
-          "tipo": "ramiro",
-          "texto": "«Cada cuarenta años necesita compañía. Necesita *cuatro*.»"
+          "id": "c4",
+          "tipo": "narrador",
+          "texto": "La alerta de las 3:12 no la mandó Protección Civil. Salió de este *sótano*.",
+          "voz": "La alerta de las tres y doce no la mandó Protección Civil. Salió de este sótano."
         }
       ],
       "voz_en": 0.1,
@@ -184,33 +127,61 @@
     },
     {
       "id": "c5",
-      "imagen": "dibujo_trampilla",
-      "camara": {
-        "zoom": [
-          1.0,
-          1.35
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.65
-          ]
-        ]
-      },
+      "imagen": "telefono_colgando",
       "voces": [
         {
-          "id": "e5",
+          "id": "c5",
+          "tipo": "narrador",
+          "texto": "Suena el teléfono de la pared. No está *conectado*."
+        },
+        {
+          "id": "l5",
+          "tipo": "linea",
+          "texto": "«Faltan *tres*.»",
+          "voz": "Faltan tres."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.25,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.1,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "imagen": "tres_siluetas",
+      "voces": [
+        {
+          "id": "c6",
+          "tipo": "narrador",
+          "texto": "Lucía cuenta en voz baja. Contigo, sois cuatro. Ramiro baja la *mirada*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "c7",
+      "imagen": "dibujo_trampilla",
+      "voces": [
+        {
+          "id": "c7",
+          "tipo": "narrador",
+          "texto": "Nerea te da su último dibujo: cuatro figuras *bajando*."
+        },
+        {
+          "id": "e7",
           "tipo": "nerea",
           "texto": "«Ya está *despierto*.»",
           "voz": "Ya está despierto."
         }
       ],
-      "voz_en": 0.3,
-      "pausa": 0.4,
+      "voz_en": 0.1,
+      "pausa": 0.35,
       "sonidos": [
         {
           "s": "golpe_grave",
@@ -227,12 +198,33 @@
       ]
     },
     {
-      "id": "c6",
+      "id": "c8",
+      "imagen": "puerta_dentro",
+      "voces": [
+        {
+          "id": "c8",
+          "tipo": "narrador",
+          "texto": "Y entonces lo oyes. Desde abajo, alguien te llama con la voz de *Dani*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.3,
+      "sonidos": [
+        {
+          "s": "susurro",
+          "fin": -1.2,
+          "dur": 1.2,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "c9",
       "imagen": "tarjetas",
       "tarjetas": {
         "A": "Bajas con Ramiro a la cota −40",
         "B": "Huyes con Lucía y Nerea",
-        "pie": "VOTA A O B EN LOS COMENTARIOS",
+        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
         "mini_a": [
           "sala_filtros",
           [
@@ -252,31 +244,20 @@
           ]
         ]
       },
-      "camara": {
-        "zoom": [
-          1.0,
-          1.0
-        ],
-        "centro": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.5,
-            0.5
-          ]
-        ]
-      },
       "voces": [
         {
-          "id": "c6",
+          "id": "c9",
           "tipo": "narrador",
           "texto": "¿Bajas con Ramiro, o huyes con Lucía y Nerea? *A o B.*"
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
         }
       ],
       "voz_en": 0.1,
-      "pausa": 1.0,
+      "pausa": 1.2,
       "sin_subtitulos": true,
       "sonidos": [
         {
@@ -287,5 +268,7 @@
       ]
     }
   ],
-  "insignia": "EP 3"
+  "insignia": "EP 3",
+  "sello": "EL 100 %\nLO ENCERRASTEIS",
+  "cta": "bunker"
 }

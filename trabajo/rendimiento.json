@@ -1,0 +1,42 @@
+{
+  "1": {
+    "ep": 1,
+    "guion": "ms01_p1",
+    "fecha": "2026-12-01T00:37",
+    "duracion": 52.8,
+    "cta": null,
+    "vistas": 1183,
+    "me_gusta": 112,
+    "comentarios": 25,
+    "votos": 12,
+    "votos_A": 8,
+    "votos_B": 4,
+    "retencion": null,
+    "tasa_voto": 1.01,
+    "tasa_gusta": 11.58,
+    "por_plataforma": {
+      "instagram": {
+        "vistas": null,
+        "me_gusta": 84,
+        "comentarios": 21,
+        "retencion": null
+      },
+      "youtube": {
+        "vistas": 1183,
+        "me_gusta": 28,
+        "comentarios": 4,
+        "retencion": null
+      }
+    },
+    "gancho": "Te llega una alerta nuclear a las 3:12",
+    "primera_frase": "3:12. Te despierta una alerta que no habías oído nunca.",
+    "pregunta": "A: Abres a Dani / B: Dejas que se selle",
+    "palabras": 125,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani"
+    ],
+    "escenas_nuevas": 0
+  }
+}

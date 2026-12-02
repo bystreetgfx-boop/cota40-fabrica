@@ -22,3 +22,15 @@ Traceback (most recent call last):
   File "/home/runner/work/cota40-fabrica/cota40-fabrica/analista/comun.py", line 65, in pedir
     raise ErrorAPI(ultimo) from None
 comun.ErrorAPI: HTTP 400: {"error":{"message":"Unsupported get request. Object with ID '17841459445383327' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api","code":100,"type":"GraphMethodE
+
+--- 2026-12-02 09:50 Instagram
+Traceback (most recent call last):
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/analista/analista.py", line 35, in ejecutar
+    registro.append(f"{nombre}: {fn(cfg, db, hoy)}")
+                                 ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/analista/fuentes.py", line 98, in instagram
+    yo = pedir(f"{base}/{yo_id}", params={"fields": "username,followers_count,media_count", "access_token": t})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cota40-fabrica/cota40-fabrica/analista/comun.py", line 78, in pedir
+    raise ErrorAPI(ultimo) from None
+comun.ErrorAPI: HTTP 400: {"error":{"message":"Unsupported get request. Object with ID '17841459445383327' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api","code":100,"type":"GraphMethodE

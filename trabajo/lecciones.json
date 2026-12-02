@@ -1,0 +1,30 @@
+{
+  "lecciones": [
+    "Es obligatorio incluir una llamada a la acción (CTA) hablada y en pantalla al final; la falta de CTA redujo la conversión de votos a solo un 1.01%.",
+    "Los dilemas morales y de lealtad personal ('familia es familia') movilizan al público; debemos enfrentar siempre la supervivencia fría contra el afecto humano.",
+    "El ritmo picado de 11 escenas en 125 palabras funciona excelentemente para mantener el 11.58% de me gusta/comentarios; hay que mantener esa densidad visual.",
+    "El gancho inmersivo en segunda persona con hora precisa ('3:12 AM') retiene bien; la apertura del siguiente episodio debe mantener esa urgencia en tiempo real.",
+    "Debes estructurar la pregunta final enfrentando 'Ética' contra 'Estrategia' para motivar a los usuarios a justificar su voto en comentarios."
+  ],
+  "evitar": [
+    "Olvidar la llamada a la acción explícita ('Comenta A o B') en la locución y en la gráfica final del Short.",
+    "Introducir accesorios o elementos pasivos (como la 'cinta') que no tengan una resolución o tensión directa en los 60 segundos.",
+    "Aumentar la carga de texto por encima de las 125 palabras para no romper el ritmo de corte rápido por escena."
+  ],
+  "probar": [
+    "Incluir una cuenta atrás visual de 5 segundos sobreimpresa en la pantalla de decisión A/B para generar urgencia de voto.",
+    "Iniciar el Episodio 2 validando la opción ganadora en la primera frase ('Abriste a Dani... y ahora la radiación no es lo único que entra').",
+    "Dar al espectador una decisión de 'menor de dos males' donde ambas opciones tengan una consecuencia perturbadora visible."
+  ],
+  "fecha": "2026-12-02T09:50",
+  "episodios_analizados": 1,
+  "nuevas_fotos": 1,
+  "mejores": [
+    {
+      "ep": 1,
+      "gancho": "Te llega una alerta nuclear a las 3:12",
+      "primera_frase": "3:12. Te despierta una alerta que no habías oído nunca.",
+      "nota": 14.6
+    }
+  ]
+}

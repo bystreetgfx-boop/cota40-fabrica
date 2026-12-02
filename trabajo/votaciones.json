@@ -43,5 +43,27 @@
       "encerradle",
       "filtros"
     ]
+  },
+  {
+    "nombre": "EP 3",
+    "videos": [
+      "COTA -40 · EP 3 ·",
+      "c40-ep3"
+    ],
+    "A": [
+      "bajar",
+      "baja",
+      "bajad",
+      "ramiro",
+      "cota"
+    ],
+    "B": [
+      "huir",
+      "huye",
+      "huid",
+      "lucia",
+      "nerea",
+      "salir"
+    ]
   }
 ]
