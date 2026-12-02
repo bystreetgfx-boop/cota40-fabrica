@@ -129,3 +129,31 @@ def guardar_comentario(db, fecha, plataforma, video_id, comentario_id, autor, te
                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (plataforma, video_id, comentario_id, autor or "", texto or "",
                                                   publicado or "", likes or 0, fecha))
     db.execute("UPDATE comentarios SET likes=? WHERE plataforma=? AND comentario_id=?", (likes or 0, plataforma, comentario_id))
+
+
+# ---------------- avisos al móvil por ntfy (2 dic 2026: sustituye al bot de Telegram, que murió) ----------------
+def ntfy_tema(cfg=None):
+    """Canal de ntfy: secreto NTFY_TEMA (nube) → config ntfy.tema → archivo del PC. Nunca se imprime."""
+    import os
+    tema = (os.environ.get("NTFY_TEMA") or ((cfg or {}).get("ntfy") or {}).get("tema") or "").strip()
+    if not tema:
+        f = Path("F:/PZF_MEDIA/00_CONTROL/ntfy_tema.txt")
+        if f.exists():
+            tema = f.read_text(encoding="utf-8").strip()
+    return tema
+
+
+def avisar_ntfy(cfg, texto, titulo="COTA −40", etiqueta="radioactive"):
+    """Manda un aviso de texto al móvil. Devuelve True si salió."""
+    import json as _json
+    import urllib.request
+    tema = ntfy_tema(cfg)
+    if not tema:
+        return False
+    try:
+        cuerpo = _json.dumps({"topic": tema, "title": titulo, "message": texto[:3900], "tags": [etiqueta]}).encode()
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", cuerpo, {"Content-Type": "application/json"}), timeout=30)
+        return True
+    except Exception as e:  # noqa: BLE001
+        print("ntfy: error", str(e)[:150])
+        return False

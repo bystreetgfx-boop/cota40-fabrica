@@ -8,7 +8,7 @@ import shutil
 import sys
 import traceback
 
-from comun import INFORMES, LOGS, DATOS, ErrorAPI, abrir_db, cargar_config, pedir, rellenado
+from comun import INFORMES, LOGS, DATOS, ErrorAPI, abrir_db, avisar_ntfy, cargar_config, pedir, rellenado
 import analisis
 import conclusiones
 import fuentes
@@ -65,11 +65,14 @@ def ejecutar(demo=False):
 
 def avisar_telegram(cfg, r, texto):
     t = cfg.get("telegram", {})
-    if not (rellenado(t.get("bot_token")) and rellenado(t.get("chat_id"))):
-        return
     alertas = "\n".join(f"{'🔴' if n == 'roja' else '🟡' if n == 'amarilla' else '🟢'} {a}" for n, a in r["alertas"])
     votos = "\n".join(f"🗳 {v['nombre']}: A {v['A']} · B {v['B']}" for v in r["votaciones"] if v["total"])
     msg = f"☢️ Búnker · {r['hoy']}\n\n{alertas}\n{votos}\n\n{texto}"[:4000]
+    if not t.get("activo"):  # 2 dic 2026: Telegram muerto → el informe diario llega por ntfy
+        avisar_ntfy(cfg, msg, titulo=f"COTA −40 · analista {r['hoy']}", etiqueta="bar_chart")
+        return
+    if not (rellenado(t.get("bot_token")) and rellenado(t.get("chat_id"))):
+        return
     try:
         pedir(f"https://api.telegram.org/bot{t['bot_token']}/sendMessage", "POST", form={"chat_id": t["chat_id"], "text": msg}, intentos=2)
     except ErrorAPI:

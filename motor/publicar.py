@@ -23,7 +23,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "analista"))
-from comun import ErrorAPI, cargar_config, guardar_config, pedir, rellenado  # noqa: E402
+from comun import ErrorAPI, avisar_ntfy, cargar_config, guardar_config, ntfy_tema, pedir, rellenado  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -203,7 +203,11 @@ def kit_manual(carpeta, video, titulo, texto, plataformas):
 
 
 def telegram(cfg, texto, video=None):
+    """2 dic 2026: el bot de Telegram murió (token 404). Los avisos van ahora por ntfy (solo texto;
+    el vídeo para subir a mano lo manda ntfy_manual). Para volver a Telegram: poner telegram.activo = true."""
     t = cfg.get("telegram", {})
+    if not t.get("activo"):
+        return avisar_ntfy(cfg, texto)
     if not (rellenado(t.get("bot_token")) and rellenado(t.get("chat_id"))):
         return False
     if video and video.stat().st_size < 49e6:
@@ -232,7 +236,7 @@ def ntfy_manual(cfg, carpeta, video, titulo, texto, plataformas):
     import shutil
     import tempfile
     import urllib.request
-    tema = os.environ.get("NTFY_TEMA") or cfg.get("ntfy", {}).get("tema", "")
+    tema = ntfy_tema(cfg)
     if not rellenado(tema):
         return False
     url = None
@@ -306,11 +310,14 @@ def publicar(carpeta, prueba=False):
     if a_mano:
         ligero = kit_manual(carpeta, video, titulo, texto, a_mano)
         aviso += f"Súbelo tú en: {', '.join(a_mano)} (vídeo y texto en este mensaje)\n\n{titulo}\n\n{texto}"
-        telegram(cfg, aviso, ligero if ligero.stat().st_size < 49e6 else None)
+        if cfg.get("telegram", {}).get("activo"):  # sin Telegram, ntfy_manual ya lleva vídeo y texto (no duplicar)
+            telegram(cfg, aviso, ligero if ligero.stat().st_size < 49e6 else None)
         try:
             ntfy_manual(cfg, carpeta, ligero, titulo, texto, a_mano)
         except Exception as e:  # el aviso nunca debe parar la publicación
             print("ntfy: error", e)
+        if errores:
+            telegram(cfg, f"☢️ COTA −40 · {titulo}\nErrores al publicar: " + " | ".join(errores))
     elif errores:
         telegram(cfg, aviso + "\nErrores: " + " | ".join(errores))
     (carpeta / "publicado.json").write_text(json.dumps({"ids": resultado, "a_mano": a_mano, "errores": errores,

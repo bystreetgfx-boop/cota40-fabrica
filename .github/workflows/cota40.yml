@@ -36,7 +36,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Qué toca
         id: que
@@ -60,7 +60,7 @@ jobs:
           printf '%s' "$WEB" > web/.token_hosting.json
           mkdir -p trabajo logs datos salida PRUEBAS
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -73,7 +73,7 @@ jobs:
 
       - name: Modelos de voz (caché, solo se descargan la primera vez)
         if: steps.que.outputs.tarea == 'episodio' || steps.que.outputs.tarea == 'ensayo'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             voz_humana/hf
@@ -99,7 +99,7 @@ jobs:
 
       - name: Guardar el vídeo del ensayo para revisarlo
         if: steps.que.outputs.tarea == 'ensayo'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ensayo
           path: salida/**/*.mp4
