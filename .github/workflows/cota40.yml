@@ -1,7 +1,7 @@
 # COTA −40 en la nube (GitHub Actions, gratis en repositorio público). No necesita el PC ni Claude.
 # Horas en UTC (Madrid = UTC+1 en invierno, UTC+2 en verano):
 #   episodio   20:45 UTC → votos + guion (si falta: Gemini) + montaje + espera + publica a las 00:35 (hora de Madrid)
-#   respuestas cada 2 h  → contesta comentarios nuevos
+#   respuestas cada hora (:15 pares, :43 impares) → contesta comentarios nuevos
 #   historia   19:00 UTC → historia de Instagram con la votación
 name: COTA-40
 on:
@@ -9,6 +9,7 @@ on:
     - cron: "45 20 * * *"
     - cron: "0 22 * * *"
     - cron: "15 */2 * * *"
+    - cron: "43 1-23/2 * * *"   # 2 dic: GitHub se salta turnos; con este hay respuestas cada hora
     - cron: "0 19 * * *"
   workflow_dispatch:
     inputs:
