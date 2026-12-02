@@ -3,6 +3,7 @@ Cada función guarda en la base de datos la foto del día (métricas, seguidores
 import csv
 import datetime as dt
 import hashlib
+from pathlib import Path
 
 from comun import (ENTRADA, ErrorAPI, guardar_comentario, guardar_config, guardar_cuenta, guardar_video,
                    pedir, rellenado)
@@ -89,6 +90,8 @@ def instagram(cfg, db, hoy):
     c = cfg["instagram"]
     if not rellenado(c.get("token")):
         return "sin configurar"
+    if (Path(__file__).resolve().parent.parent / "PAUSA_INSTAGRAM").exists():   # 2 dic 2026: IG de COTA bloqueado por Meta
+        return "en pausa (votos a mano por ntfy)"
     host = "https://graph.facebook.com" if c["token"].startswith("EAA") else "https://graph.instagram.com"
     base = f"{host}/{c.get('version', 'v25.0')}"
     _instagram_renovar(c, cfg, host)
