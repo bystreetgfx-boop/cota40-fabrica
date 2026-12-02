@@ -31,3 +31,29 @@ else:
 
 yt = c.get("youtube", {})
 print("YouTube:", "configurado (refresh_token)" if yt.get("refresh_token") else "SIN refresh_token")
+
+# YouTube: pedir un token nuevo con el refresh_token (no publica nada)
+if yt.get("refresh_token") and yt.get("client_id") and yt.get("client_secret"):
+    import urllib.parse
+    try:
+        datos = urllib.parse.urlencode({"client_id": yt["client_id"], "client_secret": yt["client_secret"],
+                                        "refresh_token": yt["refresh_token"], "grant_type": "refresh_token"}).encode()
+        tok = json.loads(urllib.request.urlopen("https://oauth2.googleapis.com/token", datos, timeout=30).read())
+        print("YouTube: token renovado OK" if tok.get("access_token") else "YouTube: ERROR sin access_token")
+    except Exception as e:
+        print("YouTube: ERROR al renovar el token", str(e)[:150])
+
+# ntfy: aviso de prueba al móvil (solo texto)
+import os
+tema = os.environ.get("NTFY_TEMA", "").strip() or c.get("ntfy", {}).get("tema", "")
+if tema:
+    try:
+        cuerpo = json.dumps({"topic": tema, "title": "COTA −40 · prueba desde la nube",
+                             "message": "Si ves esto, los avisos para subir a mano funcionan.",
+                             "tags": ["white_check_mark"]}).encode()
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", cuerpo, {"Content-Type": "application/json"}), timeout=30)
+        print("ntfy: aviso de prueba enviado")
+    except Exception as e:
+        print("ntfy: ERROR", str(e)[:150])
+else:
+    print("ntfy: SIN tema (falta el secreto NTFY_TEMA)")
