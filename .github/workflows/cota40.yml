@@ -34,6 +34,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ESCRITOR_MODELO: qwen2.5:7b
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
     steps:
       - uses: actions/checkout@v4
 

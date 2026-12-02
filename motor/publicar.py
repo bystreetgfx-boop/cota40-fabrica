@@ -224,12 +224,51 @@ def telegram(cfg, texto, video=None):
     return True
 
 
+def ntfy_manual(cfg, carpeta, video, titulo, texto, plataformas):
+    """2 dic 2026: aviso al móvil por ntfy (la app que Pablo ya usa) con el vídeo para descargar y el texto para copiar.
+    El vídeo se sube como «release» del repositorio público (el enlace no caduca). Tema: NTFY_TEMA o config ntfy.tema."""
+    import os
+    import re
+    import shutil
+    import tempfile
+    import urllib.request
+    tema = os.environ.get("NTFY_TEMA") or cfg.get("ntfy", {}).get("tema", "")
+    if not rellenado(tema):
+        return False
+    url = None
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if repo and shutil.which("gh"):
+        etiqueta = "manual-" + re.sub(r"[^A-Za-z0-9_.-]", "-", Path(carpeta).name)
+        copia = Path(tempfile.mkdtemp()) / f"{etiqueta}.mp4"
+        shutil.copy(video, copia)
+        r = subprocess.run(["gh", "release", "create", etiqueta, str(copia), "-R", repo, "--title", titulo,
+                            "--notes", f"Para subir a mano en: {', '.join(plataformas)}\n\n{texto}"],
+                           capture_output=True, text=True)
+        if r.returncode != 0 and "already exists" in (r.stderr or ""):
+            r = subprocess.run(["gh", "release", "upload", etiqueta, str(copia), "-R", repo, "--clobber"],
+                               capture_output=True, text=True)
+        if r.returncode == 0:
+            url = f"https://github.com/{repo}/releases/download/{etiqueta}/{copia.name}"
+        else:
+            print("ntfy: no se pudo subir el vídeo a releases:", (r.stderr or "")[:200])
+    cuerpo = {"topic": tema, "title": f"COTA −40 · súbelo a {', '.join(plataformas)}", "tags": ["clapper"],
+              "message": f"{titulo}\n\n{texto}"}
+    if url:
+        cuerpo.update({"attach": url, "filename": f"{Path(carpeta).name}.mp4", "click": url,
+                       "actions": [{"action": "view", "label": "Descargar vídeo", "url": url}]})
+    req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(cuerpo).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    urllib.request.urlopen(req, timeout=30).read()
+    print("ntfy: aviso enviado" + (f" con el vídeo ({url})" if url else ""))
+    return True
+
+
 # ======================= TODO JUNTO =======================
 def publicar(carpeta, prueba=False):
     carpeta = Path(carpeta)
     cfg = cargar_config()
     modos = dict(cfg.get("publicar", {}))
-    if (RAIZ / "PAUSA_INSTAGRAM").exists():   # 2 dic 2026: Meta restringió el porfolio Cota40 → Instagram a mano (Telegram)
+    if (RAIZ / "PAUSA_INSTAGRAM").exists():   # 2 dic 2026: Meta restringió el porfolio Cota40 → Instagram a mano (aviso por ntfy)
         modos["instagram"] = "manual"
     meta = json.loads((carpeta / "episodio.json").read_text(encoding="utf-8"))
     video = carpeta / meta["video"]
@@ -268,6 +307,10 @@ def publicar(carpeta, prueba=False):
         ligero = kit_manual(carpeta, video, titulo, texto, a_mano)
         aviso += f"Súbelo tú en: {', '.join(a_mano)} (vídeo y texto en este mensaje)\n\n{titulo}\n\n{texto}"
         telegram(cfg, aviso, ligero if ligero.stat().st_size < 49e6 else None)
+        try:
+            ntfy_manual(cfg, carpeta, ligero, titulo, texto, a_mano)
+        except Exception as e:  # el aviso nunca debe parar la publicación
+            print("ntfy: error", e)
     elif errores:
         telegram(cfg, aviso + "\nErrores: " + " | ".join(errores))
     (carpeta / "publicado.json").write_text(json.dumps({"ids": resultado, "a_mano": a_mano, "errores": errores,
