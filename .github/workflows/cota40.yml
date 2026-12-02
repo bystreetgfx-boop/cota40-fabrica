@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       tarea:
-        description: "episodio | respuestas | historia | ensayo"
+        description: "episodio | respuestas | historia | ensayo | comprobar"
         default: "episodio"
 permissions:
   contents: write
@@ -112,6 +112,10 @@ jobs:
         if: steps.que.outputs.tarea == 'respuestas'
         continue-on-error: true
         run: python motor/mejora.py
+
+      - name: Comprobar redes (sin publicar nada)
+        if: steps.que.outputs.tarea == 'comprobar'
+        run: python motor/comprobar_redes.py
 
       - name: Historia de Instagram
         if: steps.que.outputs.tarea == 'historia'
