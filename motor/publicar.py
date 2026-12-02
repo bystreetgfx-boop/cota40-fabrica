@@ -271,7 +271,14 @@ def ntfy_manual(cfg, carpeta, video, titulo, texto, plataformas):
     req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(cuerpo).encode("utf-8"), method="POST",
                                  headers={"Content-Type": "application/json"})
     urllib.request.urlopen(req, timeout=30).read()
-    print("ntfy: aviso enviado" + (f" con el vídeo ({url})" if url else ""))
+    # 3 dic 2026: con vídeo adjunto el móvil encoge el texto y al tocar abre el vídeo → Pablo no veía la descripción.
+    # Ahora va también sola en un segundo mensaje, sin adjunto: mantener pulsado → copiar.
+    if texto:
+        req2 = urllib.request.Request("https://ntfy.sh/", method="POST", headers={"Content-Type": "application/json"},
+                                      data=json.dumps({"topic": tema, "title": f"📋 Descripción{' EP ' + ep.group(1) if ep else ''} (mantén pulsado para copiar)",
+                                                       "tags": ["memo"], "message": texto}).encode("utf-8"))
+        urllib.request.urlopen(req2, timeout=30).read()
+    print("ntfy: aviso enviado" + (f" con el vídeo ({url})" if url else "") + " + descripción aparte")
     return True
 
 
