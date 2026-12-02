@@ -27,3 +27,13 @@ __pycache__/
 *.mp3
 datos/demo.db
 entrada/
+
+# solo en el PC (nunca al repo publico)
+conectar_facebook.py
+CONECTAR_FACEBOOK.bat
+traspaso_a_nube.py
+logs/ensayo_pc*.txt
+graphify-out/
+.claude/
+CLAUDE.md
+.graphifyignore
