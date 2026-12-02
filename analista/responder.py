@@ -7,6 +7,7 @@ Nota: dar «me gusta» a comentarios NO es posible con las APIs oficiales de You
 (solo desde la app). La respuesta personalizada cumple la misma función: el autor recibe notificación.
 """
 import datetime as dt
+from pathlib import Path
 import random
 import sys
 import time
@@ -65,14 +66,18 @@ def main(prueba=False):
     cfg, db = comun.cargar_config(), comun.abrir_db()
     hoy = dt.date.today().isoformat()
     preparar_tabla(db)
-    for nombre in ("youtube", "instagram"):           # comentarios al día
+    pausa_ig = (Path(__file__).resolve().parent.parent / "PAUSA_INSTAGRAM").exists()   # 2 dic 2026: IG de COTA bloqueado por Meta
+    plataformas = ("youtube",) if pausa_ig else ("youtube", "instagram")
+    if pausa_ig:
+        print("Instagram en pausa (PAUSA_INSTAGRAM): solo YouTube")
+    for nombre in plataformas:                         # comentarios al día
         try:
             getattr(fuentes, nombre)(cfg, db, hoy)
         except Exception as e:
             print(nombre, "no se pudo leer:", e)
     analisis.clasificar_pendientes(db, cfg)
     pendientes = db.execute(
-        "SELECT * FROM comentarios c WHERE plataforma IN ('youtube','instagram') AND NOT EXISTS "
+        f"SELECT * FROM comentarios c WHERE plataforma IN ({','.join(repr(x) for x in plataformas)}) AND NOT EXISTS "
         "(SELECT 1 FROM respuestas r WHERE r.plataforma=c.plataforma AND r.comentario_id=c.comentario_id) "
         "ORDER BY publicado").fetchall()
     hechas = 0
