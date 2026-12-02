@@ -153,8 +153,14 @@ FILTROS = {
 }
 
 
+PRONUNCIA = {r"\bGeiger\b": "Gáiguer", r"\bwalkie\b": "guoqui", r"\bwalkies\b": "guoquis"}   # solo para la voz
+
+
 def limpio(texto):
-    return re.sub(r"[*«»]", "", texto)
+    t = re.sub(r"[*«»]", "", texto)
+    for patron, dicho in PRONUNCIA.items():
+        t = re.sub(patron, dicho, t, flags=re.I)
+    return t
 
 
 def voces(g, trabajo):

@@ -96,7 +96,9 @@ def ficha(w, h, letra, texto, miniatura, destacada):
     d.text((cx - (bx[2] - bx[0]) / 2 - bx[0], cy - (bx[3] - bx[1]) / 2 - bx[1]), letra, font=fl, fill=color_sello)
     # texto de la opción, en varias líneas si hace falta
     ancho = w - (36 + lado + 40) - 40
-    for tam in (70, 60, 52, 46):            # la letra se encoge hasta que la opción cabe en 3 líneas
+    y0 = cy + r + 22                         # el texto empieza justo debajo del sello
+    alto = h - 34 - y0                       # y nunca se sale por abajo de la ficha
+    for tam in (70, 62, 56, 50, 45, 40, 36):  # la letra se encoge hasta que TODA la opción cabe
         ft = fuente(tam)
         palabras, lineas, actual = texto.upper().replace("−", "–").split(), [], ""
         for p in palabras:
@@ -107,10 +109,10 @@ def ficha(w, h, letra, texto, miniatura, destacada):
             else:
                 actual = prueba
         lineas.append(actual)
-        if len(lineas) <= 3:
+        if len(lineas) * tam * 1.09 <= alto and max(d.textlength(l, font=ft) for l in lineas) <= ancho:
             break
-    for i, l in enumerate(lineas[:3]):
-        d.text((36 + lado + 40, 108 + 270 + i * int(tam * 1.09)), l, font=ft, fill=C_TINTA)
+    for i, l in enumerate(lineas):
+        d.text((36 + lado + 40, y0 + i * int(tam * 1.09)), l, font=ft, fill=C_TINTA)
     return tinta_gastada(f, semilla=ord(letra) + 5)
 
 
@@ -181,6 +183,9 @@ def eco(autor, texto):
     dn = ImageDraw.Draw(nota)
     dn.rectangle([6, 6, 893, 893], outline=C_TINTA, width=10)
     ft = fuente(76, b"SemiBold Condensed")
+    import re
+    texto = re.sub(r"(?<![\wÁÉÍÓÚáéíóúñ])([ab])(?![\wÁÉÍÓÚáéíóúñ])", lambda m: m.group(1).upper(), texto.strip())
+    texto = texto[:1].upper() + texto[1:]          # «la a al mil…» → «La A al mil…»
     palabras, lineas, actual = f"«{texto}»".split(), [], ""
     for p in palabras:
         prueba = (actual + " " + p).strip()

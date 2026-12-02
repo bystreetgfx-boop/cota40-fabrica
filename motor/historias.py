@@ -58,18 +58,53 @@ def datos():
     cfg, db = comun.cargar_config(), comun.abrir_db()
     v = next((x for x in analisis.resumen(db, dt.date.today().isoformat(), cfg)["votaciones"] if x["nombre"] == f"EP {n}"), {})
     horas = 24 - int((dt.datetime.now() - dt.datetime.fromisoformat(u["fecha"])).total_seconds() // 3600)
-    return {"n": n, "portada": portada, "opciones": h.get("opciones") or {}, "A": v.get("A", 0), "B": v.get("B", 0),
+    return {"n": n, "nombre": nombre, "portada": portada, "opciones": h.get("opciones") or {}, "A": v.get("A", 0), "B": v.get("B", 0),
             "horas": max(horas, 1), "resumen": h.get("resumen", "")}
 
 
-def imagen(d0):
+def caber(d, texto, tam, ancho, estilo=b"Bold Condensed"):
+    """Letra lo más grande posible (hasta tam) sin pasarse del ancho: nada se sale por los lados."""
+    while tam > 30 and d.textlength(texto, font=letra(tam, estilo)) > ancho:
+        tam -= 4
+    return letra(tam, estilo)
+
+
+def fondo_de(d0):
+    """Portada del episodio; en la nube no hay carpeta salida/: se saca un fotograma del vídeo guardado."""
     if d0["portada"].exists():
-        fondo = Image.open(d0["portada"]).convert("RGB").resize((W, H))
+        return d0["portada"]
+    try:
+        import subprocess
+        import almacen
+        video = RAIZ / "trabajo" / f"{d0['nombre']}.mp4"
+        if not video.exists():
+            almacen.traer(f"{d0['nombre']}.mp4", video)
+        if video.exists():
+            jpg = RAIZ / "trabajo" / f"{d0['nombre']}_fondo.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", str(video), "-frames:v", "1", str(jpg)], check=True)
+            return jpg
+    except Exception as e:
+        print("sin portada para la historia:", e)
+    return None
+
+
+# Zona segura de las historias: Instagram tapa unos 250 px arriba (perfil) y 280 abajo (responder).
+ARRIBA, ABAJO = 270, H - 300
+
+
+def imagen(d0):
+    portada = fondo_de(d0)
+    if portada:
+        fondo = Image.open(portada).convert("RGB")
+        k = max(W / fondo.width, H / fondo.height)                   # escala SIN deformar y recorta al centro
+        fondo = fondo.resize((round(fondo.width * k), round(fondo.height * k)), Image.LANCZOS)
+        x, y = (fondo.width - W) // 2, (fondo.height - H) // 2
+        fondo = fondo.crop((x, y, x + W, y + H))
         fondo = fondo.filter(ImageFilter.GaussianBlur(6)).point(lambda p: int(p * 0.30))
     else:
         fondo = Image.new("RGB", (W, H), TINTA)
     d = ImageDraw.Draw(fondo)
-    d.text((W / 2, 170), f"COTA -40 · EP {d0['n']}", font=letra(70), fill=VERDE, anchor="mm")
+    d.text((W / 2, ARRIBA + 40), f"COTA -40 · EP {d0['n']}", font=letra(70), fill=VERDE, anchor="mm")
     a, b = d0["opciones"].get("A") or "Opción A", d0["opciones"].get("B") or "Opción B"
     total = d0["A"] + d0["B"]
     tipo = random.choice(["recuento", "pregunta", "cuenta"] if total else ["pregunta", "cuenta"])
@@ -86,21 +121,22 @@ def imagen(d0):
         titulo = f"QUEDAN {d0['horas']} H"
         cuerpo = [(f"A · {a}", None), (f"B · {b}", None)]
         pie = "Después se cierra la votación y el búnker decide por vosotros."
-    d.text((W / 2, 520), titulo, font=letra(140), fill=PAPEL, anchor="mm")
+    d.text((W / 2, 520), titulo, font=caber(d, titulo, 140, W - 120), fill=PAPEL, anchor="mm")
     y = 800
     for texto, pct in cuerpo:
         d.rounded_rectangle((90, y - 90, W - 90, y + 90), radius=28, fill=TINTA, outline=VERDE, width=6)
         if pct is not None:
             d.rounded_rectangle((96, y - 84, 96 + (W - 192) * pct / 100, y + 84), radius=24, fill=(60, 80, 25))
             d.text((W - 130, y), f"{pct} %", font=letra(70), fill=VERDE, anchor="rm")
-        d.text((140, y), texto[:28], font=letra(64, b"SemiBold Condensed"), fill=PAPEL, anchor="lm")
+        hueco = (W - 300 if pct is not None else W - 140) - 140
+        d.text((140, y), texto, font=caber(d, texto, 64, hueco, b"SemiBold Condensed"), fill=PAPEL, anchor="lm")
         y += 240
-    yy = 1450
-    d.rounded_rectangle((60, 1390, W - 60, 1640), radius=30, fill=TINTA)
+    yy = 1350
+    d.rounded_rectangle((60, 1290, W - 60, 1520), radius=30, fill=TINTA)
     for linea in envolver(d, pie, letra(54, b"SemiBold Condensed"), W - 200):
         d.text((W / 2, yy), linea, font=letra(54, b"SemiBold Condensed"), fill=PAPEL, anchor="mm")
         yy += 70
-    d.text((W / 2, 1800), "@cota40oficial", font=letra(56), fill=VERDE, anchor="mm")
+    d.text((W / 2, ABAJO - 40), "@cota40oficial", font=letra(56), fill=VERDE, anchor="mm")
     return fondo
 
 
