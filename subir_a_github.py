@@ -37,6 +37,12 @@ def secreto(usuario, token, nombre, valor):
 
 
 def main(usuario, token):
+    # 2 dic 2026: el repo ya existe y el robot de la nube guarda ahí su estado. Un push --force lo BORRARÍA todo.
+    hay_origin = subprocess.run(["git", "remote", "get-url", "origin"], cwd=RAIZ, capture_output=True).returncode == 0
+    if hay_origin:
+        print("PARADO: esta carpeta ya está conectada a GitHub. Para subir cambios usa "
+              "F:\\CLAUDE_CONFIG_NUBE\\actualizar_todo.ps1 (hace pull y push normal, sin borrar nada de la nube).")
+        return
     r = api("POST", "/user/repos", token, {"name": REPO, "private": False, "description": "COTA −40 · fábrica automática"})
     print("repositorio:", r.get("html_url") or r)
     url = f"https://{usuario}:{token}@github.com/{usuario}/{REPO}.git"
