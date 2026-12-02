@@ -306,6 +306,11 @@ def escribir(cfg, id_guion, n, eleccion_previa, teorias=()):
     sistema = REGLAS.format(max=MAX_PALABRAS, escenas=escenas, voces=voces,
                             fondos=", ".join(f"{k} ({v[1]})" for k, v in compositor.FONDOS.items()),
                             tipos="; ".join(f"{k} = {v}" for k, v in compositor.TIPOS.items()))
+    try:                                           # lo aprendido con los datos del público (mejora.py)
+        import mejora
+        sistema += chr(10) + mejora.para_el_guionista()
+    except Exception:
+        pass
     usuario = (f"LO CONTADO HASTA AHORA:\n{contado}\n\nEL PÚBLICO ACABA DE ELEGIR: {eleccion_previa}\n"
                + (f"TEORÍAS DEL PÚBLICO EN LOS COMENTARIOS (úsalas como inspiración, sin confirmarlas del todo):\n- "
                   + "\n- ".join(teorias) + "\n" if teorias else "")

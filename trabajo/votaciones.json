@@ -1,0 +1,47 @@
+[
+  {
+    "nombre": "EP 1",
+    "videos": [
+      "COTA -40 · EP 1 ·",
+      "c40-ep1"
+    ],
+    "A": [
+      "abrir",
+      "abre",
+      "abrid",
+      "abrele",
+      "abridle"
+    ],
+    "B": [
+      "sellar",
+      "selle",
+      "cerrar",
+      "cierra",
+      "cerrad",
+      "no abras",
+      "no abrir",
+      "no le abras",
+      "no abrais"
+    ]
+  },
+  {
+    "nombre": "EP 2",
+    "videos": [
+      "COTA -40 · EP 2 ·",
+      "c40-ep2"
+    ],
+    "A": [
+      "echar",
+      "echarle",
+      "echadle",
+      "fuera",
+      "sacarle"
+    ],
+    "B": [
+      "encerrar",
+      "encierra",
+      "encerradle",
+      "filtros"
+    ]
+  }
+]

@@ -61,9 +61,19 @@ REGLAS:
 - "mini_a"/"mini_b" de las tarjetas usan escenas de la lista o de tus "nueva_".
 - No incluyas "aperturas". "duracion_max": 60.
 
+{_lecciones()}
+
 EJEMPLO DE FORMATO:
 {ejemplo}
 """
+
+
+def _lecciones():
+    try:
+        import mejora
+        return mejora.para_el_guionista()
+    except Exception:
+        return ""
 
 
 def validar(g):
@@ -100,6 +110,23 @@ def validar(g):
     return fallos
 
 
+def llamar(clave, prompt, intentos=3):
+    """Una consulta a Gemini (gratis) probando los modelos de la lista; devuelve el texto o None."""
+    import time
+    for _ in range(intentos):
+        for modelo in MODELOS:
+            try:
+                r = comun.pedir(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={clave}",
+                                "POST", json_body={"contents": [{"parts": [{"text": prompt}]}],
+                                                   "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}},
+                                espera=300, intentos=1)
+                return r["candidates"][0]["content"]["parts"][0]["text"]
+            except Exception as e:
+                print(f"{modelo}: {str(e)[:80]}")
+        time.sleep(60)
+    return None
+
+
 def escribir(id_guion, n, eleccion):
     cfg = comun.cargar_config()
     clave = os.environ.get("GEMINI_API_KEY") or cfg.get("escritor", {}).get("gemini_key", "")
@@ -130,7 +157,7 @@ def escribir(id_guion, n, eleccion):
             continue
         fallos = validar(g)
         if not fallos:
-            g.update({"_ayuda": "Escrito por el guionista en la nube (Gemini).", "serie": "COTA −40", "duracion_max": 55})
+            g.update({"_ayuda": "Escrito por el guionista en la nube (Gemini).", "serie": "COTA −40", "duracion_max": 60})
             destino = RAIZ / "guion" / f"{id_guion}.json"
             destino.write_text(json.dumps(g, ensure_ascii=False, indent=2), encoding="utf-8")
             print("guion escrito:", destino)

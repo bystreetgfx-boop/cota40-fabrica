@@ -107,6 +107,11 @@ jobs:
         if: steps.que.outputs.tarea == 'respuestas'
         run: cd analista && python responder.py
 
+      - name: Analizar vídeos con +24 h y sacar lecciones (1 vez al día)
+        if: steps.que.outputs.tarea == 'respuestas'
+        continue-on-error: true
+        run: python motor/mejora.py
+
       - name: Historia de Instagram
         if: steps.que.outputs.tarea == 'historia'
         run: python motor/historias.py

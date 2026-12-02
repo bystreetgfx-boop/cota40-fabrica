@@ -103,7 +103,7 @@ def mejor_comentario(db, cfg, n):
     return {"autor": autor[:30], "texto": c["texto"].strip().replace("\n", " ")}
 
 
-def especial(arbol, ultimo, n):
+def especial(arbol, ultimo, n, sin_votos=False):
     """Episodio de emergencia hecho solo con lo que ya existe: repaso de lo votado + la misma pregunta otra vez."""
     previo = leer(GUION / f"{ultimo['guion']}.json", {})
     planos = [p for p in previo.get("planos", []) if p.get("imagen") != "tarjetas"]
@@ -116,6 +116,11 @@ def especial(arbol, ultimo, n):
               f"Recuerda lo que pasó: {resumen}",
               "Lo que decidisteis sigue *pesando*. Y abajo, algo espera vuestra respuesta.",
               "La votación sigue *abierta*. Elegid bien: mañana no habrá vuelta atrás."]
+    if sin_votos:                                     # nadie votó: la historia se para y se dice bien claro
+        textos = ["Nadie ha votado. Y el búnker no se mueve sin una *decisión*.",
+                  f"Recuerda lo que pasó: {resumen}",
+                  "Ahí abajo siguen esperando. Las luces parpadean. Nadie se atreve a *elegir* por vosotros.",
+                  "Comenta A o B. Sin vuestros votos, esta historia se *detiene* aquí."]
     nuevos = []
     for k, (p, t) in enumerate(zip((planos * 4)[:4], textos)):
         q = {key: p[key] for key in ("imagen", "camara", "compone") if key in p}
@@ -127,8 +132,9 @@ def especial(arbol, ultimo, n):
         nuevos.append(tarjetas)
     id_e = f"especial_ep{n:02d}"
     g = {"_ayuda": "Episodio especial automático (no había guion).", "serie": previo.get("serie", "COTA −40"),
-         "duracion_max": 55, "gancho": "Especial: la votación sigue abierta",
-         "titulo": f"COTA -40 · Especial: la votación sigue abierta", "votos": previo.get("votos", {}),
+         "duracion_max": 60, "gancho": "Especial: la votación sigue abierta",
+         "titulo": (f"COTA -40 · EP {n} · Nadie ha votado: la historia se ha parado" if sin_votos
+                    else "COTA -40 · Especial: la votación sigue abierta"), "votos": previo.get("votos", {}),
          "publicacion": {"texto": (previo.get("publicacion", {}).get("texto", "") +
                                    "\n\n⚠️ Especial: repetimos la votación. Comenta A o B 👇"),
                          "comentario_fijado": "🗳️ Votación abierta otra vez. ¿A o B?"},
@@ -183,10 +189,7 @@ def aprender(db, estado):
     aj = ap["ajustes"]
     if ret:
         media = sum(ret) / len(ret)
-        if media < 45:      # la gente se va: más corto y más ágil
-            aj["duracion_max"], aj["velocidad_voz"] = 50, 1.06
-        elif media > 65:    # aguantan: se puede usar el minuto entero
-            aj["duracion_max"], aj["velocidad_voz"] = 60, 1.0
+        aj["duracion_max"], aj["velocidad_voz"] = 60, 1.0   # siempre el minuto entero (lo pide el dueño)
         aj["retencion_media"] = round(media, 1)
     escribir(APRENDE, ap)
     return ap
@@ -213,15 +216,38 @@ def preparar(arbol, id_guion, n, sello, eco, camino, ap):
     g.pop("aperturas", None)
     g["insignia"] = f"EP {n}"
     g["titulo"] = f"{clave_ep(n)} {g.get('gancho', g.get('titulo', ''))}".strip()
-    g["duracion_max"] = min(60, ap["ajustes"].get("duracion_max", 60))
+    g["duracion_max"] = 60                              # el episodio dura su minuto; la promo de PayPal va después
     g["velocidad_voz"] = ap["ajustes"].get("velocidad_voz", g.get("velocidad_voz", 1.0))
     if sello:
         g["sello"] = sello
     if eco:
         g["eco"] = eco
+    llamada_a_votar(g, n)
     destino = RAIZ / "trabajo" / "auto" / f"ep{n:02d}_{id_guion}.json"
     escribir(destino, g)
     return destino
+
+
+def llamada_a_votar(g, n):
+    """Sin votos la historia no sigue: se pide de forma clara al final del vídeo (voz + tarjetas) y arriba del texto.
+    La frase se elige entre varias según cuál consigue más votos (mejora.py)."""
+    import mejora
+    clave = g.get("cta") or mejora.elegir_cta()
+    c = mejora.CTAS[clave]
+    g["cta"] = clave
+    for p in g.get("planos", []):
+        if p.get("tarjetas"):
+            p["tarjetas"]["pie"] = c["pie"].format(s=n + 1)
+            if not any(v.get("id") == "cta" for v in p.get("voces", [])):
+                p.setdefault("voces", []).append({"id": "cta", "tipo": "narrador", "texto": c["voz"]})
+            p["pausa"] = max(p.get("pausa", 0.3), 1.2)
+    pub = g.setdefault("publicacion", {})
+    texto = pub.get("texto", "")
+    linea = c["texto"].format(s=n + 1)
+    if linea not in texto:
+        primera, _, resto = texto.partition(chr(10))
+        pub["texto"] = chr(10).join(x for x in (primera, linea, resto) if x).strip()
+    pub.setdefault("comentario_fijado", f"🗳️ Comenta A o B: sin votos no hay EP {n + 1}.")
 
 
 def montar_seguro(ruta):
@@ -274,6 +300,11 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
     analista.ejecutar()                                   # métricas y comentarios al día
     db = comun.abrir_db()
     ap = aprender(db, estado)
+    try:                                                  # cada día: analiza los vídeos con +24 h y saca lecciones
+        import mejora
+        mejora.revisar()
+    except Exception as e:
+        log(f"mejora: no se pudo revisar ({e})")
 
     ultimo = estado["historial"][-1] if estado["historial"] else None
     hoy = dt.date.today().isoformat()
@@ -291,11 +322,33 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
             return
         nodo = arbol["episodios"][ultimo["guion"]]
         a, b = recuento(db, cfg, ultimo["ep"])
+        if str(ultimo["guion"]).startswith("especial_"):   # el especial repite la votación: suman los dos episodios
+            previo = next((h for h in reversed(estado["historial"][:-1])), None)
+            if previo:
+                a2, b2 = recuento(db, cfg, previo["ep"])
+                a, b = a + a2, b + b2
         total = a + b
-        if total >= MIN_VOTOS and a != b:
+        minimo = int(cfg.get("publicar", {}).get("votos_minimos", MIN_VOTOS))
+        if total < minimo and not str(ultimo["guion"]).startswith("especial_") and not ensayo:
+            # SIN VOTOS NO HAY HISTORIA: hoy no se avanza; especial que lo dice claro y repite la misma pregunta
+            log(f"EP {ultimo['ep']}: solo {total} votos (mínimo {minimo}) → la historia se para y se repite la votación")
+            n = ultimo["ep"] + 1
+            ruta = preparar(arbol, especial(arbol, ultimo, n, sin_votos=True), n, None, None, None, ap)
+            g = leer(ruta, {})
+            asegurar_votacion(cfg, n, g.get("votos", {}))
+            video = montar_seguro(ruta)
+            escribir(video.parent / "episodio.json", {"video": video.name, "titulo": g["titulo"],
+                                                      "texto": g.get("publicacion", {}).get("texto", "")})
+            pend = {"ep": n, "guion": f"especial_ep{n:02d}", "ruta_guion": str(ruta), "video": str(video),
+                    "hora": elegir_hora(ap), "sello": None, "eco": None, "cta": g.get("cta"),
+                    "montado": dt.datetime.now().isoformat(timespec="minutes")}
+            esperar_hora(cfg, ya, pend["hora"])
+            publicar_y_registrar(cfg, estado, pend)
+            return
+        if total >= minimo and a != b:
             gana = "A" if a > b else "B"
         else:
-            gana = nodo.get("defecto", "A") if total < MIN_VOTOS else random.choice("AB")
+            gana = nodo.get("defecto", "A") if total < minimo else random.choice("AB")
         ultimo["votos_recibidos"] = {"A": a, "B": b}
         pct = round(100 * (a if gana == "A" else b) / total) if total else None
         if pct:
@@ -366,7 +419,7 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
         log(f"ENSAYO: EP {n} montado en {video}; no se publica")
         return
     pend = {"ep": n, "guion": siguiente, "ruta_guion": str(ruta), "video": str(video), "hora": hora,
-            "sello": sello, "eco": eco, "montado": dt.datetime.now().isoformat(timespec="minutes")}
+            "sello": sello, "eco": eco, "cta": g.get("cta"), "montado": dt.datetime.now().isoformat(timespec="minutes")}
     if cfg.get("publicar", {}).get("aprobacion", True):
         # NADA se publica sin tu OK: se queda pendiente y te llega al móvil para revisarlo
         estado["pendiente"] = pend
@@ -376,6 +429,12 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
                                f"Para publicarlo: python piloto.py --aprobar\nPara tirarlo: python piloto.py --descartar", movil)
         log(f"EP {n} montado en {video}. Esperando aprobación (--aprobar / --descartar)")
         return
+    esperar_hora(cfg, ya, hora)
+    publicar_y_registrar(cfg, estado, pend)
+
+
+def esperar_hora(cfg, ya, hora=None):
+    """Espera a la hora de publicar (hora fija del dueño, o la mejor hora aprendida)."""
     fija = cfg.get("publicar", {}).get("hora_fija")       # p. ej. "00:35": el dueño quiere siempre la misma hora
     if fija and "--ahora" not in sys.argv:
         hh, mm = (int(x) for x in fija.split(":"))
@@ -386,12 +445,11 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
         if espera > 0:
             log(f"listo; espero a las {fija} para publicar")
             time.sleep(espera)
-    elif not ya:
+    elif not ya and hora is not None:
         espera = (dt.datetime.combine(dt.date.today(), dt.time(hora)) - dt.datetime.now()).total_seconds()
         if espera > 0:
             log(f"listo; espero a las {hora}:00 para publicar")
             time.sleep(espera)
-    publicar_y_registrar(cfg, estado, pend)
 
 
 def publicar_y_registrar(cfg, estado, pend):
@@ -416,7 +474,8 @@ def publicar_y_registrar(cfg, estado, pend):
     escribir(HISTORIA, historia)
     estado["historial"].append({"ep": n, "guion": pend["guion"], "fecha": dt.datetime.now().isoformat(timespec="minutes"),
                                 "hora": dt.datetime.now().hour, "duracion": round(dur, 1), "ids": ids, "a_mano": a_mano,
-                                "sello": pend.get("sello"), "eco": pend.get("eco")})
+                                "sello": pend.get("sello"), "eco": pend.get("eco"), "cta": pend.get("cta"),
+                                "ruta_guion": pend.get("ruta_guion")})
     estado.pop("pendiente", None)
     escribir(ESTADO, estado)
     log(f"EP {n} publicado · auto: {list(ids)} · a mano: {a_mano}" + (f" · errores: {errores}" if errores else ""))

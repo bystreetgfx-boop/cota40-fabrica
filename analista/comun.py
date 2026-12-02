@@ -26,15 +26,28 @@ class ErrorAPI(RuntimeError):
 
 
 # ---------- configuración ----------
+# Las votaciones de cada episodio viven en el repositorio (trabajo/votaciones.json), no solo en config.json:
+# en la nube config.json se crea de nuevo en cada ejecución y lo que se añadiera ahí se perdería.
+VOTACIONES = Path(__file__).resolve().parents[1] / "trabajo" / "votaciones.json"
+
+
 def cargar_config():
     if not CONFIG.exists():
         shutil.copy(CONFIG_EJEMPLO, CONFIG)
-    return json.loads(CONFIG.read_text(encoding="utf-8"))
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    if VOTACIONES.exists():
+        guardadas = json.loads(VOTACIONES.read_text(encoding="utf-8"))
+        nombres = {v.get("nombre") for v in guardadas}
+        cfg["votaciones"] = [v for v in cfg.get("votaciones", []) if v.get("nombre") not in nombres] + guardadas
+    return cfg
 
 
 def guardar_config(cfg):
     """Se usa cuando una plataforma renueva su token: lo deja guardado para mañana."""
     CONFIG.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    if cfg.get("votaciones"):
+        VOTACIONES.parent.mkdir(parents=True, exist_ok=True)
+        VOTACIONES.write_text(json.dumps(cfg["votaciones"], ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def rellenado(valor):
