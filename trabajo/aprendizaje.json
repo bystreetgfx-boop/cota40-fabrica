@@ -16,8 +16,20 @@
       "hora": 0,
       "duracion": 41.5,
       "guion": "ms01_p2a",
-      "vistas": 481,
+      "vistas": 486,
       "comentarios": 3,
+      "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 3
+      }
+    },
+    "3": {
+      "hora": 0,
+      "duracion": 63.3,
+      "guion": "ms01_p3",
+      "vistas": 0,
+      "comentarios": 0,
       "retencion": null,
       "votos": null
     }
