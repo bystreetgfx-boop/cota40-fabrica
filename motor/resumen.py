@@ -134,11 +134,14 @@ def main(prueba=False):
         publicar.youtube_extras(cfg, ids["youtube"], comentario, lista=False)
     except Exception as e:
         print("youtube: ERROR", e)
-    try:
-        ids["facebook"] = publicar.facebook(cfg, salida, f"{titulo}\n\n{texto}")
-        publicar.facebook_comentar(cfg, ids["facebook"], comentario)
-    except Exception as e:
-        print("facebook: ERROR", e)
+    if (RAIZ / "PAUSA_FACEBOOK").exists():  # 3 dic 2026: Facebook de COTA a mano → el recordatorio no se sube solo
+        print("facebook: en pausa (PAUSA_FACEBOOK)")
+    else:
+        try:
+            ids["facebook"] = publicar.facebook(cfg, salida, f"{titulo}\n\n{texto}")
+            publicar.facebook_comentar(cfg, ids["facebook"], comentario)
+        except Exception as e:
+            print("facebook: ERROR", e)
     hechos[str(n)] = {"fecha": dt.datetime.now().isoformat(timespec="minutes"), "ids": ids, "titulo": titulo}
     HECHOS.write_text(json.dumps(hechos, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"resumen del EP {n} publicado: {ids}")

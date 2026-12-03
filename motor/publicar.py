@@ -315,7 +315,8 @@ def ntfy_manual(cfg, carpeta, video, titulo, texto, plataformas):
     botones = []
     if url:
         botones.append({"action": "view", "label": "⬇️ Vídeo", "url": url})
-    apps = {"instagram": ("📸 Instagram", "instagram://camera"), "tiktok": ("🎵 TikTok", "snssdk1233://")}
+    apps = {"instagram": ("📸 Instagram", "instagram://camera"), "facebook": ("📘 Facebook", "fb://"),
+            "tiktok": ("🎵 TikTok", "snssdk1233://")}
     botones += [{"action": "view", "label": apps[p][0], "url": apps[p][1]} for p in plataformas if p in apps]
     cuerpo["actions"] = botones[:3]
     if url:
@@ -347,6 +348,8 @@ def publicar(carpeta, prueba=False):
     modos = dict(cfg.get("publicar", {}))
     if (RAIZ / "PAUSA_INSTAGRAM").exists():   # 2 dic 2026: Meta restringió el porfolio Cota40 → Instagram a mano (aviso por ntfy)
         modos["instagram"] = "manual"
+    if (RAIZ / "PAUSA_FACEBOOK").exists():    # 3 dic 2026: Facebook también a mano (porfolio restringido, decisión de Pablo)
+        modos["facebook"] = "manual"
     meta = json.loads((carpeta / "episodio.json").read_text(encoding="utf-8"))
     video = carpeta / meta["video"]
     titulo, texto = meta["titulo"], meta["texto"]
