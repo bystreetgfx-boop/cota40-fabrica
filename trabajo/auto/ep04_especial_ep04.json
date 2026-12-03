@@ -1,0 +1,145 @@
+{
+  "_ayuda": "Episodio especial automático (no había guion).",
+  "serie": "COTA −40",
+  "duracion_max": 60,
+  "gancho": "Especial: la votación sigue abierta",
+  "titulo": "COTA -40 · EP 4 · Especial: la votación sigue abierta",
+  "votos": {
+    "A": [
+      "bajar",
+      "baja",
+      "bajad",
+      "ramiro",
+      "cota"
+    ],
+    "B": [
+      "huir",
+      "huye",
+      "huid",
+      "lucia",
+      "nerea",
+      "salir"
+    ]
+  },
+  "publicacion": {
+    "texto": "El refugio no se construyó para una guerra. Se construyó como una tapa 🕳️\n🗳️ Tú decides el EP 5: escribe A o B en los comentarios 👇\nA = Bajas con Ramiro a la cota −40  ·  B = Huyes con Lucía y Nerea\nComenta A o B 👇 Lo más votado decide dónde empieza la miniserie 2.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio\n\n⚠️ Especial: repetimos la votación. Comenta A o B 👇",
+    "comentario_fijado": "🗳️ Votación abierta otra vez. ¿A o B?"
+  },
+  "portada": {
+    "plano": "s1",
+    "texto": "VOTACIÓN ABIERTA"
+  },
+  "planos": [
+    {
+      "imagen": "geiger_loco",
+      "id": "s1",
+      "voces": [
+        {
+          "id": "s1",
+          "tipo": "narrador",
+          "texto": "Nadie ha votado. Y el búnker no se mueve sin una *decisión*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.25,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "imagen": "bidones",
+      "id": "s2",
+      "voces": [
+        {
+          "id": "s2",
+          "tipo": "narrador",
+          "texto": "Recuerda lo que pasó: Encierras a Dani en la sala de filtros. Al amanecer, la puerta está abierta y el candado, mordido. El Geiger se vuelve"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.25
+    },
+    {
+      "imagen": "cuaderno_1986",
+      "id": "s3",
+      "voces": [
+        {
+          "id": "s3",
+          "tipo": "narrador",
+          "texto": "Ahí abajo siguen esperando. Las luces parpadean. Nadie se atreve a *elegir* por vosotros."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.25
+    },
+    {
+      "imagen": "pantalla_remitente",
+      "id": "s4",
+      "voces": [
+        {
+          "id": "s4",
+          "tipo": "narrador",
+          "texto": "Comenta A o B. Sin vuestros votos, esta historia se *detiene* aquí."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.25
+    },
+    {
+      "id": "c9",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Bajas con Ramiro a la cota −40",
+        "B": "Huyes con Lucía y Nerea",
+        "pie": "TU VOTO DECIDE EL EP 5 · COMENTA A O B",
+        "mini_a": [
+          "sala_filtros",
+          [
+            140,
+            1200,
+            940,
+            1800
+          ]
+        ],
+        "mini_b": [
+          "tunel",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "c9",
+          "tipo": "narrador",
+          "texto": "¿Bajas con Ramiro, o huyes con Lucía y Nerea? *A o B.*"
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Mañana pasa lo que tú digas. Escribe A o B en los *comentarios*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 4",
+  "velocidad_voz": 1.0,
+  "cta": "tu"
+}

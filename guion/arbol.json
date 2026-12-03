@@ -154,6 +154,18 @@
         "B": "OS QUEDASTEIS"
       },
       "defecto": "B"
+    },
+    "especial_ep04": {
+      "siguiente": {
+        "A": "ms02a_p1",
+        "B": "ms02b_p1"
+      },
+      "sello": {
+        "A": "BAJÁIS CON RAMIRO",
+        "B": "HUÍS"
+      },
+      "defecto": "A",
+      "escrito_por": "especial"
     }
   }
 }

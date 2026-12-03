@@ -65,5 +65,27 @@
       "nerea",
       "salir"
     ]
+  },
+  {
+    "nombre": "EP 4",
+    "videos": [
+      "COTA -40 · EP 4 ·",
+      "c40-ep4"
+    ],
+    "A": [
+      "bajar",
+      "baja",
+      "bajad",
+      "ramiro",
+      "cota"
+    ],
+    "B": [
+      "huir",
+      "huye",
+      "huid",
+      "lucia",
+      "nerea",
+      "salir"
+    ]
   }
 ]
