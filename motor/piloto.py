@@ -41,7 +41,8 @@ HISTORIA = RAIZ / "trabajo" / "historia.json"
 LOG = RAIZ / "logs" / "piloto.log"
 HORAS = [13, 19, 21]            # horas candidatas de publicación (España)
 VOTACION_MIN_HORAS = 19         # no se cierra una votación antes de este tiempo
-MIN_VOTOS = 3                   # con menos votos decide la rama por defecto del árbol
+MIN_VOTOS = 1                   # sin votos (o empate) decide la rama por defecto del árbol
+PARAR_SIN_VOTOS = False         # 4 dic 2026, decisión del dueño: la historia NUNCA se para por falta de votos
 PALABROTAS = re.compile(r"(puta|puto|mierda|joder|cabr[oó]n|gilipollas|subnormal|maric|negr[oa]t|polla|co[ñn]o|http|www\.|@\w+\.\w+)", re.I)
 
 
@@ -243,7 +244,7 @@ def llamada_a_votar(g, n):
     """Sin votos la historia no sigue: se pide de forma clara al final del vídeo (voz + tarjetas) y arriba del texto.
     La frase se elige entre varias según cuál consigue más votos (mejora.py)."""
     import mejora
-    clave = g.get("cta") or mejora.elegir_cta()
+    clave = g.get("cta") if g.get("cta") in mejora.CTAS else mejora.elegir_cta()
     c = mejora.CTAS[clave]
     g["cta"] = clave
     for p in g.get("planos", []):
@@ -258,7 +259,7 @@ def llamada_a_votar(g, n):
     if linea not in texto:
         primera, _, resto = texto.partition(chr(10))
         pub["texto"] = chr(10).join(x for x in (primera, linea, resto) if x).strip()
-    pub.setdefault("comentario_fijado", f"🗳️ Comenta A o B: sin votos no hay EP {n + 1}.")
+    pub.setdefault("comentario_fijado", f"🗳️ Comenta A o B: lo más votado decide el EP {n + 1}.")
 
 
 def montar_seguro(ruta):
@@ -343,7 +344,7 @@ def vuelta(ya=False, ensayo=False, escribir_ia=False):
         ciegos = [x for x in analista.FALLOS if x in ("YouTube", "Instagram", "Facebook")]
         if total < minimo and ciegos:
             log(f"EP {ultimo['ep']}: {total} votos, pero hoy no se pudo leer {', '.join(ciegos)}: no se para; decide el búnker")
-        if total < minimo and not ciegos and not str(ultimo["guion"]).startswith("especial_") and not ensayo:
+        if PARAR_SIN_VOTOS and total < minimo and not ciegos and not str(ultimo["guion"]).startswith("especial_") and not ensayo:
             # SIN VOTOS NO HAY HISTORIA: hoy no se avanza; especial que lo dice claro y repite la misma pregunta
             log(f"EP {ultimo['ep']}: solo {total} votos (mínimo {minimo}) → la historia se para y se repite la votación")
             n = ultimo["ep"] + 1

@@ -29,9 +29,9 @@ LECCIONES = RAIZ / "trabajo" / "lecciones.json"     # lo que lee el guionista
 
 # Llamadas a votar que se prueban (la narración del final, el pie de las tarjetas y la línea del texto de la publicación)
 CTAS = {
-    "para": {"voz": "Comenta A o B. Sin tus votos, la historia se *para*.",
-             "pie": "COMENTA A O B · SIN VOTOS NO HAY EP {s}",
-             "texto": "⚠️ Sin vuestros votos la historia SE PARA. Comenta A o B 👇"},
+    "decide": {"voz": "Comenta A o B. Lo más votado decide lo que pasa *mañana*.",
+               "pie": "COMENTA A O B · TU VOTO DECIDE EL EP {s}",
+               "texto": "🗳️ Comenta A o B: lo más votado decide el EP {s} 👇"},
     "tu": {"voz": "Mañana pasa lo que tú digas. Escribe A o B en los *comentarios*.",
            "pie": "TU VOTO DECIDE EL EP {s} · COMENTA A O B",
            "texto": "🗳️ Tú decides el EP {s}: escribe A o B en los comentarios 👇"},
