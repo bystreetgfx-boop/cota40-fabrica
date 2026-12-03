@@ -142,6 +142,7 @@ def especial(arbol, ultimo, n, sin_votos=False):
         nuevos.append(tarjetas)
     id_e = f"especial_ep{n:02d}"
     g = {"_ayuda": "Episodio especial automático (no había guion).", "serie": previo.get("serie", "COTA −40"),
+         "miniserie": previo.get("miniserie", ""), "parte": previo.get("parte", "especial"),
          "duracion_max": 60, "gancho": "Especial: la votación sigue abierta",
          "titulo": (f"COTA -40 · EP {n} · Nadie ha votado: la historia se ha parado" if sin_votos
                     else "COTA -40 · Especial: la votación sigue abierta"), "votos": previo.get("votos", {}),

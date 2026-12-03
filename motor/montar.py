@@ -661,12 +661,13 @@ def textos(g, plan, imgs, salida, nombre, total):
         caja = d.textbbox((0, 0), port["texto"], font=f)
         d.text(((1080 - caja[2]) / 2, 1460), port["texto"], font=f, fill=C_VERDE, stroke_width=12, stroke_fill=C_TINTA)
         f2 = fuente(60, b"SemiBold Condensed")
-        sub = f"{g['serie']} · PARTE {g['parte']}".replace("−", "–")
+        sub = (f"{g.get('serie', 'COTA −40')} · PARTE {g['parte']}" if g.get("parte") else
+               f"{g.get('serie', 'COTA −40')} · {g.get('insignia', '')}").strip(" ·").replace("−", "–")
         caja = d.textbbox((0, 0), sub, font=f2)
         d.text(((1080 - caja[2]) / 2, 1660), sub, font=f2, fill=C_PAPEL, stroke_width=6, stroke_fill=C_TINTA)
         img.save(salida / f"{nombre}_portada.jpg", quality=92)
     (salida / "LEEME.md").write_text(
-        f"# {g['serie']} · {g['miniserie']} · parte {g['parte']}\n\n"
+        f"# {g.get('serie', 'COTA −40')} · {g.get('miniserie', '')} · parte {g.get('parte', '-')}\n\n"
         f"- `{nombre}.mp4`: vídeo final 1080x1920, 24 fps, {total:.0f} s, audio normalizado a -14 LUFS\n"
         f"- `{nombre}.srt`: subtítulos\n- `{nombre}_portada.jpg`: portada\n- `{nombre}_hoja.jpg`: un fotograma cada 2 s para revisar\n"
         f"- `PUBLICAR.txt`: título, texto, comentario fijado\n\n"
