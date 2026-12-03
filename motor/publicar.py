@@ -311,7 +311,7 @@ def ntfy_manual(cfg, carpeta, video, titulo, texto, plataformas):
     # y los botones abren directamente cada app. El vídeo va adjunto: tocarlo → compartir → Instagram/TikTok.
     ep = re.search(r"EP\s*(\d+)", titulo or "")
     cuerpo = {"topic": tema, "title": f"COTA −40{' · EP ' + ep.group(1) if ep else ''} · súbelo a {', '.join(plataformas)}",
-              "tags": ["clapper"], "message": texto or titulo}
+              "tags": ["clapper"], "message": texto or titulo, "priority": 4}  # 3 dic: hay que hacer algo → suena
     botones = []
     if url:
         botones.append({"action": "view", "label": "⬇️ Vídeo", "url": url})
