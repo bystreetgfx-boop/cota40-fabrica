@@ -141,7 +141,15 @@ jobs:
           rm -f config.json web/.token_hosting.json
           git config user.name "cota40-bot"
           git config user.email "cota40-bot@users.noreply.github.com"
-          git add -A trabajo/*.json trabajo/auto guion datos/bunker.db logs/*.log 2>/dev/null || true
+          # 3 dic 2026: una ruta que no exista ya no impide guardar las demás
+          for r in trabajo/*.json trabajo/auto guion datos/bunker.db logs/*.log; do [ -e "$r" ] && git add -A "$r"; done
           git commit -m "estado: ${{ steps.que.outputs.tarea }} $(date +%F_%H%M)" || echo "sin cambios"
-          git pull --rebase -X ours || true
-          git push || true
+          # 3 dic 2026: reintenta y, si no logra guardar, la ejecución sale en ROJO (antes el fallo se escondía con || true
+          # y el turno de rescate podía volver a publicar el mismo episodio). En el rebase gana lo que acaba de hacer el bot.
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          [ "$ok" = 1 ] || { echo "::error::No se pudo guardar el estado en el repositorio"; exit 1; }

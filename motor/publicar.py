@@ -240,6 +240,9 @@ def kit_manual(carpeta, video, titulo, texto, plataformas):
     destino = carpeta / "SUBIR_A_MANO"
     destino.mkdir(exist_ok=True)
     ligero = destino / f"{video.stem}_subir.mp4"
+    if not ligero.exists() and video.stat().st_size < 100e6:  # 3 dic 2026: el original, sin recomprimir (regla de Pablo)
+        import shutil
+        shutil.copy(video, ligero)
     if not ligero.exists():
         import subprocess
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-c:v", "libx264", "-crf", "24", "-preset", "medium",
@@ -319,14 +322,20 @@ def ntfy_manual(cfg, carpeta, video, titulo, texto, plataformas):
         cuerpo.update({"attach": url, "filename": f"{Path(carpeta).name}.mp4", "click": url})
     req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(cuerpo).encode("utf-8"), method="POST",
                                  headers={"Content-Type": "application/json"})
-    urllib.request.urlopen(req, timeout=30).read()
+    try:
+        urllib.request.urlopen(req, timeout=30).read()
+    except Exception as e:  # noqa: BLE001  (3 dic: que la descripción salga aunque falle el del vídeo)
+        print("ntfy: falló el aviso del vídeo:", str(e)[:200])
     # 3 dic 2026: con vídeo adjunto el móvil encoge el texto y al tocar abre el vídeo → Pablo no veía la descripción.
     # Ahora va también sola en un segundo mensaje, sin adjunto: mantener pulsado → copiar.
     if texto:
         req2 = urllib.request.Request("https://ntfy.sh/", method="POST", headers={"Content-Type": "application/json"},
                                       data=json.dumps({"topic": tema, "title": f"📋 Descripción{' EP ' + ep.group(1) if ep else ''} (mantén pulsado para copiar)",
                                                        "tags": ["memo"], "message": texto}).encode("utf-8"))
-        urllib.request.urlopen(req2, timeout=30).read()
+        try:
+            urllib.request.urlopen(req2, timeout=30).read()
+        except Exception as e:  # noqa: BLE001
+            print("ntfy: falló el mensaje de la descripción:", str(e)[:200])
     print("ntfy: aviso enviado" + (f" con el vídeo ({url})" if url else "") + " + descripción aparte")
     return True
 
@@ -388,7 +397,8 @@ def publicar(carpeta, prueba=False):
         if cfg.get("telegram", {}).get("activo"):  # sin Telegram, ntfy_manual ya lleva vídeo y texto (no duplicar)
             telegram(cfg, aviso, ligero if ligero.stat().st_size < 49e6 else None)
         try:
-            ntfy_manual(cfg, carpeta, ligero, titulo, texto, a_mano)
+            texto_mano = f"{titulo}\n\n{texto}{pie('instagram')}" if "instagram" in a_mano else texto  # 3 dic: igual que la automática
+            ntfy_manual(cfg, carpeta, ligero, titulo, texto_mano, a_mano)
         except Exception as e:  # el aviso nunca debe parar la publicación
             print("ntfy: error", e)
         if errores:
