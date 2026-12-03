@@ -1,30 +1,36 @@
 {
   "lecciones": [
-    "Es obligatorio incluir una llamada a la acción (CTA) hablada y en pantalla al final; la falta de CTA redujo la conversión de votos a solo un 1.01%.",
-    "Los dilemas morales y de lealtad personal ('familia es familia') movilizan al público; debemos enfrentar siempre la supervivencia fría contra el afecto humano.",
-    "El ritmo picado de 11 escenas en 125 palabras funciona excelentemente para mantener el 11.58% de me gusta/comentarios; hay que mantener esa densidad visual.",
-    "El gancho inmersivo en segunda persona con hora precisa ('3:12 AM') retiene bien; la apertura del siguiente episodio debe mantener esa urgencia en tiempo real.",
-    "Debes estructurar la pregunta final enfrentando 'Ética' contra 'Estrategia' para motivar a los usuarios a justificar su voto en comentarios."
+    "Recupera la urgencia de una alerta externa del Episodio 1, ya que generó más del doble de visualizaciones que el Episodio 2.",
+    "Formula preguntas binarias directas que apelen a Dilemas morales familiares, como demuestra el comentario 'familia es familia'.",
+    "Añade una llamada a la acción explícita para votar en los últimos 3 segundos, ya que la ausencia de esta dejó el ratio de votos en un pobre 0.21%.",
+    "Mantén una extensión cercana a las 125 palabras y 11 escenas para dar ritmo y espacio a la tensión, evitando el formato recortado de 81 palabras.",
+    "Haz que la primera frase del siguiente episodio responda directamente al resultado ganador con una afirmación contundente de la consecuencia."
   ],
   "evitar": [
-    "Olvidar la llamada a la acción explícita ('Comenta A o B') en la locución y en la gráfica final del Short.",
-    "Introducir accesorios o elementos pasivos (como la 'cinta') que no tengan una resolución o tensión directa en los 60 segundos.",
-    "Aumentar la carga de texto por encima de las 125 palabras para no romper el ritmo de corte rápido por escena."
+    "No elimines la llamada a la acción verbal en los últimos segundos del vídeo.",
+    "Evita reducir drásticamente el conteo de palabras y escenas por debajo de las 100 palabras y 9 escenas.",
+    "No plantees opciones donde el personaje de Dani quede totalmente aislado o ausente, ya que la audiencia reacciona emocionalmente a su presencia."
   ],
   "probar": [
-    "Incluir una cuenta atrás visual de 5 segundos sobreimpresa en la pantalla de decisión A/B para generar urgencia de voto.",
-    "Iniciar el Episodio 2 validando la opción ganadora en la primera frase ('Abriste a Dani... y ahora la radiación no es lo único que entra').",
-    "Dar al espectador una decisión de 'menor de dos males' donde ambas opciones tengan una consecuencia perturbadora visible."
+    "Incluir un marcador visual en pantalla durante los últimos 5 segundos que indique claramente 'Comenta A o B'.",
+    "Añadir efectos de sonido estridentes e inmediatos en la primera escena para capturar la retención en los primeros 2 segundos.",
+    "Fijar un comentario propio del canal justo al publicar el Short con la pregunta A o B para guiar el primer impulso del espectador."
   ],
-  "fecha": "2026-12-02T09:50",
-  "episodios_analizados": 1,
-  "nuevas_fotos": 1,
+  "fecha": "2026-12-03T01:13",
+  "episodios_analizados": 2,
+  "nuevas_fotos": 0,
   "mejores": [
     {
       "ep": 1,
       "gancho": "Te llega una alerta nuclear a las 3:12",
       "primera_frase": "3:12. Te despierta una alerta que no habías oído nunca.",
       "nota": 14.6
+    },
+    {
+      "ep": 2,
+      "gancho": "Abriste a tu hermano… y el Geiger solo se dispara con él",
+      "primera_frase": "Abres. Dani entra cubierto de ceniza. La puerta se sella detrás.",
+      "nota": 3.3
     }
   ]
 }

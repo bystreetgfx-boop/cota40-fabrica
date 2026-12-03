@@ -38,5 +38,46 @@
       "dani"
     ],
     "escenas_nuevas": 0
+  },
+  "2": {
+    "ep": 2,
+    "guion": "ms01_p2a",
+    "fecha": "2026-12-02T00:36",
+    "duracion": 41.5,
+    "cta": null,
+    "vistas": 481,
+    "me_gusta": 10,
+    "comentarios": 3,
+    "votos": 1,
+    "votos_A": 0,
+    "votos_B": 1,
+    "retencion": null,
+    "tasa_voto": 0.21,
+    "tasa_gusta": 2.7,
+    "por_plataforma": {
+      "facebook": {
+        "vistas": null,
+        "me_gusta": 0,
+        "comentarios": 0,
+        "retencion": null
+      },
+      "youtube": {
+        "vistas": 481,
+        "me_gusta": 10,
+        "comentarios": 3,
+        "retencion": null
+      }
+    },
+    "gancho": "Abriste a tu hermano… y el Geiger solo se dispara con él",
+    "primera_frase": "Abres. Dani entra cubierto de ceniza. La puerta se sella detrás.",
+    "pregunta": "A: Echas a Dani fuera / B: Lo encierras en la sala de filtros",
+    "palabras": 81,
+    "escenas": 7,
+    "personajes": [
+      "cinta"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }

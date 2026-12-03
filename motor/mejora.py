@@ -1,5 +1,5 @@
 """MEJORA CONTINUA (automática, cada día, gratis).
-1. A las 24 h de publicar cada episodio guarda su «foto»: vistas, me gusta, comentarios, votos A/B, retención y
+1. A las 12 h (provisional) y a las 24 h (definitiva) de publicar cada episodio guarda su «foto»: vistas, me gusta, comentarios, votos A/B, retención y
    cómo era el guion (palabras, escenas, personajes, gancho, llamada a votar que llevaba…).
 2. Compara los episodios entre sí (lo que más gustó contra lo que menos) y saca LECCIONES con Gemini (gratis);
    si Gemini no responde, por reglas.
@@ -140,7 +140,7 @@ def con_gemini(fotos, coment):
         f"personajes {f['personajes']} | gancho «{f['gancho']}» | 1.ª frase «{f['primera_frase']}» | pregunta {f['pregunta']} | "
         f"llamada a votar «{f.get('cta')}»" for f in fotos)
     prompt = f"""Eres el director creativo de COTA −40, una serie de terror interactiva en Shorts/Reels de 1 minuto donde el
-público vota A o B en comentarios para decidir el siguiente episodio. Analiza cómo le ha ido a cada episodio a las 24 h
+público vota A o B en comentarios para decidir el siguiente episodio. Analiza cómo le ha ido a cada episodio (foto a las 12 h, provisional, y a las 24 h)
 y di qué hay que hacer para que el siguiente guste MÁS y tenga MÁS votos. Sé concreto (nada de consejos genéricos).
 
 RENDIMIENTO (de mejor a peor nota):
@@ -167,15 +167,29 @@ def revisar(forzar=False):
     fotos = leer(FOTOS, {})
     les = leer(LECCIONES, {})
     ahora = dt.datetime.now()
-    if not forzar and les.get("fecha") and (ahora - dt.datetime.fromisoformat(les["fecha"])).total_seconds() < 20 * 3600:
-        return les                                       # una vez al día basta
-    cfg, db = comun.cargar_config(), comun.abrir_db()
-    nuevas = 0
+    # cada episodio se mira DOS veces: a las 12 h (foto provisional, a tiempo para el guionista de las 14:30 UTC
+    # y para el episodio de esa noche) y a las 24 h (foto definitiva). Las lecciones se rehacen cuando hay foto nueva.
+    pendientes = []
     for h in estado.get("historial", []):
         horas = (ahora - dt.datetime.fromisoformat(h["fecha"])).total_seconds() / 3600
-        if horas >= 24 and str(h["ep"]) not in fotos:
-            fotos[str(h["ep"])] = foto(db, cfg, h)
-            nuevas += 1
+        previa = fotos.get(str(h["ep"]), {})
+        if (horas >= 12 and not previa) or (horas >= 24 and previa.get("provisional")):
+            pendientes.append((h, horas))
+    if not pendientes and not forzar:
+        return les
+    if pendientes:                                       # métricas y comentarios recién leídos antes de la foto
+        try:
+            import analista
+            analista.ejecutar()
+        except Exception as e:
+            print("no se pudieron refrescar las métricas:", e)
+    cfg, db = comun.cargar_config(), comun.abrir_db()
+    nuevas = 0
+    for h, horas in pendientes:
+        f = foto(db, cfg, h)
+        f["horas"], f["provisional"] = round(horas), horas < 24
+        fotos[str(h["ep"])] = f
+        nuevas += 1
     escribir(FOTOS, fotos)
     if not fotos:
         return les
