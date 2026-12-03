@@ -69,7 +69,7 @@ def avisar_telegram(cfg, r, texto):
     votos = "\n".join(f"🗳 {v['nombre']}: A {v['A']} · B {v['B']}" for v in r["votaciones"] if v["total"])
     msg = f"☢️ Búnker · {r['hoy']}\n\n{alertas}\n{votos}\n\n{texto}"[:4000]
     if not t.get("activo"):  # 2 dic 2026: Telegram muerto → el informe diario llega por ntfy
-        avisar_ntfy(cfg, msg, titulo=f"COTA −40 · analista {r['hoy']}", etiqueta="bar_chart")
+        avisar_ntfy(cfg, msg, titulo=f"COTA −40 · analista {r['hoy']}", etiqueta="bar_chart", prioridad=2)
         return
     if not (rellenado(t.get("bot_token")) and rellenado(t.get("chat_id"))):
         return

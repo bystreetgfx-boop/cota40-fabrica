@@ -143,7 +143,7 @@ def ntfy_tema(cfg=None):
     return tema
 
 
-def avisar_ntfy(cfg, texto, titulo="COTA −40", etiqueta="radioactive"):
+def avisar_ntfy(cfg, texto, titulo="COTA −40", etiqueta="radioactive", prioridad=3):
     """Manda un aviso de texto al móvil. Devuelve True si salió."""
     import json as _json
     import urllib.request
@@ -151,7 +151,8 @@ def avisar_ntfy(cfg, texto, titulo="COTA −40", etiqueta="radioactive"):
     if not tema:
         return False
     try:
-        cuerpo = _json.dumps({"topic": tema, "title": titulo, "message": texto[:3900], "tags": [etiqueta]}).encode()
+        cuerpo = _json.dumps({"topic": tema, "title": titulo, "message": texto[:3900], "tags": [etiqueta],
+                             "priority": prioridad}).encode()
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", cuerpo, {"Content-Type": "application/json"}), timeout=30)
         return True
     except Exception as e:  # noqa: BLE001

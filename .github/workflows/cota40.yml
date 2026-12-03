@@ -3,7 +3,7 @@
 #   episodio   20:45 UTC → votos + guion (si falta: Gemini) + montaje + espera + publica a las 00:35 (hora de Madrid)
 #   respuestas cada hora (:15 pares, :43 impares) → contesta comentarios nuevos
 #   historia   19:00 UTC → historia de Instagram con la votación (en pausa: PAUSA_INSTAGRAM)
-#   rescate 23:50 UTC · resumen 13:00 UTC · en cada ejecución, vigía del robot PZF (3 dic 2026)
+#   rescate 23:50 UTC · resumen 13:00 UTC · analista 8:07 UTC · en cada ejecución, vigía del robot PZF (3 dic 2026)
 name: COTA-40
 on:
   schedule:
@@ -14,10 +14,11 @@ on:
     - cron: "43 1-23/2 * * *"   # 2 dic: GitHub se salta turnos; con este hay respuestas cada hora
     - cron: "0 19 * * *"
     - cron: "0 13 * * *"       # resumen de 15 s a mediodía: recuerda que la votación sigue abierta
+    - cron: "7 8 * * *"        # 3 dic 2026: analista diario (antes en el PC a las 9:00; así funciona con el PC apagado)
   workflow_dispatch:
     inputs:
       tarea:
-        description: "episodio | respuestas | historia | ensayo | comprobar | resumen"
+        description: "episodio | respuestas | historia | ensayo | comprobar | resumen | analista"
         default: "episodio"
 permissions:
   contents: write
@@ -50,6 +51,7 @@ jobs:
               "45 20 * * *"|"0 22 * * *"|"50 23 * * *") T=episodio ;;
               "0 19 * * *") T=historia ;;
               "0 13 * * *") T=resumen ;;
+              "7 8 * * *") T=analista ;;
               *) T=respuestas ;;
             esac
           fi
@@ -131,6 +133,11 @@ jobs:
         if: steps.que.outputs.tarea == 'resumen'
         continue-on-error: true
         run: python motor/resumen.py
+
+      - name: Analista diario (lee las redes, saca conclusiones y manda el informe al móvil)
+        if: steps.que.outputs.tarea == 'analista'
+        continue-on-error: true
+        run: cd analista && python analista.py
 
       - name: Historia de Instagram
         if: steps.que.outputs.tarea == 'historia'
