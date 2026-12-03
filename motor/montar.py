@@ -175,7 +175,8 @@ def voces(g, trabajo):
             if humana:
                 ajustes = {"voz": v.get("referencia", VOZ_DE.get(v["tipo"], "narrador")),
                            "intensidad": v.get("intensidad", 0.85 if v["tipo"] in ("dani", "linea") else 0.55),
-                           "ritmo": v.get("ritmo", 0.55), "temperatura": 0.6, "semilla": v.get("semilla", 7)}  # más claridad
+                           "ritmo": v.get("ritmo", 0.45), "temperatura": v.get("temperatura", 0.8),
+                           "semilla": v.get("semilla", 7)}  # los ajustes del EP 1 (la voz que más gustó al dueño)
                 v["_archivo"] = f"{v['id']}_h{firma(hablado, json.dumps(ajustes, sort_keys=True))}"
                 lista.append({"id": v["_archivo"], "texto": hablado, **ajustes})
             else:
