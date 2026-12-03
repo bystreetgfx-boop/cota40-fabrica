@@ -2,7 +2,8 @@
 # Horas en UTC (Madrid = UTC+1 en invierno, UTC+2 en verano):
 #   episodio   20:45 UTC → votos + guion (si falta: Gemini) + montaje + espera + publica a las 00:35 (hora de Madrid)
 #   respuestas cada hora (:15 pares, :43 impares) → contesta comentarios nuevos
-#   historia   19:00 UTC → historia de Instagram con la votación
+#   historia   19:00 UTC → historia de Instagram con la votación (en pausa: PAUSA_INSTAGRAM)
+#   rescate 23:50 UTC · resumen 13:00 UTC · en cada ejecución, vigía del robot PZF (3 dic 2026)
 name: COTA-40
 on:
   schedule:
@@ -134,6 +135,11 @@ jobs:
       - name: Historia de Instagram
         if: steps.que.outputs.tarea == 'historia'
         run: python motor/historias.py
+
+      - name: Vigía del robot PZF (avisa si su cadena se para)
+        if: always()
+        continue-on-error: true
+        run: python motor/vigia_robot.py
 
       - name: Guardar el estado en el repositorio
         if: always()
