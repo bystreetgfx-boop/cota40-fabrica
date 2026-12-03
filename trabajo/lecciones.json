@@ -1,25 +1,31 @@
 {
   "lecciones": [
-    "Recupera la urgencia de una alerta externa del Episodio 1, ya que generó más del doble de visualizaciones que el Episodio 2.",
-    "Formula preguntas binarias directas que apelen a Dilemas morales familiares, como demuestra el comentario 'familia es familia'.",
-    "Añade una llamada a la acción explícita para votar en los últimos 3 segundos, ya que la ausencia de esta dejó el ratio de votos en un pobre 0.21%.",
-    "Mantén una extensión cercana a las 125 palabras y 11 escenas para dar ritmo y espacio a la tensión, evitando el formato recortado de 81 palabras.",
-    "Haz que la primera frase del siguiente episodio responda directamente al resultado ganador con una afirmación contundente de la consecuencia."
+    "Incluir siempre la llamada a la acción explícita para votar en los últimos 3 segundos del vídeo.",
+    "Mantener la extensión del guion cerca de las 150 palabras para optimizar el ritmo en 60 segundos.",
+    "Aprovechar lazos familiares o dilemas morales intensos, ya que impulsan los comentarios y votos.",
+    "Reducir el número de escenas a un máximo de 9 para dar mayor respiro visual a cada plano.",
+    "Plantear ganchos basados en secretos sobre los espacios o refugios subterráneos."
   ],
   "evitar": [
-    "No elimines la llamada a la acción verbal en los últimos segundos del vídeo.",
-    "Evita reducir drásticamente el conteo de palabras y escenas por debajo de las 100 palabras y 9 escenas.",
-    "No plantees opciones donde el personaje de Dani quede totalmente aislado o ausente, ya que la audiencia reacciona emocionalmente a su presencia."
+    "Omitir la llamada a la acción verbal y textual para el voto en la interfaz.",
+    "Superar las 11 escenas en un formato de un minuto para evitar la fatiga visual del espectador.",
+    "Reducir drásticamente la duración del texto principal dejando guiones inferiores a 90 palabras."
   ],
   "probar": [
-    "Incluir un marcador visual en pantalla durante los últimos 5 segundos que indique claramente 'Comenta A o B'.",
-    "Añadir efectos de sonido estridentes e inmediatos en la primera escena para capturar la retención en los primeros 2 segundos.",
-    "Fijar un comentario propio del canal justo al publicar el Short con la pregunta A o B para guiar el primer impulso del espectador."
+    "Introducir un personaje inesperado al inicio para sacudir las teorías de los comentarios.",
+    "Añadir un contador visual de cuenta atrás flotante para crear urgencia en el voto.",
+    "Forzar un cara a cara tenso entre Ramiro y Nerea antes de plantear la disyuntiva A o B."
   ],
-  "fecha": "2026-12-03T01:13",
-  "episodios_analizados": 2,
-  "nuevas_fotos": 0,
+  "fecha": "2026-12-04T00:42",
+  "episodios_analizados": 3,
+  "nuevas_fotos": 1,
   "mejores": [
+    {
+      "ep": 3,
+      "gancho": "El refugio no se construyó para una guerra",
+      "primera_frase": "Encierras a Dani en la sala de filtros. Al amanecer, la puerta está abierta y el candado, mordido.",
+      "nota": 42.8
+    },
     {
       "ep": 1,
       "gancho": "Te llega una alerta nuclear a las 3:12",

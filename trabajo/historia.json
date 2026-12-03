@@ -30,5 +30,15 @@
       "A": "Bajas con Ramiro a la cota −40",
       "B": "Huyes con Lucía y Nerea"
     }
+  },
+  {
+    "ep": 4,
+    "guion": "especial_ep04",
+    "resumen": "",
+    "narracion": "Nadie ha votado. Y el búnker no se mueve sin una decisión. Recuerda lo que pasó: Encierras a Dani en la sala de filtros. Al amanecer, la puerta está abierta y el candado, mordido. El Geiger se vuelve Ahí abajo siguen esperando. Las luces parpadean. Nadie se atreve a elegir por vosotros. Comenta A o B. Sin vuestros votos, esta historia se detiene aquí.",
+    "opciones": {
+      "A": "Bajas con Ramiro a la cota −40",
+      "B": "Huyes con Lucía y Nerea"
+    }
   }
 ]

@@ -79,5 +79,48 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "3": {
+    "ep": 3,
+    "guion": "ms01_p3",
+    "fecha": "2026-12-03T00:35",
+    "duracion": 63.3,
+    "cta": "para",
+    "vistas": 28,
+    "me_gusta": 2,
+    "comentarios": 4,
+    "votos": 2,
+    "votos_A": 1,
+    "votos_B": 1,
+    "retencion": null,
+    "tasa_voto": 7.14,
+    "tasa_gusta": 21.43,
+    "por_plataforma": {
+      "facebook": {
+        "vistas": null,
+        "me_gusta": 0,
+        "comentarios": 0,
+        "retencion": null
+      },
+      "youtube": {
+        "vistas": 28,
+        "me_gusta": 2,
+        "comentarios": 4,
+        "retencion": null
+      }
+    },
+    "gancho": "El refugio no se construyó para una guerra",
+    "primera_frase": "Encierras a Dani en la sala de filtros. Al amanecer, la puerta está abierta y el candado, mordido.",
+    "pregunta": "A: Bajas con Ramiro a la cota −40 / B: Huyes con Lucía y Nerea",
+    "palabras": 152,
+    "escenas": 9,
+    "personajes": [
+      "linea",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
