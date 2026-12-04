@@ -86,5 +86,24 @@
       "subir",
       "volver"
     ]
+  },
+  {
+    "nombre": "EP 5",
+    "videos": [
+      "COTA -40 · EP 5 ·",
+      "c40-ep5"
+    ],
+    "A": [
+      "sienta",
+      "sientas",
+      "silla",
+      "sentarse"
+    ],
+    "B": [
+      "rompe",
+      "rompes",
+      "luz",
+      "romper"
+    ]
   }
 ]

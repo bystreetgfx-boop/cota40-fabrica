@@ -40,6 +40,17 @@
     "opciones": {
       "A": "Sigues bajando",
       "B": "Vuelves a por Nerea"
+    },
+    "eligieron": "B (Vuelves a por Nerea) con 0 votos A y 1 votos B"
+  },
+  {
+    "ep": 5,
+    "guion": "ms02_p2",
+    "resumen": "",
+    "narracion": "Vuelves a por Nerea. Ella ya te espera abajo. Nadie la ha bajado. Una sala redonda. Cuatro sillas mirando a una luz verde. Una está caliente. En tres sillas hay polvo con forma de personas. Sentadas, quietas, con las manos en las rodillas. La cuarta te está esperando. «Si te sientas, el pueblo duerme otros cuarenta años.» En el respaldo, rayados con una llave, cuatro nombres. Tres tachados. Un teléfono sin cable cuelga de la pared. Gotea. Y aun así, de vez en cuando, suena una vez. Huele a hierro. El contador se vuelve loco cerca de la luz. Late, como un corazón. «Yo no me senté. Por eso el pueblo despertó.» Al otro lado de la puerta, alguien camina igual que tú. Exactamente igual. «Si te sientas, ¿te olvidamos?» Las luces del pasillo se apagan una a una, hacia ti, sin prisa. Queda una.",
+    "opciones": {
+      "A": "Te sientas en la silla",
+      "B": "Rompes la luz verde"
     }
   }
 ]

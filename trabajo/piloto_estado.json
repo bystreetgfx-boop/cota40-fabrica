@@ -87,7 +87,30 @@
         "texto": "🗳️ ¿A o B? Quedan 8 h. Lo más votado decide el EP 4."
       },
       "cta": "bunker",
-      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep04_ms02a_p1.json"
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep04_ms02a_p1.json",
+      "votos_recibidos": {
+        "A": 0,
+        "B": 1
+      }
+    },
+    {
+      "ep": 5,
+      "guion": "ms02_p2",
+      "fecha": "2026-12-05T00:35",
+      "hora": 0,
+      "duracion": 63.5,
+      "ids": {
+        "youtube": "0UAM0Fu6200"
+      },
+      "a_mano": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "sello": "EL 100 %\nVOLVISTEIS A POR NEREA",
+      "eco": null,
+      "cta": "bunker",
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep05_ms02_p2.json"
     }
   ]
 }

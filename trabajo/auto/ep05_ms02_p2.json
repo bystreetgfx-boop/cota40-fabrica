@@ -1,0 +1,350 @@
+{
+  "_ayuda": "Guion de reserva escrito por adelantado. El piloto pone delante UNA apertura según el camino.",
+  "serie": "COTA −40",
+  "miniserie": "LA COTA",
+  "parte": 2,
+  "duracion_max": 60,
+  "velocidad_voz": 1.0,
+  "gancho": "Hay una sala con cuatro sillas y una está caliente",
+  "titulo": "COTA -40 · EP 5 · Hay una sala con cuatro sillas y una está caliente",
+  "votos": {
+    "A": [
+      "sienta",
+      "sientas",
+      "silla",
+      "sentarse"
+    ],
+    "B": [
+      "rompe",
+      "rompes",
+      "luz",
+      "romper"
+    ]
+  },
+  "publicacion": {
+    "texto": "Hay una sala con cuatro sillas y una está caliente ☢️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Te sientas en la silla  ·  B = Rompes la luz verde\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ ¿Te sentarías? 👀"
+  },
+  "portada": {
+    "plano": "s1",
+    "texto": "SIÉNTATE"
+  },
+  "planos": [
+    {
+      "id": "x1",
+      "imagen": "dibujo_nerea",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "x1",
+          "tipo": "narrador",
+          "texto": "Vuelves a por Nerea. Ella ya te espera abajo. Nadie la ha *bajado*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "s1",
+      "imagen": "sala_filtros",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "s1",
+          "tipo": "narrador",
+          "texto": "Una sala redonda. Cuatro sillas mirando a una luz *verde*. Una está caliente."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "interior_casa",
+        "elementos": [
+          {
+            "tipo": "luz_verde",
+            "x": 0.5,
+            "y": 0.45,
+            "tam": 0.3
+          },
+          {
+            "tipo": "figura",
+            "x": 0.25,
+            "y": 0.85,
+            "tam": 0.3
+          },
+          {
+            "tipo": "figura",
+            "x": 0.75,
+            "y": 0.85,
+            "tam": 0.3
+          }
+        ],
+        "ceniza": false
+      }
+    },
+    {
+      "id": "x1",
+      "imagen": "tres_siluetas",
+      "voces": [
+        {
+          "id": "x10",
+          "tipo": "narrador",
+          "texto": "En tres sillas hay polvo con forma de *personas*. Sentadas, quietas, con las manos en las rodillas. La cuarta te está esperando."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "s2",
+      "imagen": "cuaderno_1986",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "s2",
+          "tipo": "ramiro",
+          "texto": "«Si te sientas, el pueblo duerme otros *cuarenta años*.»",
+          "voz": "Si te sientas, el pueblo duerme otros cuarenta años."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "x2",
+      "imagen": "dibujo_plano",
+      "voces": [
+        {
+          "id": "x20",
+          "tipo": "narrador",
+          "texto": "En el respaldo, rayados con una llave, cuatro nombres. Tres *tachados*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "y1",
+      "imagen": "telefono_colgando",
+      "voces": [
+        {
+          "id": "y10",
+          "tipo": "narrador",
+          "texto": "Un teléfono sin cable cuelga de la pared. Gotea. Y aun así, de vez en cuando, suena una vez. Huele a *hierro*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "s3",
+      "imagen": "geiger_loco",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "s3",
+          "tipo": "narrador",
+          "texto": "El contador se vuelve loco cerca de la luz. *Late*, como un corazón."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "x3",
+      "imagen": "mano_volante",
+      "voces": [
+        {
+          "id": "x30",
+          "tipo": "ramiro",
+          "texto": "«Yo no me senté. Por eso el pueblo *despertó*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "s4",
+      "imagen": "puerta_pies",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "s4",
+          "tipo": "narrador",
+          "texto": "Al otro lado de la puerta, alguien camina igual que tú. *Exactamente* igual."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "x4",
+      "imagen": "rejilla",
+      "voces": [
+        {
+          "id": "x40",
+          "tipo": "nerea",
+          "texto": "«Si te sientas, ¿te *olvidamos*?»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "x5",
+      "imagen": "pasillo",
+      "voces": [
+        {
+          "id": "x50",
+          "tipo": "narrador",
+          "texto": "Las luces del pasillo se apagan una a una, hacia ti, sin prisa. Queda *una*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Te sientas en la silla",
+        "B": "Rompes la luz verde",
+        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
+        "mini_a": [
+          "sala_filtros",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "geiger_loco",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Te sientas en la silla, o rompes la luz verde? *A o B.*"
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 5",
+  "sello": "EL 100 %\nVOLVISTEIS A POR NEREA",
+  "cta": "bunker"
+}
