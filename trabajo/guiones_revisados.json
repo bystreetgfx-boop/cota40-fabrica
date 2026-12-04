@@ -25,7 +25,7 @@
     ]
   },
   "ms01_p2b.json": {
-    "huella": "951eceacef04",
+    "huella": "19c8d38b1af3",
     "ok": false,
     "fallos": [
       "ms01_p2b: 84 palabras (hacen falta 135–150)",
@@ -38,12 +38,12 @@
     "fallos": []
   },
   "ms02_p2.json": {
-    "huella": "cff050447c6d",
+    "huella": "4dbb494f4ac9",
     "ok": true,
     "fallos": []
   },
   "ms02_p3.json": {
-    "huella": "a8f1149d5274",
+    "huella": "5c0628604085",
     "ok": true,
     "fallos": []
   },
@@ -53,22 +53,22 @@
     "fallos": []
   },
   "ms02b_p1.json": {
-    "huella": "caad7f0a8881",
+    "huella": "c49c660613b0",
     "ok": true,
     "fallos": []
   },
   "ms03_p1.json": {
-    "huella": "fd992e241efa",
+    "huella": "0370efd8324c",
     "ok": true,
     "fallos": []
   },
   "ms03_p2.json": {
-    "huella": "ec751c7abede",
+    "huella": "cbab485abe16",
     "ok": true,
     "fallos": []
   },
   "ms03_p3.json": {
-    "huella": "4e907cd41edd",
+    "huella": "9bd0e4729b85",
     "ok": true,
     "fallos": []
   }
