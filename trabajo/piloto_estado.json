@@ -62,25 +62,6 @@
       "eco": null,
       "cta": "para",
       "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep03_ms01_p3.json"
-    },
-    {
-      "ep": 4,
-      "guion": "especial_ep04",
-      "fecha": "2026-12-04T00:58",
-      "hora": 0,
-      "duracion": 40.9,
-      "ids": {
-        "youtube": "WKoBQnqlZ7E"
-      },
-      "a_mano": [
-        "instagram",
-        "facebook",
-        "tiktok"
-      ],
-      "sello": null,
-      "eco": null,
-      "cta": "para",
-      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep04_especial_ep04.json"
     }
   ]
 }
