@@ -93,6 +93,9 @@ def recuento(db, cfg, n):
     return a, b
 
 
+PROPIOS = {"cota40oficial", "cota40", "waxbabosa", "pablozaragozaferrer", "shatterdaprice"}   # cuentas de la casa
+
+
 def mejor_comentario(db, cfg, n):
     """El comentario con más «me gusta» del episodio (sin votos sueltos, insultos, enlaces ni textos larguísimos)."""
     ep = next((x for x in cfg["votaciones"] if x["nombre"] == f"EP {n}"), None)
@@ -103,15 +106,18 @@ def mejor_comentario(db, cfg, n):
     for c in db.execute("SELECT * FROM comentarios WHERE categoria NOT IN ('voto', 'negativo', 'queja_ia') ORDER BY likes DESC"):
         if analisis.episodio_de(cfg, c["video_id"], tit.get((c["plataforma"], c["video_id"]), "")) is not ep:
             continue
+        if (c["autor"] or "").lstrip("@").lower() in PROPIOS:   # 4 dic 2026: nunca citar al propio canal ni al dueño
+            continue
         t = (c["texto"] or "").strip()
-        if not (15 <= len(t) <= 140) or PALABROTAS.search(t):
+        if not (15 <= len(t) <= 140) or PALABROTAS.search(t) or "lo más votado decide" in t.lower():
             continue
         mejores.append((c["likes"] or 0, len(t), c))
     if not mejores:
         return None
     _, _, c = max(mejores, key=lambda x: (x[0], -abs(x[1] - 70)))
     autor = "@" + c["autor"].lstrip("@") if c["autor"] else "Alguien en los comentarios"
-    return {"autor": autor[:30], "texto": c["texto"].strip().replace("\n", " ")}
+    texto = "".join(ch for ch in c["texto"] if ord(ch) < 0x2000)   # sin emojis: la letra del vídeo no los tiene
+    return {"autor": autor[:30], "texto": " ".join(texto.split())}
 
 
 def especial(arbol, ultimo, n, sin_votos=False):
