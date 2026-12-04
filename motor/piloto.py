@@ -127,7 +127,7 @@ def especial(arbol, ultimo, n, sin_votos=False):
               f"Recuerda lo que pasó: {resumen}",
               "Lo que decidisteis sigue *pesando*. Y abajo, algo espera vuestra respuesta.",
               "La votación sigue *abierta*. Elegid bien: mañana no habrá vuelta atrás."]
-    if sin_votos:                                     # nadie votó: la historia se para y se dice bien claro
+    if False:   # 4 dic 2026: retirado. Decía «nadie ha votado» aunque hubiera votos; la historia ya no se para nunca
         textos = ["Nadie ha votado. Y el búnker no se mueve sin una *decisión*.",
                   f"Recuerda lo que pasó: {resumen}",
                   "Ahí abajo siguen esperando. Las luces parpadean. Nadie se atreve a *elegir* por vosotros.",
@@ -145,7 +145,7 @@ def especial(arbol, ultimo, n, sin_votos=False):
     g = {"_ayuda": "Episodio especial automático (no había guion).", "serie": previo.get("serie", "COTA −40"),
          "miniserie": previo.get("miniserie", ""), "parte": previo.get("parte", "especial"),
          "duracion_max": 60, "gancho": "Especial: la votación sigue abierta",
-         "titulo": (f"COTA -40 · EP {n} · Nadie ha votado: la historia se ha parado" if sin_votos
+         "titulo": (f"COTA -40 · EP {n} · Nadie ha votado: la historia se ha parado" if False
                     else "COTA -40 · Especial: la votación sigue abierta"), "votos": previo.get("votos", {}),
          "publicacion": {"texto": (previo.get("publicacion", {}).get("texto", "") +
                                    "\n\n⚠️ Especial: repetimos la votación. Comenta A o B 👇"),
