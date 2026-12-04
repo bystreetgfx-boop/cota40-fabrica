@@ -125,6 +125,12 @@ jobs:
         continue-on-error: true
         run: python motor/mejora.py
 
+      - name: Revisar guiones nuevos (montaje de prueba con voz falsa; avisa si alguno falla)
+        if: steps.que.outputs.tarea == 'respuestas'
+        continue-on-error: true
+        timeout-minutes: 40
+        run: python motor/revisar_guiones.py
+
       - name: Comprobar redes (sin publicar nada)
         if: steps.que.outputs.tarea == 'comprobar'
         run: python motor/comprobar_redes.py

@@ -1,0 +1,75 @@
+{
+  "especial_ep04.json": {
+    "huella": "d93681aba69f",
+    "ok": false,
+    "fallos": [
+      "especial_ep04: 76 palabras (hacen falta 135–150)",
+      "especial_ep04: solo 4 planos (hacen falta 10 u 11 más las tarjetas)",
+      "especial_ep04: solo habla el narrador: hace falta al menos otro personaje"
+    ]
+  },
+  "ms01_p1.json": {
+    "huella": "2af243f405bf",
+    "ok": false,
+    "fallos": [
+      "ms01_p1: escena «pantalla_alerta» no existe",
+      "ms01_p1: 125 palabras (hacen falta 135–150)"
+    ]
+  },
+  "ms01_p2a.json": {
+    "huella": "c66a3292897c",
+    "ok": false,
+    "fallos": [
+      "ms01_p2a: 81 palabras (hacen falta 135–150)",
+      "ms01_p2a: solo 7 planos (hacen falta 10 u 11 más las tarjetas)"
+    ]
+  },
+  "ms01_p2b.json": {
+    "huella": "951eceacef04",
+    "ok": false,
+    "fallos": [
+      "ms01_p2b: 84 palabras (hacen falta 135–150)",
+      "ms01_p2b: solo 6 planos (hacen falta 10 u 11 más las tarjetas)"
+    ]
+  },
+  "ms01_p3.json": {
+    "huella": "9a5d7dc53d72",
+    "ok": true,
+    "fallos": []
+  },
+  "ms02_p2.json": {
+    "huella": "cff050447c6d",
+    "ok": true,
+    "fallos": []
+  },
+  "ms02_p3.json": {
+    "huella": "a8f1149d5274",
+    "ok": true,
+    "fallos": []
+  },
+  "ms02a_p1.json": {
+    "huella": "8576602c0965",
+    "ok": true,
+    "fallos": []
+  },
+  "ms02b_p1.json": {
+    "huella": "caad7f0a8881",
+    "ok": true,
+    "fallos": []
+  },
+  "ms03_p1.json": {
+    "huella": "fd992e241efa",
+    "ok": true,
+    "fallos": []
+  },
+  "ms03_p2.json": {
+    "huella": "ec751c7abede",
+    "ok": true,
+    "fallos": []
+  },
+  "ms03_p3.json": {
+    "huella": "4e907cd41edd",
+    "ok": true,
+    "fallos": []
+  }
+}
