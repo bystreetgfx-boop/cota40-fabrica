@@ -32,7 +32,7 @@
  "planos": [
   {
    "id": "f1",
-   "imagen": "nueva_amanecer",
+   "imagen": "balcon_calle",
    "camara": {
     "zoom": [
      1.0,

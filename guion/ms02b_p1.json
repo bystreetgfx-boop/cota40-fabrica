@@ -94,7 +94,7 @@
   },
   {
    "id": "h2",
-   "imagen": "nueva_calle_ceniza",
+   "imagen": "balcon_calle",
    "camara": {
     "zoom": [
      1.0,
@@ -214,7 +214,7 @@
   },
   {
    "id": "h4",
-   "imagen": "nueva_lucia_coche",
+   "imagen": "mano_volante",
    "camara": {
     "zoom": [
      1.0,
@@ -322,7 +322,7 @@
     "B": "Os escondéis en el coche",
     "pie": "VOTA A O B EN LOS COMENTARIOS",
     "mini_a": [
-     "nueva_calle_ceniza",
+     "balcon_calle",
      [
       140,
       700,
@@ -331,7 +331,7 @@
      ]
     ],
     "mini_b": [
-     "nueva_lucia_coche",
+     "mano_volante",
      [
       140,
       700,

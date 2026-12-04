@@ -80,6 +80,12 @@ def firma(*partes):
 
 
 # ======================= 1. ESCENAS =======================
+PARECIDAS = {"coche": "mano_volante", "calle": "balcon_calle", "plaza": "balcon_calle", "campan": "balcon_calle",
+             "amanec": "balcon_calle", "iglesia": "tunel", "pozo": "tunel", "tunel": "tunel", "sala": "sala_filtros",
+             "multitud": "tres_siluetas", "gente": "tres_siluetas", "huella": "pasillo_apagado", "pared": "cuaderno_1986",
+             "nombre": "cuaderno_1986", "puerta": "puerta_dentro", "telefono": "telefono", "dibujo": "dibujo_nerea"}
+
+
 def escenas(g, W, H, carpeta):
     carpeta.mkdir(parents=True, exist_ok=True)
     codigo = firma(*(p.read_text(encoding="utf-8") for p in
@@ -112,8 +118,10 @@ def escenas(g, W, H, carpeta):
                 base = dibuja(origen).resize((1080, 1920), Image.LANCZOS)
                 mini.append(base.crop(tuple(caja)))
             img = grafismo.tarjetas(tj["A"], tj["B"], mini[0], mini[1], pie=tj.get("pie", "")).resize((ew, eh), Image.LANCZOS)
-        else:
-            raise KeyError(f"No sé dibujar la escena «{nombre}»")
+        else:   # escena desconocida: nunca se para el episodio; se usa la más parecida y queda apuntado
+            parecida = next((v for k, v in PARECIDAS.items() if k in nombre), "pasillo")
+            log(f"  AVISO: no sé dibujar «{nombre}»: uso «{parecida}»")
+            img = ESCENAS[parecida](ew, eh)
         img.save(f)
         meta.write_text(clave, encoding="utf-8")
         log(f"  escena {archivo}: {time.time() - t0:.1f} s")

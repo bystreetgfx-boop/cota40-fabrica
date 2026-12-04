@@ -81,7 +81,7 @@
   },
   {
    "id": "p2",
-   "imagen": "nueva_plaza_vacia",
+   "imagen": "balcon_calle",
    "camara": {
     "zoom": [
      1.0,
@@ -274,7 +274,7 @@
      ]
     ],
     "mini_b": [
-     "nueva_plaza_vacia",
+     "balcon_calle",
      [
       140,
       700,
@@ -321,7 +321,7 @@
  "aperturas": {
   "A": {
    "id": "y1",
-   "imagen": "nueva_sala_sillas",
+   "imagen": "sala_filtros",
    "camara": {
     "zoom": [
      1.0,

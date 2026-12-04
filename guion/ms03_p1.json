@@ -31,7 +31,7 @@
  "planos": [
   {
    "id": "q1",
-   "imagen": "nueva_campanario",
+   "imagen": "balcon_calle",
    "camara": {
     "zoom": [
      1.0,
@@ -98,7 +98,7 @@
   },
   {
    "id": "q2",
-   "imagen": "nueva_huellas",
+   "imagen": "pasillo_apagado",
    "camara": {
     "zoom": [
      1.0,
@@ -213,7 +213,7 @@
   },
   {
    "id": "q4",
-   "imagen": "nueva_pozo",
+   "imagen": "tunel",
    "camara": {
     "zoom": [
      1.0,
@@ -292,7 +292,7 @@
     "B": "Bajas al pozo",
     "pie": "VOTA A O B EN LOS COMENTARIOS",
     "mini_a": [
-     "nueva_campanario",
+     "balcon_calle",
      [
       140,
       700,
@@ -301,7 +301,7 @@
      ]
     ],
     "mini_b": [
-     "nueva_pozo",
+     "tunel",
      [
       140,
       700,

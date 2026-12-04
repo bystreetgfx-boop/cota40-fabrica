@@ -32,7 +32,7 @@
  "planos": [
   {
    "id": "s1",
-   "imagen": "nueva_sala_sillas",
+   "imagen": "sala_filtros",
    "camara": {
     "zoom": [
      1.0,
@@ -257,7 +257,7 @@
     "B": "Rompes la luz verde",
     "pie": "VOTA A O B EN LOS COMENTARIOS",
     "mini_a": [
-     "nueva_sala_sillas",
+     "sala_filtros",
      [
       140,
       700,
@@ -371,7 +371,7 @@
   },
   "4B-A": {
    "id": "x1",
-   "imagen": "nueva_iglesia_suelo",
+   "imagen": "tunel",
    "camara": {
     "zoom": [
      1.0,
@@ -418,7 +418,7 @@
   },
   "4B-B": {
    "id": "x1",
-   "imagen": "nueva_coche_noche",
+   "imagen": "mano_volante",
    "camara": {
     "zoom": [
      1.0,

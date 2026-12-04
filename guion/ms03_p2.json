@@ -193,7 +193,7 @@
   },
   {
    "id": "w4",
-   "imagen": "nueva_multitud",
+   "imagen": "tres_siluetas",
    "camara": {
     "zoom": [
      1.0,
@@ -281,7 +281,7 @@
      ]
     ],
     "mini_b": [
-     "nueva_multitud",
+     "tres_siluetas",
      [
       140,
       700,
@@ -328,7 +328,7 @@
  "aperturas": {
   "A": {
    "id": "v1",
-   "imagen": "nueva_iglesia_dentro",
+   "imagen": "pasillo",
    "camara": {
     "zoom": [
      1.0,
@@ -375,7 +375,7 @@
   },
   "B": {
    "id": "v1",
-   "imagen": "nueva_pozo",
+   "imagen": "tunel",
    "camara": {
     "zoom": [
      1.0,
