@@ -65,5 +65,26 @@
       "nerea",
       "salir"
     ]
+  },
+  {
+    "nombre": "EP 4",
+    "videos": [
+      "COTA -40 · EP 4 ·",
+      "c40-ep4"
+    ],
+    "A": [
+      "sigue",
+      "sigues",
+      "bajar",
+      "baja",
+      "abajo"
+    ],
+    "B": [
+      "vuelve",
+      "vuelves",
+      "nerea",
+      "subir",
+      "volver"
+    ]
   }
 ]
