@@ -24,7 +24,7 @@
     ]
   },
   "publicacion": {
-    "texto": "Cuarenta metros bajo el pueblo hay nombres en la pared ☢️\n🗳️ Comenta A o B: lo más votado decide el EP 5 👇\nA = Sigues bajando  ·  B = Vuelves a por Nerea\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "texto": "Cuarenta metros bajo el pueblo hay nombres en la pared ☢️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Sigues bajando  ·  B = Vuelves a por Nerea\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
     "comentario_fijado": "🗳️ ¿Bajarías tú? 👇"
   },
   "portada": {
@@ -83,7 +83,7 @@
     },
     {
       "id": "b2",
-      "imagen": "nueva_pared_nombres",
+      "imagen": "cuaderno_1986",
       "camara": {
         "zoom": [
           1.0,
@@ -286,7 +286,7 @@
       "tarjetas": {
         "A": "Sigues bajando",
         "B": "Vuelves a por Nerea",
-        "pie": "COMENTA A O B · TU VOTO DECIDE EL EP 5",
+        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
         "mini_a": [
           "tunel",
           [
@@ -331,7 +331,7 @@
         {
           "id": "cta",
           "tipo": "narrador",
-          "texto": "Comenta A o B. Lo más votado decide lo que pasa *mañana*."
+          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
         }
       ],
       "voz_en": 0.1,
@@ -352,5 +352,5 @@
     "autor": "@cota40oficial",
     "texto": "🗳️ ¿A o B? Quedan 8 h. Lo más votado decide el EP 4."
   },
-  "cta": "decide"
+  "cta": "bunker"
 }
