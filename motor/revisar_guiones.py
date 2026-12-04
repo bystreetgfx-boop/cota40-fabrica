@@ -80,7 +80,7 @@ def main(todo=False):
     except Exception:
         emitidos = set()
     rutas = [r for r in sorted((RAIZ / "guion").glob("*.json"))
-             if r.name != "arbol.json" and not r.stem.startswith("especial") and r.stem not in emitidos]
+             if r.name != "arbol.json" and not r.stem.startswith(("especial", "muestra")) and r.stem not in emitidos]
     todos_fallos = []
     for r in rutas:
         huella = hashlib.sha1(r.read_bytes()).hexdigest()[:12]

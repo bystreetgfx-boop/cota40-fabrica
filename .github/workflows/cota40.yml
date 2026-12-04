@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       tarea:
-        description: "episodio | respuestas | historia | ensayo | comprobar | resumen | analista"
+        description: "episodio | respuestas | historia | ensayo | comprobar | resumen | analista | muestra"
         default: "episodio"
 permissions:
   contents: write
@@ -78,7 +78,7 @@ jobs:
           pip install -q -r requisitos_nube.txt
 
       - name: Modelos de voz (caché, solo se descargan la primera vez)
-        if: steps.que.outputs.tarea == 'episodio' || steps.que.outputs.tarea == 'ensayo'
+        if: steps.que.outputs.tarea == 'episodio' || steps.que.outputs.tarea == 'ensayo' || steps.que.outputs.tarea == 'muestra'
         uses: actions/cache@v6
         with:
           path: |
@@ -110,6 +110,18 @@ jobs:
           name: ensayo
           path: salida/**/*.mp4
           retention-days: 3
+
+      - name: Muestra de voz (monta guion/muestra_*.json sin publicar; el vídeo queda como artefacto)
+        if: steps.que.outputs.tarea == 'muestra'
+        run: for f in guion/muestra_*.json; do python motor/montar.py "$f"; done
+
+      - name: Guardar la muestra para escucharla
+        if: steps.que.outputs.tarea == 'muestra'
+        uses: actions/upload-artifact@v7
+        with:
+          name: muestra
+          path: salida/muestra_*/*.mp4
+          retention-days: 7
 
       - name: Responder comentarios
         if: steps.que.outputs.tarea == 'respuestas'

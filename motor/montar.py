@@ -593,12 +593,12 @@ def montar(ruta_guion, previa=False, solo_audio=False):
     objetivo = tope                                  # el episodio dura hasta 60 s; el cierre de PayPal va DESPUÉS
     if total > objetivo:                             # 1) pausas más cortas
         for p in g["planos"]:
-            p["pausa"] = min(p.get("pausa", 0.3), 0.12)
-            p["voz_en"] = min(p.get("voz_en", 0.25), 0.08)
+            p["pausa"] = min(p.get("pausa", 0.3), g.get("pausa_max", 0.12))
+            p["voz_en"] = min(p.get("voz_en", 0.25), min(0.08, g.get("pausa_max", 0.08)))
         plan, total = linea_de_tiempo(g, audio)
         log(f"     pausas recortadas: {total:.1f} s")
     if total > objetivo:                             # 2) voz un poco más rápida (sin cambiar el tono), como mucho +12 %
-        f = min(1.12, total / objetivo * 1.01)
+        f = min(g.get("acelerar_max", 1.12), total / objetivo * 1.01)
         audio = {k: _tempo(a, f) for k, a in audio.items()}
         plan, total = linea_de_tiempo(g, audio)
         log(f"     voz acelerada ×{f:.2f}: {total:.1f} s")
