@@ -86,15 +86,15 @@
     "fecha": "2026-12-03T00:35",
     "duracion": 63.3,
     "cta": "para",
-    "vistas": 28,
+    "vistas": 30,
     "me_gusta": 2,
     "comentarios": 4,
     "votos": 2,
     "votos_A": 1,
     "votos_B": 1,
     "retencion": null,
-    "tasa_voto": 7.14,
-    "tasa_gusta": 21.43,
+    "tasa_voto": 6.67,
+    "tasa_gusta": 20.0,
     "por_plataforma": {
       "facebook": {
         "vistas": null,
@@ -103,7 +103,7 @@
         "retencion": null
       },
       "youtube": {
-        "vistas": 28,
+        "vistas": 30,
         "me_gusta": 2,
         "comentarios": 4,
         "retencion": null

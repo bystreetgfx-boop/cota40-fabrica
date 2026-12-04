@@ -1,22 +1,22 @@
 {
   "lecciones": [
-    "Incluir siempre la llamada a la acción explícita para votar en los últimos 3 segundos del vídeo.",
-    "Mantener la extensión del guion cerca de las 150 palabras para optimizar el ritmo en 60 segundos.",
-    "Aprovechar lazos familiares o dilemas morales intensos, ya que impulsan los comentarios y votos.",
-    "Reducir el número de escenas a un máximo de 9 para dar mayor respiro visual a cada plano.",
-    "Plantear ganchos basados en secretos sobre los espacios o refugios subterráneos."
+    "Mantener la densidad narrativa en torno a 140-150 palabras; la reducción drástica a 81 palabras en el EP 2 hundió la retención y el engagement al 2.7%.",
+    "Los detalles visuales de horror corporal o mutación (como el 'candado mordido' del EP 3) disparan la ratio de likes y comentarios al 20%.",
+    "El público se mueve por dilemas de lealtad emocional ('familia es familia'), por lo que la trama de Dani debe seguir siendo el ancla del conflicto.",
+    "La llamada a la acción verbal es crítica: dejarla en 'None' o cortada ('para') frena en seco el volumen absoluto de votos en comentarios.",
+    "Introducir tres personajes nuevos a la vez (Lucía, Nerea, Ramiro) dispersó el foco respecto a la tensión claustrofóbica uno a uno del EP 1."
   ],
   "evitar": [
-    "Omitir la llamada a la acción verbal y textual para el voto en la interfaz.",
-    "Superar las 11 escenas en un formato de un minuto para evitar la fatiga visual del espectador.",
-    "Reducir drásticamente la duración del texto principal dejando guiones inferiores a 90 palabras."
+    "Cortar el audio o terminar abruptamente el vídeo sin formular la pregunta A/B explícita en los últimos 3 segundos.",
+    "Guiones de menos de 100 palabras que eliminan la atmósfera y la tensión antes de plantear la decisión.",
+    "Dilemas puramente logísticos; la votación debe comprometer la supervivencia de un personaje querido o enfrentar al grupo."
   ],
   "probar": [
-    "Introducir un personaje inesperado al inicio para sacudir las teorías de los comentarios.",
-    "Añadir un contador visual de cuenta atrás flotante para crear urgencia en el voto.",
-    "Forzar un cara a cara tenso entre Ramiro y Nerea antes de plantear la disyuntiva A o B."
+    "Meter un rótulo visual gigante en los últimos 4 segundos con 'A: [Acción] vs B: [Acción]' junto a una voz en off diciendo 'Escribe A o B en comentarios'.",
+    "Reconectar la decisión de bajar a COTA −40 con el rastro directo de Dani para reactivar la motivación 'salvar a la familia'.",
+    "Fijar el primer comentario del creador con el formato: 'VOTA AQUÍ 👇 Responde a este comentario con A o B' para canalizar el voto inmediatamente."
   ],
-  "fecha": "2026-12-04T00:42",
+  "fecha": "2026-12-04T00:59",
   "episodios_analizados": 3,
   "nuevas_fotos": 1,
   "mejores": [
@@ -24,7 +24,7 @@
       "ep": 3,
       "gancho": "El refugio no se construyó para una guerra",
       "primera_frase": "Encierras a Dani en la sala de filtros. Al amanecer, la puerta está abierta y el candado, mordido.",
-      "nota": 42.8
+      "nota": 40.0
     },
     {
       "ep": 1,
