@@ -312,14 +312,22 @@ def mezcla(plan, total, salida):
                 a = a * float(np.clip(0.12 / max(r, 1e-6), 0.5, 2.0))
             pon(voz, b["ini"] + ini, a)
         for s in b["p"].get("sonidos", []):
-            fn = sonido.BANCO[s["s"]]
+            fn = sonido.BANCO.get(s["s"])
+            if fn is None:                      # sonido que no existe: se avisa y se sigue (nunca se para el episodio)
+                log(f"  AVISO: no existe el sonido «{s['s']}»: lo salto")
+                continue
             dur = s.get("dur")
             if dur == "plano":
                 dur = b["dur"]
             args = {}
-            if dur and "seg" in inspect.signature(fn).parameters:
-                args["seg"] = float(dur)
-            a = fn(**args)
+            parametros = inspect.signature(fn).parameters
+            if "seg" in parametros and (dur or parametros["seg"].default is inspect.Parameter.empty):
+                args["seg"] = float(dur or b["dur"])          # sin duración: lo que dura el plano
+            try:
+                a = fn(**args)
+            except Exception as e:
+                log(f"  AVISO: el sonido «{s['s']}» falló ({e}): lo salto")
+                continue
             ini = b["dur"] + s["fin"] if "fin" in s else s.get("en", 0.0)
             pon(efectos, b["ini"] + ini, a, s.get("vol", 1.0) * (NIVEL["alerta"] if s["s"] == "alerta" else 1.0))
     # 1) la voz manda: se lleva a un nivel fijo (RMS de los tramos con voz)
