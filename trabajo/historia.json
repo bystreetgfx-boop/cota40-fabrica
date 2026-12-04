@@ -31,5 +31,15 @@
       "B": "Huyes con Lucía y Nerea"
     },
     "eligieron": "A (Bajas con Ramiro a la cota −40) con 2 votos A y 1 votos B"
+  },
+  {
+    "ep": 4,
+    "guion": "ms02a_p1",
+    "resumen": "",
+    "narracion": "Bajas detrás de Ramiro. Doscientos escalones. El aire huele a pilas viejas. La linterna de Ramiro tiembla. Cada diez escalones, una marca de uñas en la roca. En la pared hay nombres rayados a mano. El último es el tuyo. El contador marca cero. Aquí abajo no hay radiación. Hay algo peor. Recuerdas el dibujo de Nerea: cuatro figuras bajando. Una de ellas llevaba tu chaqueta. «En el ochenta y seis bajamos cuatro. Subí yo solo.» «Los otros tres siguen ahí. Esperando a que alguien baje a relevarlos.» Abajo suena una cinta. Es tu voz, pidiendo que no bajes. «No bajes. Vuelve.» Es la misma voz que te despertó a las tres y doce. Arriba, muy lejos, Nerea grita tu nombre. Y algo, abajo, repite el grito.",
+    "opciones": {
+      "A": "Sigues bajando",
+      "B": "Vuelves a por Nerea"
+    }
   }
 ]

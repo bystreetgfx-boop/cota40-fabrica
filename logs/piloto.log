@@ -208,28 +208,9 @@ Traceback (most recent call last):
         ^^^^^^^^^^^
 TypeError: siseo() missing 1 required positional argument: 'seg'
 
-2026-12-04 02:49 === vuelta del piloto ===
-2026-12-04 02:52 EP 3: + votos de Instagram (a mano) A=1 B=0
-2026-12-04 02:52 EP 3: A=2 B=1 → gana A → ms02a_p1
-2026-12-04 02:52 montando EP 4 (ms02a_p1)…
-2026-12-04 03:17 ERROR
-Traceback (most recent call last):
-  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/piloto.py", line 572, in <module>
-    vuelta(ya="--ya" in sys.argv, ensayo="--ensayo" in sys.argv, escribir_ia="--escribir" in sys.argv)
-  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/piloto.py", line 427, in vuelta
-    video = montar_seguro(ruta)
-            ^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/piloto.py", line 268, in montar_seguro
-    return montar.montar(str(ruta))
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/montar.py", line 602, in montar
-    wav = mezcla(plan, total, trabajo / "mezcla.wav")
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/montar.py", line 322, in mezcla
-    a = fn(**args)
-        ^^^^^^^^^^
-  File "/home/runner/work/cota40-fabrica/cota40-fabrica/motor/sonido.py", line 183, in envuelto
-    x = fn(*a, **k)
-        ^^^^^^^^^^^
-TypeError: siseo() missing 1 required positional argument: 'seg'
-
+2026-12-04 03:21 === vuelta del piloto ===
+2026-12-04 03:24 EP 3: + votos de Instagram (a mano) A=1 B=0
+2026-12-04 03:24 EP 3: A=2 B=1 → gana A → ms02a_p1
+2026-12-04 03:24 montando EP 4 (ms02a_p1)…
+2026-12-04 03:43 voy 188 min tarde sobre las 00:35: publico ya
+2026-12-04 03:44 EP 4 publicado · auto: ['youtube'] · a mano: ['instagram', 'facebook', 'tiktok']

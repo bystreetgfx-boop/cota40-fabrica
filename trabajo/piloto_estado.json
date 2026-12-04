@@ -61,7 +61,33 @@
       "sello": "EL 100 %\nLO ENCERRASTEIS",
       "eco": null,
       "cta": "para",
-      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep03_ms01_p3.json"
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep03_ms01_p3.json",
+      "votos_recibidos": {
+        "A": 2,
+        "B": 1
+      }
+    },
+    {
+      "ep": 4,
+      "guion": "ms02a_p1",
+      "fecha": "2026-12-04T03:44",
+      "hora": 3,
+      "duracion": 63.8,
+      "ids": {
+        "youtube": "eTRakKCMSNo"
+      },
+      "a_mano": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "sello": "EL 67 %\nBAJÁIS CON RAMIRO",
+      "eco": {
+        "autor": "@cota40oficial",
+        "texto": "🗳️ ¿A o B? Quedan 8 h. Lo más votado decide el EP 4."
+      },
+      "cta": "bunker",
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep04_ms02a_p1.json"
     }
   ]
 }
