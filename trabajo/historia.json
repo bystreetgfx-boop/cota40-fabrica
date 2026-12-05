@@ -51,6 +51,17 @@
     "opciones": {
       "A": "Te sientas en la silla",
       "B": "Rompes la luz verde"
+    },
+    "eligieron": "B (Rompes la luz verde) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 6,
+    "guion": "ms02_p3",
+    "resumen": "",
+    "narracion": "Rompes la luz. El refugio se queda a oscuras… y algo respira aliviado. La alerta vuelve a salir. Esta vez la envías tú. Ves cómo se escribe sola: «Alerta nuclear. Vaya al refugio.» Y le das a enviar. Por la rejilla ves la plaza. Vacía. Las casas sin tejado. Hace años. En los balcones hay ropa tendida de mil novecientos ochenta y seis. Las calles terminan en el túnel. Todas. Como si el pueblo hubiera bajado andando. «Nunca hubo guerra. El pueblo bajó entero, y tú eres el último.» «Por eso yo dibujo. Para que no se nos olvide.» Suena el teléfono del refugio. En la pantalla pone: DANI. Pero Dani está a tu lado. Y su teléfono está apagado. La cinta de las normas añade una nueva: cinco, no contestes a los muertos.",
+    "opciones": {
+      "A": "Contestas al teléfono",
+      "B": "Subes al pueblo"
     }
   }
 ]

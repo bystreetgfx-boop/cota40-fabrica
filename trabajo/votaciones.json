@@ -105,5 +105,24 @@
       "luz",
       "romper"
     ]
+  },
+  {
+    "nombre": "EP 6",
+    "videos": [
+      "COTA -40 · EP 6 ·",
+      "c40-ep6"
+    ],
+    "A": [
+      "contesta",
+      "contestas",
+      "telefono",
+      "coger"
+    ],
+    "B": [
+      "sube",
+      "subes",
+      "pueblo",
+      "subir"
+    ]
   }
 ]
