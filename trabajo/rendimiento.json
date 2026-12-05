@@ -122,5 +122,41 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "4": {
+    "ep": 4,
+    "guion": "ms02a_p1",
+    "fecha": "2026-12-04T03:44",
+    "duracion": 63.8,
+    "cta": "bunker",
+    "vistas": 907,
+    "me_gusta": 6,
+    "comentarios": 3,
+    "votos": 1,
+    "votos_A": 0,
+    "votos_B": 1,
+    "retencion": null,
+    "tasa_voto": 0.11,
+    "tasa_gusta": 0.99,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 907,
+        "me_gusta": 6,
+        "comentarios": 3,
+        "retencion": null
+      }
+    },
+    "gancho": "Cuarenta metros bajo el pueblo hay nombres en la pared",
+    "primera_frase": "Bajas detrás de Ramiro. Doscientos escalones. El aire huele a pilas viejas.",
+    "pregunta": "A: Sigues bajando / B: Vuelves a por Nerea",
+    "palabras": 150,
+    "escenas": 10,
+    "personajes": [
+      "linea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }

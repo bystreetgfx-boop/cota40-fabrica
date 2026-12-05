@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Mantener la densidad narrativa en torno a 140-150 palabras; la reducción drástica a 81 palabras en el EP 2 hundió la retención y el engagement al 2.7%.",
-    "Los detalles visuales de horror corporal o mutación (como el 'candado mordido' del EP 3) disparan la ratio de likes y comentarios al 20%.",
-    "El público se mueve por dilemas de lealtad emocional ('familia es familia'), por lo que la trama de Dani debe seguir siendo el ancla del conflicto.",
-    "La llamada a la acción verbal es crítica: dejarla en 'None' o cortada ('para') frena en seco el volumen absoluto de votos en comentarios.",
-    "Introducir tres personajes nuevos a la vez (Lucía, Nerea, Ramiro) dispersó el foco respecto a la tensión claustrofóbica uno a uno del EP 1."
+    "El dilema de la votación debe enfrentar lealtad familiar o moral contra supervivencia personal directa; la exploración abstracta como 'seguir bajando' hunde la participación.",
+    "Los ganchos con anomalías físicas inmediatas y perturbadoras (como el candado mordido del EP 3) retienen y convierten mucho mejor que las descripciones atmosféricas lentas.",
+    "El rango óptimo de texto son 125-150 palabras con 9 a 11 cortes rápidos; bajar a 80 palabras (EP 2) elimina la tensión dramática necesaria para comentar.",
+    "El público se moviliza cuando siente culpa o responsabilidad sobre la vida de un personaje concreto (Dani, Nerea), no sobre una ruta o dirección espacial.",
+    "La llamada a la acción final debe plantear un ultimátum visceral en pantalla ('Salvas a X' o 'Condenas a Y') en vez de pedir palabras clave neutras como 'bunker'."
   ],
   "evitar": [
-    "Cortar el audio o terminar abruptamente el vídeo sin formular la pregunta A/B explícita en los últimos 3 segundos.",
-    "Guiones de menos de 100 palabras que eliminan la atmósfera y la tensión antes de plantear la decisión.",
-    "Dilemas puramente logísticos; la votación debe comprometer la supervivencia de un personaje querido o enfrentar al grupo."
+    "Opciones A/B pasivas o de ritmo exploratorio ('Sigues bajando' vs. 'Vuelves') que no conllevan un riesgo de muerte inminente.",
+    "Inicios basados en descripciones de ambiente o contar escalones en lugar de una acción interruptiva en los primeros dos segundos.",
+    "Guiones de menos de 100 palabras que no desarrollan suficiente conflicto antes de exigir el voto."
   ],
   "probar": [
-    "Meter un rótulo visual gigante en los últimos 4 segundos con 'A: [Acción] vs B: [Acción]' junto a una voz en off diciendo 'Escribe A o B en comentarios'.",
-    "Reconectar la decisión de bajar a COTA −40 con el rastro directo de Dani para reactivar la motivación 'salvar a la familia'.",
-    "Fijar el primer comentario del creador con el formato: 'VOTA AQUÍ 👇 Responde a este comentario con A o B' para canalizar el voto inmediatamente."
+    "Plantear una decisión a contrarreloj donde elegir 'A' signifique sacrificar a Ramiro y elegir 'B' signifique abandonar a Nerea en la oscuridad.",
+    "Fijar en comentarios un dilema ético provocador ('¿Familia o supervivencia?') en el minuto 1 del estreno para canalizar la discusión espontánea.",
+    "Insertar un sonido diegético de cuenta atrás (alarma o temporizador que llega a cero) justo cuando aparecen las opciones A y B en pantalla."
   ],
-  "fecha": "2026-12-04T00:59",
-  "episodios_analizados": 3,
+  "fecha": "2026-12-05T03:45",
+  "episodios_analizados": 4,
   "nuevas_fotos": 1,
   "mejores": [
     {
