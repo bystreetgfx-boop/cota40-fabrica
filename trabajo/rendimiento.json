@@ -158,5 +158,41 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "5": {
+    "ep": 5,
+    "guion": "ms02_p2",
+    "fecha": "2026-12-05T00:35",
+    "duracion": 63.5,
+    "cta": "bunker",
+    "vistas": 186,
+    "me_gusta": 4,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 2.69,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 186,
+        "me_gusta": 4,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Hay una sala con cuatro sillas y una está caliente",
+    "primera_frase": "Vuelves a por Nerea. Ella ya te espera abajo. Nadie la ha bajado.",
+    "pregunta": "A: Te sientas en la silla / B: Rompes la luz verde",
+    "palabras": 171,
+    "escenas": 11,
+    "personajes": [
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }

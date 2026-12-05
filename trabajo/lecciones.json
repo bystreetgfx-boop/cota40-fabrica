@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "El dilema de la votación debe enfrentar lealtad familiar o moral contra supervivencia personal directa; la exploración abstracta como 'seguir bajando' hunde la participación.",
-    "Los ganchos con anomalías físicas inmediatas y perturbadoras (como el candado mordido del EP 3) retienen y convierten mucho mejor que las descripciones atmosféricas lentas.",
-    "El rango óptimo de texto son 125-150 palabras con 9 a 11 cortes rápidos; bajar a 80 palabras (EP 2) elimina la tensión dramática necesaria para comentar.",
-    "El público se moviliza cuando siente culpa o responsabilidad sobre la vida de un personaje concreto (Dani, Nerea), no sobre una ruta o dirección espacial.",
-    "La llamada a la acción final debe plantear un ultimátum visceral en pantalla ('Salvas a X' o 'Condenas a Y') en vez de pedir palabras clave neutras como 'bunker'."
+    "Las decisiones de vínculo familiar y traición (como salvar o encerrar a Dani en EP 1) generan mucho más debate y votos que interactuar con objetos abstractos o explorar pasillos (EP 5).",
+    "Los ganchos físicos con revelaciones perturbadoras inmediatas (el candado mordido en EP 3 o la alerta nuclear en EP 1) retienen y enganchan mejor que las descripciones atmosféricas lentas.",
+    "El dilema final debe confrontar dos opciones de supervivencia con consecuencias mortales claras y opuestas, no simples acciones exploratorias como sentarse en una silla.",
+    "La extensión ideal está entre 125 y 145 palabras; quedarse corto (81 palabras en EP 2) deja la historia vacía y alargarse a más de 170 palabras dispersa el clímax.",
+    "El público comenta cuando se siente interpelado éticamente ('familia es familia'); el conflicto debe obligar al espectador a tomar partido por una vida humana."
   ],
   "evitar": [
-    "Opciones A/B pasivas o de ritmo exploratorio ('Sigues bajando' vs. 'Vuelves') que no conllevan un riesgo de muerte inminente.",
-    "Inicios basados en descripciones de ambiente o contar escalones en lugar de una acción interruptiva en los primeros dos segundos.",
-    "Guiones de menos de 100 palabras que no desarrollan suficiente conflicto antes de exigir el voto."
+    "Dilemas de bajo impacto basados en interactuar con el mobiliario o luces en vez de decidir el destino de los personajes.",
+    "Llamadas a la acción confusas o palabras clave arbitrarias como 'bunker' que diluyen el mandato directo de votar 'A' o 'B'.",
+    "Escenas de transición pasiva como bajar escaleras o mirar paredes sin una amenaza activa e inminente persiguiendo al protagonista."
   ],
   "probar": [
-    "Plantear una decisión a contrarreloj donde elegir 'A' signifique sacrificar a Ramiro y elegir 'B' signifique abandonar a Nerea en la oscuridad.",
-    "Fijar en comentarios un dilema ético provocador ('¿Familia o supervivencia?') en el minuto 1 del estreno para canalizar la discusión espontánea.",
-    "Insertar un sonido diegético de cuenta atrás (alarma o temporizador que llega a cero) justo cuando aparecen las opciones A y B en pantalla."
+    "Plantear un ultimátum de sacrificio directo al final del guion: obligar a elegir explícitamente qué personaje muere en el siguiente episodio.",
+    "Insertar un contador regresivo de 3 segundos en pantalla en los últimos instantes para forzar la urgencia de comentar A o B antes de que termine el vídeo.",
+    "Cerrar con una frase de impacto en audio que desafíe la moral del espectador: 'Si votas A eres cómplice, si votas B estás solo. Vota A o B'."
   ],
-  "fecha": "2026-12-05T03:45",
-  "episodios_analizados": 4,
+  "fecha": "2026-12-06T00:36",
+  "episodios_analizados": 5,
   "nuevas_fotos": 1,
   "mejores": [
     {
