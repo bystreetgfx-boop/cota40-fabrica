@@ -124,5 +124,23 @@
       "pueblo",
       "subir"
     ]
+  },
+  {
+    "nombre": "EP 7",
+    "videos": [
+      "COTA -40 · EP 7 ·",
+      "c40-ep7"
+    ],
+    "A": [
+      "iglesia",
+      "entra",
+      "entras",
+      "campana"
+    ],
+    "B": [
+      "pozo",
+      "baja",
+      "bajas"
+    ]
   }
 ]

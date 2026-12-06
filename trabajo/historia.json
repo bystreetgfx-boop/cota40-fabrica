@@ -62,6 +62,17 @@
     "opciones": {
       "A": "Contestas al teléfono",
       "B": "Subes al pueblo"
+    },
+    "eligieron": "A (Contestas al teléfono) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 7,
+    "guion": "ms03_p1",
+    "resumen": "",
+    "narracion": "Contestas. «Abre», dice Dani. «Yo nunca me fui del pueblo.» En Valdecruces suenan las campanas a las tres y doce. Nadie las toca. Las ventanas se abren solas. En cada una, alguien mira hacia la iglesia. En la ceniza hay huellas de pies descalzos. Van hacia el pozo. El contador cruje más cuanto más te acercas. Como si algo respirara bajo tierra. Junto a las huellas grandes, unas pequeñas. Del tamaño de las de Nerea. Nerea ha dibujado la iglesia con una puerta abajo. Escribe: «mamá». «Su madre fue la cuarta en el ochenta y seis. La que no subió.» Del pozo sale una luz verde, y una voz que conoces: «Sube a buscarme». «Esa no es mamá.» Ramiro te agarra del brazo. Tiene la mano helada y tiembla de miedo.",
+    "opciones": {
+      "A": "Entras en la iglesia",
+      "B": "Bajas al pozo"
     }
   }
 ]

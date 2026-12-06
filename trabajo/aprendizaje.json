@@ -16,7 +16,7 @@
       "hora": 0,
       "duracion": 41.5,
       "guion": "ms01_p2a",
-      "vistas": 513,
+      "vistas": 514,
       "comentarios": 3,
       "retencion": 42.7,
       "votos": {
@@ -30,7 +30,7 @@
       "guion": "ms01_p3",
       "vistas": 32,
       "comentarios": 4,
-      "retencion": 45.0,
+      "retencion": 46.3,
       "votos": {
         "A": 2,
         "B": 1
@@ -40,8 +40,8 @@
       "hora": 3,
       "duracion": 63.8,
       "guion": "ms02a_p1",
-      "vistas": 911,
-      "comentarios": 3,
+      "vistas": 1128,
+      "comentarios": 5,
       "retencion": 145.5,
       "votos": {
         "A": 0,
@@ -52,9 +52,9 @@
       "hora": 0,
       "duracion": 63.5,
       "guion": "ms02_p2",
-      "vistas": 183,
+      "vistas": 193,
       "comentarios": 1,
-      "retencion": null,
+      "retencion": 15.4,
       "votos": {
         "A": 0,
         "B": 0
@@ -64,7 +64,7 @@
       "hora": 0,
       "duracion": 64.5,
       "guion": "ms02_p3",
-      "vistas": 0,
+      "vistas": 238,
       "comentarios": 1,
       "retencion": null,
       "votos": null
@@ -73,6 +73,6 @@
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 77.7
+    "retencion_media": 62.5
   }
 }
