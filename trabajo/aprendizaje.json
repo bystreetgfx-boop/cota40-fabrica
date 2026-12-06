@@ -55,12 +55,24 @@
       "vistas": 183,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "6": {
+      "hora": 0,
+      "duracion": 64.5,
+      "guion": "ms02_p3",
+      "vistas": 0,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 76.1
+    "retencion_media": 77.7
   }
 }
