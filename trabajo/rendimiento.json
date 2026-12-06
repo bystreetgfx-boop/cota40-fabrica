@@ -194,5 +194,41 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "6": {
+    "ep": 6,
+    "guion": "ms02_p3",
+    "fecha": "2026-12-06T00:35",
+    "duracion": 64.5,
+    "cta": "tu",
+    "vistas": 245,
+    "me_gusta": 1,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 0.82,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 245,
+        "me_gusta": 1,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "El pueblo de arriba lleva cuarenta años vacío",
+    "primera_frase": "Rompes la luz. El refugio se queda a oscuras… y algo respira aliviado.",
+    "pregunta": "A: Contestas al teléfono / B: Subes al pueblo",
+    "palabras": 157,
+    "escenas": 11,
+    "personajes": [
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
