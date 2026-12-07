@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Las decisiones morales de vida o muerte sobre personajes concretos (como salvar o encerrar a Dani en el EP 1) generan hasta doce veces más votos que interactuar con objetos inertes o muebles.",
-    "El gancho inicial debe plantear una amenaza física inmediata en los primeros 3 segundos (como la alerta nuclear o el candado mordido) en vez de lore expositivo sobre el pasado del pueblo.",
-    "Superar las 155 palabras satura los 60 segundos del formato y reduce los votos a cero, mientras que el ritmo ágil de 120 a 130 palabras deja espacio para procesar la disyuntiva.",
-    "Las opciones de votación abstractas o a ciegas (romper una bombilla o sentarse en una silla) matan el debate en comentarios porque la audiencia no sabe qué consecuencias está sopesando.",
-    "Las palabras clave de votación sueltas ('bunker', 'tu') confunden; el espectador participa cuando se le apela directamente con una pregunta binaria visceral sobre lealtad o supervivencia."
+    "Las decisiones morales y de lealtad humana (salvar o traicionar a Dani en EP 1 y EP 3) generan votos reales, mientras que elegir direcciones espaciales abstractas (iglesia vs pozo, silla vs luz) mata la interacción a 0 votos.",
+    "El gancho inicial debe mostrar un rastro físico de amenaza inmediata (el candado mordido en EP 3 o la alerta a las 3:12 en EP 1) en vez de misterios poéticos o pasivos sobre pueblos vacíos.",
+    "La primera frase tiene que validar la elección del episodio previo mostrando una consecuencia violenta o chocante en menos de tres segundos para retener al espectador.",
+    "El ritmo ideal de texto para 60 segundos está estrictamente entre 125 y 150 palabras; sobrepasar las 160 palabras ahoga el vídeo y bajar de 90 deja la escena sin desarrollo dramático.",
+    "Las opciones A y B deben enfrentar dos filosofías de supervivencia opuestas y claras (por ejemplo, profundizar en el horror versus huir con los vivos), no simples caminos de bifurcación de mapa."
   ],
   "evitar": [
-    "Dilemas de exploración pasiva o absurda sin peligro de muerte inminente (como sentarse en una silla caliente o romper una luz verde).",
-    "Ganchos expositivos y lentos basados en historia previa ('el pueblo lleva 40 años vacío') en lugar de arrancar con una acción en curso.",
-    "Saturar el metraje con más de 155 palabras, lo que elimina el tiempo necesario para enfatizar el cliffhanger final."
+    "Opciones A/B de exploración a ciegas ('A: Entras en la iglesia / B: Bajas al pozo') donde el espectador no puede anticipar el riesgo ni el dilema moral.",
+    "Llamadas a votar incompletas o corruptas ('tu', 'bunker', 'None') que no formulan una pregunta explícita y urgente al espectador.",
+    "Dispersar el foco con demasiados personajes secundarios a la vez (Lucía, Nerea, Ramiro) olvidando el conflicto nuclear con Dani que construyó la audiencia inicial."
   ],
   "probar": [
-    "Reducir el guion a 125 palabras y reservar los últimos 7 segundos exclusivamente para un dilema moral explícito con cuenta atrás en pantalla.",
-    "Plantear una disyuntiva de traición directa donde la opción A signifique sacrificar a Nerea o Ramiro y la opción B arriesgar la vida del protagonista.",
-    "Mostrar en el segundo 1 del siguiente episodio la consecuencia fatal exacta de la decisión ganadora para demostrar que los votos realmente matan personajes."
+    "Plantear un dilema de sacrificio explícito al final: 'A: Sacrificas a Ramiro para sellar la compuerta / B: Arriesgas a Nerea para salvarlo'.",
+    "Cerrar el último segundo con el protagonista mirando directo a cámara y diciendo la pregunta exacta de votación con cuenta atrás visual en pantalla.",
+    "Hacer que Dani reaparezca enfrentando al espectador con la decisión que tomó en los primeros episodios, cobrándose una consecuencia directa."
   ],
-  "fecha": "2026-12-07T00:37",
-  "episodios_analizados": 6,
+  "fecha": "2026-12-08T00:36",
+  "episodios_analizados": 7,
   "nuevas_fotos": 1,
   "mejores": [
     {
@@ -33,10 +33,10 @@
       "nota": 14.6
     },
     {
-      "ep": 2,
-      "gancho": "Abriste a tu hermano… y el Geiger solo se dispara con él",
-      "primera_frase": "Abres. Dani entra cubierto de ceniza. La puerta se sella detrás.",
-      "nota": 3.3
+      "ep": 7,
+      "gancho": "Las campanas suenan y nadie las toca",
+      "primera_frase": "Contestas. «Abre», dice Dani. «Yo nunca me fui del pueblo.»",
+      "nota": 3.6
     }
   ]
 }

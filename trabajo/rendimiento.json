@@ -230,5 +230,42 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "7": {
+    "ep": 7,
+    "guion": "ms03_p1",
+    "fecha": "2026-12-07T00:35",
+    "duracion": 60.5,
+    "cta": "tu",
+    "vistas": 56,
+    "me_gusta": 1,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 3.57,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 56,
+        "me_gusta": 1,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Las campanas suenan y nadie las toca",
+    "primera_frase": "Contestas. «Abre», dice Dani. «Yo nunca me fui del pueblo.»",
+    "pregunta": "A: Entras en la iglesia / B: Bajas al pozo",
+    "palabras": 152,
+    "escenas": 11,
+    "personajes": [
+      "dani",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
