@@ -73,6 +73,17 @@
     "opciones": {
       "A": "Entras en la iglesia",
       "B": "Bajas al pozo"
+    },
+    "eligieron": "A (Entras en la iglesia) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 8,
+    "guion": "ms03_p2",
+    "resumen": "",
+    "narracion": "En la iglesia, los bancos están llenos de gente dormida. Respiran a la vez. Dani está de espaldas, en mitad de la plaza. Lleva tu chaqueta. Por debajo de la plaza, la tierra vibra como un tren que nunca llega. Das un paso. Sus pies están descalzos y no dejan huella. «Te esperé cuarenta años», dice. «Solo tienes que darme la mano.» Miras su mano. Tiene la misma cicatriz que tú. En el mismo sitio. En algún sitio, la cinta de 1986 repite la norma: no abras a quien diga tu nombre. «Si le llamas por su nombre de verdad, se acuerda. Y si se acuerda…» «Su nombre de verdad no es Dani.» Todo el pueblo se gira hacia ti. A la vez. Sin ruido. «Faltan dos minutos.» El contador se dispara. Todo lo que tienes delante no está vivo.",
+    "opciones": {
+      "A": "Le das la mano",
+      "B": "Le dices su nombre"
     }
   }
 ]
