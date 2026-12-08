@@ -1,0 +1,368 @@
+{
+  "_ayuda": "EP 6 rehecho con la voz del EP 1 (8 dic 2026) para subirlo a mano a IG/FB.",
+  "serie": "COTA −40",
+  "miniserie": "LA COTA",
+  "parte": 3,
+  "duracion_max": 60,
+  "velocidad_voz": 1.0,
+  "gancho": "El pueblo de arriba lleva cuarenta años vacío",
+  "titulo": "COTA -40 · EP 6 · El pueblo de arriba lleva cuarenta años vacío",
+  "votos": {
+    "A": [
+      "contesta",
+      "contestas",
+      "telefono",
+      "coger"
+    ],
+    "B": [
+      "sube",
+      "subes",
+      "pueblo",
+      "subir"
+    ]
+  },
+  "publicacion": {
+    "texto": "El pueblo de arriba lleva cuarenta años vacío ☢️\n🗳️ Tú decides el EP 7: escribe A o B en los comentarios 👇\nA = Contestas al teléfono  ·  B = Subes al pueblo\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ Final de LA COTA. ¿Quién llama? 📞"
+  },
+  "portada": {
+    "plano": "p1",
+    "texto": "¿QUIÉN LLAMA?"
+  },
+  "planos": [
+    {
+      "id": "y1",
+      "imagen": "geiger_loco",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "y1",
+          "tipo": "narrador",
+          "texto": "Rompes la luz. El refugio se queda a oscuras… y algo *respira* aliviado."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_grave",
+          "en": 0.2,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "imagen": "pantalla_remitente",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "p1",
+          "tipo": "narrador",
+          "texto": "La alerta vuelve a salir. Esta vez la *envías tú*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "alerta",
+          "en": 0.0,
+          "vol": 0.45
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "imagen": "movil_mesilla",
+      "voces": [
+        {
+          "id": "x10",
+          "tipo": "narrador",
+          "texto": "Ves cómo se escribe sola: «Alerta nuclear. Vaya al *refugio*.» Y le das a enviar."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "p2",
+      "imagen": "balcon_calle",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "p2",
+          "tipo": "narrador",
+          "texto": "Por la rejilla ves la plaza. Vacía. Las casas *sin tejado*. Hace años."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "plaza",
+        "elementos": [
+          {
+            "tipo": "farola",
+            "x": 0.3,
+            "y": 0.85,
+            "tam": 0.5
+          },
+          {
+            "tipo": "arbol",
+            "x": 0.75,
+            "y": 0.85,
+            "tam": 0.5
+          }
+        ],
+        "ceniza": true
+      }
+    },
+    {
+      "id": "x2",
+      "imagen": "balcon_calle",
+      "voces": [
+        {
+          "id": "x20",
+          "tipo": "narrador",
+          "texto": "En los balcones hay ropa tendida de mil novecientos *ochenta y seis*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "y1",
+      "imagen": "tunel",
+      "voces": [
+        {
+          "id": "y10",
+          "tipo": "narrador",
+          "texto": "Las calles terminan en el túnel. Todas. Como si el pueblo hubiera *bajado* andando."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "p3",
+      "imagen": "cuaderno_1986",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "p3",
+          "tipo": "ramiro",
+          "texto": "«Nunca hubo guerra. El pueblo bajó *entero*, y tú eres el último.»",
+          "voz": "Nunca hubo guerra. El pueblo bajó entero, y tú eres el último."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "x3",
+      "imagen": "dibujo_nerea",
+      "voces": [
+        {
+          "id": "x30",
+          "tipo": "nerea",
+          "texto": "«Por eso yo dibujo. Para que no se nos *olvide*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "p4",
+      "imagen": "telefono_colgando",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "p4",
+          "tipo": "narrador",
+          "texto": "Suena el teléfono del refugio. En la pantalla pone: *DANI*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.0,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "id": "x4",
+      "imagen": "puerta_dentro",
+      "voces": [
+        {
+          "id": "x40",
+          "tipo": "narrador",
+          "texto": "Pero Dani está a tu lado. Y su teléfono está *apagado*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "x5",
+      "imagen": "radiocasete",
+      "voces": [
+        {
+          "id": "x50",
+          "tipo": "narrador",
+          "texto": "La cinta de las normas añade una nueva: cinco, no contestes a los *muertos*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Contestas al teléfono",
+        "B": "Subes al pueblo",
+        "pie": "TU VOTO DECIDE EL EP 7 · COMENTA A O B",
+        "mini_a": [
+          "telefono",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "balcon_calle",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Contestas al teléfono, o subes al pueblo? *A o B.*"
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Mañana pasa lo que tú digas. Escribe A o B en los *comentarios*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 6",
+  "cta": "tu",
+  "enviar_ntfy": [
+    "instagram",
+    "facebook"
+  ]
+}

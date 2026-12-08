@@ -1,0 +1,389 @@
+{
+  "_ayuda": "EP 7 rehecho con la voz del EP 1 (8 dic 2026) para subirlo a mano a IG/FB.",
+  "serie": "COTA −40",
+  "miniserie": "EL PUEBLO",
+  "parte": 1,
+  "duracion_max": 60,
+  "velocidad_voz": 1.0,
+  "gancho": "Las campanas suenan y nadie las toca",
+  "titulo": "COTA -40 · EP 7 · Las campanas suenan y nadie las toca",
+  "votos": {
+    "A": [
+      "iglesia",
+      "entra",
+      "entras",
+      "campana"
+    ],
+    "B": [
+      "pozo",
+      "baja",
+      "bajas"
+    ]
+  },
+  "publicacion": {
+    "texto": "Las campanas suenan y nadie las toca ☢️\n🗳️ Tú decides el EP 8: escribe A o B en los comentarios 👇\nA = Entras en la iglesia  ·  B = Bajas al pozo\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ Empieza EL PUEBLO. ¿Iglesia o pozo? 👇"
+  },
+  "portada": {
+    "plano": "q1",
+    "texto": "3:12"
+  },
+  "planos": [
+    {
+      "id": "z1",
+      "imagen": "telefono",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "z1",
+          "tipo": "dani",
+          "texto": "Contestas. «Abre», dice Dani. «Yo nunca me *fui* del pueblo.»",
+          "voz": "Abre. Yo nunca me fui del pueblo."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "q1",
+      "imagen": "balcon_calle",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q1",
+          "tipo": "narrador",
+          "texto": "En Valdecruces suenan las campanas a las *tres y doce*. Nadie las toca."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "iglesia",
+        "elementos": [
+          {
+            "tipo": "cruz",
+            "x": 0.5,
+            "y": 0.35,
+            "tam": 0.3
+          },
+          {
+            "tipo": "luna",
+            "x": 0.8,
+            "y": 0.15,
+            "tam": 0.15
+          }
+        ],
+        "ceniza": false
+      },
+      "sonidos": [
+        {
+          "s": "golpe_grave",
+          "en": 0.0,
+          "vol": 0.7
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "imagen": "balcon_calle",
+      "voces": [
+        {
+          "id": "x10",
+          "tipo": "narrador",
+          "texto": "Las ventanas se abren solas. En cada una, alguien mira hacia la *iglesia*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "q2",
+      "imagen": "pasillo_apagado",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q2",
+          "tipo": "narrador",
+          "texto": "En la ceniza hay huellas de pies descalzos. Van hacia el *pozo*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "calle_pueblo",
+        "elementos": [
+          {
+            "tipo": "huellas",
+            "x": 0.5,
+            "y": 0.9,
+            "tam": 0.4
+          },
+          {
+            "tipo": "figura_alta",
+            "x": 0.75,
+            "y": 0.75,
+            "tam": 0.35
+          }
+        ],
+        "ceniza": true
+      }
+    },
+    {
+      "id": "x2",
+      "imagen": "geiger",
+      "voces": [
+        {
+          "id": "x20",
+          "tipo": "narrador",
+          "texto": "El contador cruje más cuanto más te acercas. Como si algo *respirara* bajo tierra."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "y1",
+      "imagen": "puerta_pies",
+      "voces": [
+        {
+          "id": "y10",
+          "tipo": "narrador",
+          "texto": "Junto a las huellas grandes, unas pequeñas. Del tamaño de las de *Nerea*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "q3",
+      "imagen": "dibujo_nerea",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q3",
+          "tipo": "narrador",
+          "texto": "Nerea ha dibujado la iglesia con una puerta abajo. Escribe: «*mamá*»."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "x3",
+      "imagen": "tres_siluetas",
+      "voces": [
+        {
+          "id": "x30",
+          "tipo": "ramiro",
+          "texto": "«Su madre fue la cuarta en el ochenta y seis. La que *no subió*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "q4",
+      "imagen": "tunel",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q4",
+          "tipo": "narrador",
+          "texto": "Del pozo sale una luz verde, y una voz que conoces: «Sube a buscarme»."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "compone": {
+        "fondo": "pozo",
+        "elementos": [
+          {
+            "tipo": "luz_verde",
+            "x": 0.5,
+            "y": 0.75,
+            "tam": 0.25
+          },
+          {
+            "tipo": "valla",
+            "x": 0.2,
+            "y": 0.9,
+            "tam": 0.4
+          }
+        ],
+        "ceniza": false
+      }
+    },
+    {
+      "id": "x4",
+      "imagen": "rejilla",
+      "voces": [
+        {
+          "id": "x40",
+          "tipo": "nerea",
+          "texto": "«Esa no es *mamá*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "x5",
+      "imagen": "mano_volante",
+      "voces": [
+        {
+          "id": "x50",
+          "tipo": "narrador",
+          "texto": "Ramiro te agarra del brazo. Tiene la mano helada y tiembla de *miedo*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Entras en la iglesia",
+        "B": "Bajas al pozo",
+        "pie": "TU VOTO DECIDE EL EP 8 · COMENTA A O B",
+        "mini_a": [
+          "balcon_calle",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "tunel",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Entras en la iglesia, o bajas al pozo? *A o B.*"
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Mañana pasa lo que tú digas. Escribe A o B en los *comentarios*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 7",
+  "cta": "tu",
+  "enviar_ntfy": [
+    "instagram",
+    "facebook"
+  ]
+}
