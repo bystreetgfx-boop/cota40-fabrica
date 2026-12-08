@@ -160,5 +160,24 @@
       "llamale",
       "dani"
     ]
+  },
+  {
+    "nombre": "EP 9",
+    "videos": [
+      "COTA -40 · EP 9 ·",
+      "c40-ep9"
+    ],
+    "A": [
+      "cerrar",
+      "cerrais",
+      "tapa",
+      "cierra"
+    ],
+    "B": [
+      "escuchar",
+      "quedais",
+      "quedarse",
+      "escucha"
+    ]
   }
 ]

@@ -84,6 +84,17 @@
     "opciones": {
       "A": "Le das la mano",
       "B": "Le dices su nombre"
+    },
+    "eligieron": "B (Le dices su nombre) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 9,
+    "guion": "ms03_p3",
+    "resumen": "",
+    "narracion": "Dices su nombre. Dani llora: «Llevaba cuarenta años sin oírlo». Por primera vez en cuarenta años, sale el sol en Valdecruces. Los vecinos salen a los balcones. Se tapan los ojos. Hace mucho que no veían la luz. En la plaza, la cabina suena por última vez. Nadie la coge. Y se calla. Pero Nerea sigue dibujando la trampilla. «Aún tiene hambre». «Una tapa no se cierra. Solo se aguanta. Y yo ya estoy viejo.» El contador vuelve a moverse. Despacio. Desde abajo, desde la cota menos cuarenta. La cinta de 1986 termina con una frase nueva: «Gracias por bajar». «Te esperamos en la cota menos cuarenta.» La trampilla está abierta. Y desde abajo, algo dice tu nombre. Lucía, Ramiro y Nerea te miran. Sois cuatro. Como siempre. Las luces del pasillo parpadean al ritmo de una respiración enorme.",
+    "opciones": {
+      "A": "Cerráis la tapa para siempre",
+      "B": "Os quedáis a escucharlo"
     }
   }
 ]
