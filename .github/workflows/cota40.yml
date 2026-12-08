@@ -115,6 +115,10 @@ jobs:
         if: steps.que.outputs.tarea == 'muestra'
         run: for f in guion/muestra_*.json; do python motor/montar.py "$f"; done
 
+      - name: Mandar al móvil las muestras marcadas (ntfy, sin publicar)
+        if: steps.que.outputs.tarea == 'muestra'
+        run: python motor/reenviar.py
+
       - name: Guardar la muestra para escucharla
         if: steps.que.outputs.tarea == 'muestra'
         uses: actions/upload-artifact@v7
