@@ -42,7 +42,8 @@ def recortar(a, sr):
     return a[max(voz[0] - m, 0): voz[-1] + m]
 
 
-INTENTOS = int(os.environ.get("VOZ_INTENTOS", 6))   # tomas por frase (Whisper elige la mejor)
+INTENTOS = int(os.environ.get("VOZ_INTENTOS", 3))   # 8 dic 2026: como en el EP 1 (3 tomas, frases enteras)
+PLAN_B = os.environ.get("VOZ_PLAN_B") == "1"         # decir frase a frase la deja entrecortada: apagado
 _oido = None
 
 
@@ -150,7 +151,7 @@ def main():
         for k, trozo in enumerate(trozos):
             mejor, nota = decir(trozo, INTENTOS)
             frases = [x.strip() for x in re.split(r"(?<=[.?!…:;])\s+", trozo) if x.strip()]
-            if nota < 0.8 and len(frases) > 1:     # plan B: frase por frase, que salen mucho más limpias
+            if PLAN_B and nota < 0.8 and len(frases) > 1:     # plan B: frase por frase, que salen mucho más limpias
                 print(f"   ninguna toma pasó ({nota:.2f}): la digo frase a frase", flush=True)
                 trozos_b = [decir(f, INTENTOS) for f in frases]
                 if min(n for _, n in trozos_b) > nota:

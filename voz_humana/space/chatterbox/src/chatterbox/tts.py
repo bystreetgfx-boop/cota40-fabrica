@@ -191,7 +191,7 @@ class ChatterboxTTS:
             snapshot_download(
                 repo_id=BASE_REPO_ID,
                 repo_type="model",
-                revision="main",
+                revision="5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",   # 8 dic 2026: la misma versión con la que se hizo el EP 1
                 allow_patterns=base_files + [T3_FILENAME, S3GEN_FILENAME] if REPO_ID == BASE_REPO_ID else base_files,
                 token=token,
             )
@@ -205,6 +205,7 @@ class ChatterboxTTS:
                     repo_id=REPO_ID,
                     filename=filename,
                     repo_type="model",
+                    revision="7262b364e3222ba9446c9289e7485eadc47ed902",   # la del EP 1
                     token=token,
                 ))
                 link = base_dir / filename

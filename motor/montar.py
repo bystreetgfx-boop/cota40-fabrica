@@ -598,10 +598,13 @@ def montar(ruta_guion, previa=False, solo_audio=False):
         plan, total = linea_de_tiempo(g, audio)
         log(f"     pausas recortadas: {total:.1f} s")
     if total > objetivo:                             # 2) voz un poco más rápida (sin cambiar el tono), como mucho +12 %
-        f = min(g.get("acelerar_max", 1.12), total / objetivo * 1.01)
+        f = min(g.get("acelerar_max", 1.04), total / objetivo * 1.01)   # 8 dic 2026: casi nada (la voz del EP 1 no se aceleraba)
         audio = {k: _tempo(a, f) for k, a in audio.items()}
         plan, total = linea_de_tiempo(g, audio)
         log(f"     voz acelerada ×{f:.2f}: {total:.1f} s")
+    if tope < total <= tope + 5 and not g.get("acelerar_max"):
+        log(f"     dura {total:.1f} s: lo dejo así antes que acelerar la voz")
+        tope = total
     if total > tope:
         detalle = " · ".join(f"plano {b['p']['id']}: {b['dur']:.1f} s" for b in plan)
         raise SystemExit(f"El vídeo dura {total:.1f} s y el máximo es {tope} s. Acorta el texto de algún plano. {detalle}")

@@ -84,7 +84,7 @@ jobs:
           path: |
             voz_humana/hf
             voz_humana/whisper_small
-          key: modelos-voz-v1
+          key: modelos-voz-v2-ep1   # 8 dic 2026: modelo fijado a la versión del EP 1
 
       - name: IA local de reserva (Ollama, por si Gemini está saturado)
         if: steps.que.outputs.tarea == 'episodio' && hashFiles('NUBE_EPISODIOS') != ''
@@ -120,7 +120,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: muestra
-          path: salida/muestra_*/*.mp4
+          path: |
+            salida/muestra_*/*.mp4
+            trabajo/muestra_*/voz_cruda/*.wav
           retention-days: 7
 
       - name: Responder comentarios
