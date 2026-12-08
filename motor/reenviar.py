@@ -26,6 +26,17 @@ for f in sorted(glob.glob(str(RAIZ / "guion" / "muestra_*.json"))):
     texto = (g.get("publicacion") or {}).get("texto") or ""
     titulo = g.get("titulo") or nombre
     ligero = publicar.kit_manual(video.parent, video, titulo, texto, redes)   # igual que el aviso automático
-    texto_mano = f"{titulo}\n\n{texto}{publicar.pie('instagram')}" if "instagram" in redes else texto
+    en = cfg.get("enlaces", {})
+    lineas = [f"{v} {en[k]}" for k, v in (("youtube", "▶️ YouTube"), ("facebook", "📘 Facebook"))
+              if publicar.rellenado(en.get(k))]
+    try:
+        lista = json.loads(publicar.LISTA_YT.read_text(encoding="utf-8")).get("id")
+        lineas.insert(0, f"📺 La serie entera, en orden: https://www.youtube.com/playlist?list={lista}")
+    except Exception:
+        pass
+    if publicar.rellenado(en.get("paypal")):
+        lineas.append(f"☕ Apoya al creador: {en['paypal']}")
+    pie = ("\n\n" + "\n".join(lineas)) if lineas else ""
+    texto_mano = f"{titulo}\n\n{texto}{pie}"
     ok = publicar.ntfy_manual(cfg, video.parent, ligero, titulo, texto_mano, redes)
     print("ntfy", nombre, ok)
