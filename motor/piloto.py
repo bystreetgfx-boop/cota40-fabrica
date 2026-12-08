@@ -265,7 +265,14 @@ def llamada_a_votar(g, n):
     if linea not in texto:
         primera, _, resto = texto.partition(chr(10))
         pub["texto"] = chr(10).join(x for x in (primera, linea, resto) if x).strip()
-    pub.setdefault("comentario_fijado", f"🗳️ Comenta A o B: lo más votado decide el EP {n + 1}.")
+    # 8 dic 2026: EP 5-8 con 0 votos; el comentario fijado era una pregunta suelta («¿Confías en Dani? 👀») sin A ni B.
+    # En el móvil es lo único que se lee: siempre lleva las dos opciones y cómo votar.
+    gancho = (pub.get("comentario_fijado") or "").replace("🗳️", "").strip()
+    opciones = next((l.strip() for l in pub.get("texto", "").split(chr(10)) if l.strip().startswith("A =") and "B =" in l), "")
+    pub["comentario_fijado"] = chr(10).join(x for x in (
+        f"🗳️ {gancho}" if gancho else "🗳️ ¿A o B?",
+        opciones,
+        f"👇 Responde aquí con A o B. Lo más votado decide el EP {n + 1}.") if x)
 
 
 def montar_seguro(ruta):

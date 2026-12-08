@@ -94,6 +94,28 @@ def actualizar(cfg=None):
     return nuevos
 
 
+def recordar(cfg=None):
+    """8 dic 2026: Instagram es donde más se vota y el robot no lo ve. Antes de contar (20:45 UTC), si no hay votos
+    de IG apuntados para el último episodio, pide a Pablo el recuento por ntfy. Una vez por episodio."""
+    ahora = dt.datetime.utcnow()
+    if not (18 <= ahora.hour < 20):
+        return
+    ep = ep_en(dt.datetime.now())
+    datos = leer(ARCHIVO, {"vistos": [], "ep": {}})
+    if not ep or str(ep) in datos.get("ep", {}) or datos.get("recordado") == ep:
+        return
+    tema = ntfy_tema(cfg if cfg is not None else cargar_config())
+    if not tema:
+        return
+    contestar(tema, f"🗳️ Dentro de un rato se cuentan los votos del EP {ep}.\n"
+                    f"Mira los comentarios del EP {ep} en Instagram y contesta aquí: ig A 3 B 1\n"
+                    "(si no hay ninguno: ig A 0 B 0)")
+    datos["recordado"] = ep
+    ARCHIVO.parent.mkdir(exist_ok=True)
+    ARCHIVO.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("votos IG: recordatorio enviado para el EP", ep)
+
+
 def extra(ep):
     """Votos de Instagram apuntados a mano para ese episodio: (A, B)."""
     v = leer(ARCHIVO, {}).get("ep", {}).get(str(ep))
@@ -106,3 +128,4 @@ if __name__ == "__main__":
             print(f"{t!r} → {interpretar(t)}")
     else:
         print("nuevos:", actualizar())
+        recordar()

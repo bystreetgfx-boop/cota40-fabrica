@@ -52,7 +52,7 @@ def responder_youtube(cfg, comentario_id, texto):
         "client_id": c["client_id"], "client_secret": c["client_secret"],
         "refresh_token": c["refresh_token"], "grant_type": "refresh_token"})["access_token"]
     return pedir("https://www.googleapis.com/youtube/v3/comments?part=snippet", "POST",
-                 json_body={"snippet": {"parentId": comentario_id, "textOriginal": texto}},
+                 json_body={"snippet": {"parentId": comentario_id.split(".")[0], "textOriginal": texto}},   # respuesta → su hilo
                  cabeceras={"Authorization": f"Bearer {tok}"})["id"]
 
 

@@ -57,7 +57,7 @@ def youtube(cfg, db, hoy):
     # comentarios (los 100 más recientes de cada vídeo; los ya vistos no se repiten)
     for vid in ids:
         try:
-            r = _get(f"{YT}/commentThreads", {"part": "snippet", "videoId": vid, "maxResults": 100,
+            r = _get(f"{YT}/commentThreads", {"part": "snippet,replies", "videoId": vid, "maxResults": 100,
                                                       "order": "time", "textFormat": "plainText", "key": k}, intentos=1)
         except ErrorAPI:
             continue  # comentarios desactivados
@@ -65,6 +65,10 @@ def youtube(cfg, db, hoy):
             sn = t["snippet"]["topLevelComment"]["snippet"]
             guardar_comentario(db, hoy, "youtube", vid, t["id"], sn.get("authorDisplayName"), sn.get("textOriginal"),
                                sn.get("publishedAt"), sn.get("likeCount", 0))
+            for rp in (t.get("replies") or {}).get("comments", []):   # 8 dic 2026: «A» contestado al comentario fijado también vota
+                rs = rp["snippet"]
+                guardar_comentario(db, hoy, "youtube", vid, rp["id"], rs.get("authorDisplayName"), rs.get("textOriginal"),
+                                   rs.get("publishedAt"), rs.get("likeCount", 0))
 
     if rellenado(c.get("refresh_token")):
         _youtube_analytics(c, db, hoy)
