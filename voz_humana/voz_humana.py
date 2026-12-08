@@ -21,7 +21,8 @@ os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 sys.path.insert(0, str(AQUI / "space"))
 
 VOCES = {
-    "narrador": AQUI / "voces" / "es_narrador_viejo.wav",      # LibriVox (dominio público) · elegida por el dueño
+    "narrador": AQUI / "voces" / "es_m1.flac",                 # 8 dic 2026: LA VOZ DEL EP 1 (el dueño la quiere siempre)
+    "narrador_viejo": AQUI / "voces" / "es_narrador_viejo.wav", # LibriVox «voz 3» (EP 2-8): al dueño le gusta menos
     "viejo": AQUI / "voces" / "es_viejo_temblor.wav",          # LibriVox (dominio público) · voz mayor con temblor
     "narrador_antiguo": AQUI / "voces" / "es_m1.flac",
     "hombre": AQUI / "voces" / "es_m1.flac",
