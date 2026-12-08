@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Las decisiones morales y de lealtad humana (salvar o traicionar a Dani en EP 1 y EP 3) generan votos reales, mientras que elegir direcciones espaciales abstractas (iglesia vs pozo, silla vs luz) mata la interacción a 0 votos.",
-    "El gancho inicial debe mostrar un rastro físico de amenaza inmediata (el candado mordido en EP 3 o la alerta a las 3:12 en EP 1) en vez de misterios poéticos o pasivos sobre pueblos vacíos.",
-    "La primera frase tiene que validar la elección del episodio previo mostrando una consecuencia violenta o chocante en menos de tres segundos para retener al espectador.",
-    "El ritmo ideal de texto para 60 segundos está estrictamente entre 125 y 150 palabras; sobrepasar las 160 palabras ahoga el vídeo y bajar de 90 deja la escena sin desarrollo dramático.",
-    "Las opciones A y B deben enfrentar dos filosofías de supervivencia opuestas y claras (por ejemplo, profundizar en el horror versus huir con los vivos), no simples caminos de bifurcación de mapa."
+    "Las decisiones con dilema moral de vida o muerte sobre seres queridos (como salvar o traicionar a Dani) generan votos reales, mientras que las elecciones abstractas o contemplativas (dar la mano, sentarse en una silla) consiguen 0 votos.",
+    "El gancho inicial debe contener una amenaza física inmediata o un descubrimiento perturbador tangible (como un candado mordido o una alerta nuclear a las 3:12) en lugar de descripciones ambientales del pueblo o campanas.",
+    "La extensión óptima está entre 125 y 145 palabras repartidas en máximo 9-10 escenas; superar las 165 palabras satura el ritmo del Short y desploma la retención final previa a la votación.",
+    "Dispersar la trama entre cuatro personajes a la vez diluye el interés; el rendimiento sube cuando el conflicto se reduce a una tensión directa 'tú contra un sospechoso'.",
+    "El llamado a la acción al final del guion debe ser una orden unificada y rotunda, ya que los textos fragmentados ('tu', 'bunker', 'para') han roto la conversión del comentario en los últimos episodios."
   ],
   "evitar": [
-    "Opciones A/B de exploración a ciegas ('A: Entras en la iglesia / B: Bajas al pozo') donde el espectador no puede anticipar el riesgo ni el dilema moral.",
-    "Llamadas a votar incompletas o corruptas ('tu', 'bunker', 'None') que no formulan una pregunta explícita y urgente al espectador.",
-    "Dispersar el foco con demasiados personajes secundarios a la vez (Lucía, Nerea, Ramiro) olvidando el conflicto nuclear con Dani que construyó la audiencia inicial."
+    "Dilemas finales de tipo atmosférico o simbólico ('le dices su nombre', 'te sientas en la silla') que no plantean un peligro de muerte inmediato.",
+    "Guiones de más de 160 palabras con más de 11 escenas que ahogan el metraje de 60 segundos.",
+    "Llamadas a votar incompletas, crípticas o implícitas al final del vídeo en lugar de una pregunta binaria clara."
   ],
   "probar": [
-    "Plantear un dilema de sacrificio explícito al final: 'A: Sacrificas a Ramiro para sellar la compuerta / B: Arriesgas a Nerea para salvarlo'.",
-    "Cerrar el último segundo con el protagonista mirando directo a cámara y diciendo la pregunta exacta de votación con cuenta atrás visual en pantalla.",
-    "Hacer que Dani reaparezca enfrentando al espectador con la decisión que tomó en los primeros episodios, cobrándose una consecuencia directa."
+    "Plantear una disyuntiva de traición urgente donde votar A o B signifique directamente sacrificar a uno de los dos personajes clave ante una amenaza visible.",
+    "Dedicar los últimos 5 segundos a una placa visual estática con la alarma sonando y los textos gigantes 'COMENTA A' vs 'COMENTA B' en pantalla.",
+    "Volver a la tensión de aislamiento del búnker reactivando el sonido del contador Geiger o un temporizador de cierre de compuerta desde el primer segundo."
   ],
-  "fecha": "2026-12-08T00:36",
-  "episodios_analizados": 7,
+  "fecha": "2026-12-09T00:36",
+  "episodios_analizados": 8,
   "nuevas_fotos": 1,
   "mejores": [
     {

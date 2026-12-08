@@ -267,5 +267,43 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "8": {
+    "ep": 8,
+    "guion": "ms03_p2",
+    "fecha": "2026-12-08T00:35",
+    "duracion": 63.3,
+    "cta": "tu",
+    "vistas": 57,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 1.75,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 57,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Dani te espera donde empezó todo",
+    "primera_frase": "En la iglesia, los bancos están llenos de gente dormida. Respiran a la vez.",
+    "pregunta": "A: Le das la mano / B: Le dices su nombre",
+    "palabras": 168,
+    "escenas": 12,
+    "personajes": [
+      "dani",
+      "linea",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
