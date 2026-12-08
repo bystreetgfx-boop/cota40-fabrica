@@ -231,7 +231,7 @@ def voces(g, trabajo):
                 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-af", filtro, "-ac", "1", "-ar", str(SR),
                                       "-f", "f32le", "-"], capture_output=True, check=True).stdout
                 dst.write_bytes(raw)
-            a = np.frombuffer(dst.read_bytes(), np.float32).copy()
+            a = np.nan_to_num(np.frombuffer(dst.read_bytes(), np.float32), nan=0.0, posinf=0.0, neginf=0.0)  # 8 dic 2026: un filtro metía NaN y ensuciaba toda la mezcla
             # recorta solo el silencio de verdad (envolvente suave, umbral muy bajo) y deja margen generoso
             k = int(0.02 * SR)
             env = np.convolve(np.abs(a), np.ones(k, np.float32) / k, mode="same")
@@ -351,7 +351,8 @@ def mezcla(plan, total, salida):
             fondo[max(0, a - rampa):a] *= np.linspace(1, 0, min(rampa, a))
     fondo[:int(0.5 * SR)] *= np.linspace(0, 1, int(0.5 * SR))
     fondo[-int(1.5 * SR):] *= np.linspace(1, 0, int(1.5 * SR))
-    total_a = voz + efectos + fondo
+    total_a = np.nan_to_num(voz + efectos + fondo, nan=0.0, posinf=0.0, neginf=0.0)
+    total_a -= float(total_a.mean())          # sin componente continua (se comía el margen y retumbaba)
     # 3) limitador suave: los golpes no pueden saltar por encima de la voz
     techo = NIVEL["techo"]
     total_a = np.where(np.abs(total_a) > techo, np.sign(total_a) * (techo + np.tanh((np.abs(total_a) - techo) * 4) * 0.08),
@@ -359,7 +360,7 @@ def mezcla(plan, total, salida):
     bruto = salida.with_name("mezcla_bruta.wav")
     # compresor suave: acerca lo flojo a lo fuerte para que voz, efectos y fondo suenen al mismo nivel
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-af", "acompressor=threshold=-26dB:ratio=3:attack=15:release=300:makeup=1", str(bruto)],
+                    "-af", "highpass=f=35:poles=2,acompressor=threshold=-26dB:ratio=3:attack=15:release=300:makeup=1", str(bruto)],
                    input=total_a.astype(np.float32).tobytes(), check=True)
     # volumen en dos pasadas: se mide y luego se corrige exacto a -14 LUFS (lo que piden YouTube, Instagram y TikTok)
     medida = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(bruto), "-af",
