@@ -179,5 +179,22 @@
       "quedarse",
       "escucha"
     ]
+  },
+  {
+    "nombre": "EP 10",
+    "videos": [
+      "COTA -40 · EP 10 ·",
+      "c40-ep10"
+    ],
+    "A": [
+      "lucia",
+      "entregas",
+      "entregar"
+    ],
+    "B": [
+      "entregarte",
+      "entregas tu",
+      "tu mismo"
+    ]
   }
 ]

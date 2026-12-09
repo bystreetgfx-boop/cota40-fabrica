@@ -251,3 +251,9 @@ TypeError: siseo() missing 1 required positional argument: 'seg'
 2026-12-09 00:35 EP 9 publicado · auto: ['youtube'] · a mano: ['instagram', 'facebook', 'tiktok']
 2026-12-09 01:47 === vuelta del piloto ===
 2026-12-09 01:52 hoy ya se publicó un episodio; nada que hacer
+2026-12-09 22:48 === vuelta del piloto ===
+2026-12-09 22:51 EP 9: + votos de Instagram (a mano) A=0 B=1
+2026-12-09 22:51 EP 9: A=0 B=1 → gana B → auto_ep10_b
+2026-12-09 22:51 montando EP 10 (auto_ep10_b)…
+2026-12-09 23:06 listo; espero a las 00:35 para publicar
+2026-12-10 00:35 EP 10 publicado · auto: ['youtube'] · a mano: ['instagram', 'facebook', 'tiktok']

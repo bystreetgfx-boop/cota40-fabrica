@@ -16,7 +16,7 @@
       "hora": 0,
       "duracion": 41.5,
       "guion": "ms01_p2a",
-      "vistas": 517,
+      "vistas": 518,
       "comentarios": 3,
       "retencion": 42.7,
       "votos": {
@@ -78,7 +78,7 @@
       "guion": "ms03_p1",
       "vistas": 58,
       "comentarios": 1,
-      "retencion": 10.6,
+      "retencion": 46.4,
       "votos": {
         "A": 0,
         "B": 0
@@ -90,7 +90,7 @@
       "guion": "ms03_p2",
       "vistas": 57,
       "comentarios": 1,
-      "retencion": null,
+      "retencion": 14.5,
       "votos": {
         "A": 0,
         "B": 0
@@ -100,7 +100,7 @@
       "hora": 0,
       "duracion": 63.6,
       "guion": "ms03_p3",
-      "vistas": 18,
+      "vistas": 129,
       "comentarios": 1,
       "retencion": null,
       "votos": null
@@ -109,6 +109,6 @@
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 52.9
+    "retencion_media": 52.2
   }
 }

@@ -95,6 +95,17 @@
     "opciones": {
       "A": "Cerráis la tapa para siempre",
       "B": "Os quedáis a escucharlo"
+    },
+    "eligieron": "B (Os quedáis a escucharlo) con 0 votos A y 1 votos B"
+  },
+  {
+    "ep": 10,
+    "guion": "auto_ep10_b",
+    "resumen": "",
+    "narracion": "Os quedáis a escucharlo. La voz no dice tu nombre. Dice el de Lucía. «Lucía. Tu paciente no murió. Ven a verlo.» Lucía camina hacia la trampilla. Tiene los ojos abiertos. No parpadea. «Sujetadla. A mí me llamó igual en el ochenta y seis. Y dejé que bajara otro.» Le agarras la muñeca. Está ardiendo. Su pulso late al ritmo del contador. Abajo, el túnel se llena de luz verde. Algo sube. Despacio. Con pasos de persona. Nerea levanta su dibujo. «Pide uno. Siempre pide uno.» «Si no le das a nadie, se lleva a quien quiere. Y suele ser a quien menos esperas.» El teléfono suena una vez. «Elige tú. Tienes un minuto.» Lucía suelta un sollozo. Ramiro baja la mirada. Y el contador, de golpe, calla.",
+    "opciones": {
+      "A": "Entregas a Lucía",
+      "B": "Te entregas tú"
     }
   }
 ]
