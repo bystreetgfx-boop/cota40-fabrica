@@ -91,12 +91,24 @@
       "vistas": 57,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "9": {
+      "hora": 0,
+      "duracion": 63.6,
+      "guion": "ms03_p3",
+      "vistas": 18,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 76.0
+    "retencion_media": 52.9
   }
 }
