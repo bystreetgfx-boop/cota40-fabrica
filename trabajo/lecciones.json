@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Las decisiones con dilema moral de vida o muerte sobre seres queridos (como salvar o traicionar a Dani) generan votos reales, mientras que las elecciones abstractas o contemplativas (dar la mano, sentarse en una silla) consiguen 0 votos.",
-    "El gancho inicial debe contener una amenaza física inmediata o un descubrimiento perturbador tangible (como un candado mordido o una alerta nuclear a las 3:12) en lugar de descripciones ambientales del pueblo o campanas.",
-    "La extensión óptima está entre 125 y 145 palabras repartidas en máximo 9-10 escenas; superar las 165 palabras satura el ritmo del Short y desploma la retención final previa a la votación.",
-    "Dispersar la trama entre cuatro personajes a la vez diluye el interés; el rendimiento sube cuando el conflicto se reduce a una tensión directa 'tú contra un sospechoso'.",
-    "El llamado a la acción al final del guion debe ser una orden unificada y rotunda, ya que los textos fragmentados ('tu', 'bunker', 'para') han roto la conversión del comentario en los últimos episodios."
+    "Los dilemas deben enfrentar supervivencia contra moralidad o lealtad personal (como en el EP 1), nunca bifurcaciones geográficas pasivas como pozo o iglesia.",
+    "El metraje supera frecuentemente las 150 palabras, dejando sin aire al misterio y sin tiempo final al espectador para procesar la votación.",
+    "Los ganchos con amenazas físicas inmediatas y reglas claras ('candado mordido', 'alerta a las 3:12') generan mucha mayor respuesta que la exposición de lore o misterios abstractos.",
+    "Introducir cuatro personajes en sesenta segundos dispersa la atención; las entregas con máximo dos personajes concentran la tensión dramática.",
+    "La llamada a la acción in-video debe plantear un coste directo y visceral, no limitarse a elegir un camino neutro."
   ],
   "evitar": [
-    "Dilemas finales de tipo atmosférico o simbólico ('le dices su nombre', 'te sientas en la silla') que no plantean un peligro de muerte inmediato.",
-    "Guiones de más de 160 palabras con más de 11 escenas que ahogan el metraje de 60 segundos.",
-    "Llamadas a votar incompletas, crípticas o implícitas al final del vídeo en lugar de una pregunta binaria clara."
+    "Preguntas de votación A/B que solo elijan un escenario ('iglesia vs pozo', 'bajar vs subir') en vez de una acción crítica de vida o muerte.",
+    "Guiones de más de 130 palabras que aceleren la locución y arruinen el clímax previo a la decisión.",
+    "Dispersar la trama con subtramas de lore críptico cuando la audiencia responde a la urgencia claustrofóbica del búnker."
   ],
   "probar": [
-    "Plantear una disyuntiva de traición urgente donde votar A o B signifique directamente sacrificar a uno de los dos personajes clave ante una amenaza visible.",
-    "Dedicar los últimos 5 segundos a una placa visual estática con la alarma sonando y los textos gigantes 'COMENTA A' vs 'COMENTA B' en pantalla.",
-    "Volver a la tensión de aislamiento del búnker reactivando el sonido del contador Geiger o un temporizador de cierre de compuerta desde el primer segundo."
+    "Congelar los últimos 5 segundos del vídeo con cuenta atrás sonora y texto gigante en pantalla mostrando el dilema brutal: 'A: Confías en [Nombre] / B: Lo dejas fuera'.",
+    "Introducir una mecánica de traición donde el voto decida a qué superviviente sacrificar o registrar ante una sospecha inminente.",
+    "Abrir el episodio directamente interpelando al espectador en segunda persona con una orden de emergencia ('No abras los ojos hasta que pasen los golpes')."
   ],
-  "fecha": "2026-12-09T00:36",
-  "episodios_analizados": 8,
+  "fecha": "2026-12-10T00:36",
+  "episodios_analizados": 9,
   "nuevas_fotos": 1,
   "mejores": [
     {

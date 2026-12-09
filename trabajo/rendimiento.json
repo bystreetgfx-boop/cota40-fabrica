@@ -305,5 +305,42 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "9": {
+    "ep": 9,
+    "guion": "ms03_p3",
+    "fecha": "2026-12-09T00:35",
+    "duracion": 63.6,
+    "cta": "decide",
+    "vistas": 129,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 0.78,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 129,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Lo que hay a cuarenta metros tiene un nombre",
+    "primera_frase": "Dices su nombre. Dani llora: «Llevaba cuarenta años sin oírlo».",
+    "pregunta": "A: Cerráis la tapa para siempre / B: Os quedáis a escucharlo",
+    "palabras": 158,
+    "escenas": 12,
+    "personajes": [
+      "linea",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
