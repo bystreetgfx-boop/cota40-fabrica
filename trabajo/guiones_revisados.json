@@ -71,5 +71,15 @@
     "huella": "9bd0e4729b85",
     "ok": true,
     "fallos": []
+  },
+  "auto_ep10_a.json": {
+    "huella": "952821f93c1a",
+    "ok": true,
+    "fallos": []
+  },
+  "auto_ep10_b.json": {
+    "huella": "e6bb85b2a4ed",
+    "ok": true,
+    "fallos": []
   }
 }
