@@ -1,19 +1,20 @@
 {
-  "vistos": [
-    "o6Jkv1wWKOEa",
-    "hFWkexi1e9u0"
-  ],
-  "ep": {
-    "2": {
-      "A": 0,
-      "B": 2,
-      "cuando": "2026-12-02T20:54"
-    },
-    "3": {
-      "A": 1,
-      "B": 0,
-      "cuando": "2026-12-04T02:06",
-      "nota": "voto A en Instagram visto por el dueño (4 dic)"
-    }
+ "vistos": [
+  "o6Jkv1wWKOEa",
+  "hFWkexi1e9u0"
+ ],
+ "ep": {
+  "2": {
+   "A": 0,
+   "B": 2,
+   "cuando": "2026-12-02T20:54"
+  },
+  "3": {
+   "A": 1,
+   "B": 0,
+   "cuando": "2026-12-04T02:06",
+   "nota": "voto A en Instagram visto por el dueño (4 dic)"
   }
+ },
+ "recordado": 9
 }
