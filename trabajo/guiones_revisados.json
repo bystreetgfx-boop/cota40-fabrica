@@ -81,5 +81,15 @@
     "huella": "e6bb85b2a4ed",
     "ok": true,
     "fallos": []
+  },
+  "auto_ep11_a.json": {
+    "huella": "21c0267c09be",
+    "ok": true,
+    "fallos": []
+  },
+  "auto_ep11_b.json": {
+    "huella": "100eb0095115",
+    "ok": true,
+    "fallos": []
   }
 }
