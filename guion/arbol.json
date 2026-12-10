@@ -181,12 +181,36 @@
   },
   "auto_ep10_b": {
    "siguiente": {
-    "A": "auto_ep11",
-    "B": "auto_ep11"
+    "A": "auto_ep11_a",
+    "B": "auto_ep11_b"
    },
    "sello": {
     "A": "ENTREGASTEIS A LUCÍA",
     "B": "OS ENTREGASTEIS"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep11_a": {
+   "siguiente": {
+    "A": "auto_ep12",
+    "B": "auto_ep12"
+   },
+   "sello": {
+    "A": "BAJASTEIS POR LUCÍA",
+    "B": "LA DEJASTEIS ABAJO"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep11_b": {
+   "siguiente": {
+    "A": "auto_ep12",
+    "B": "auto_ep12"
+   },
+   "sello": {
+    "A": "SUBISTEIS A DELATAR",
+    "B": "OS QUEDASTEIS ABAJO"
    },
    "defecto": "A",
    "escrito_por": "claude"
