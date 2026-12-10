@@ -342,5 +342,42 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "10": {
+    "ep": 10,
+    "guion": "auto_ep10_b",
+    "fecha": "2026-12-10T00:35",
+    "duracion": 64.4,
+    "cta": "decide",
+    "vistas": 810,
+    "me_gusta": 7,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 0.99,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 810,
+        "me_gusta": 7,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Pide a uno de los cuatro",
+    "primera_frase": "Os quedáis a escucharlo. La voz no dice tu nombre. Dice el de Lucía.",
+    "pregunta": "A: Entregas a Lucía / B: Te entregas tú",
+    "palabras": 150,
+    "escenas": 10,
+    "personajes": [
+      "linea",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }

@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Los dilemas deben enfrentar supervivencia contra moralidad o lealtad personal (como en el EP 1), nunca bifurcaciones geográficas pasivas como pozo o iglesia.",
-    "El metraje supera frecuentemente las 150 palabras, dejando sin aire al misterio y sin tiempo final al espectador para procesar la votación.",
-    "Los ganchos con amenazas físicas inmediatas y reglas claras ('candado mordido', 'alerta a las 3:12') generan mucha mayor respuesta que la exposición de lore o misterios abstractos.",
-    "Introducir cuatro personajes en sesenta segundos dispersa la atención; las entregas con máximo dos personajes concentran la tensión dramática.",
-    "La llamada a la acción in-video debe plantear un coste directo y visceral, no limitarse a elegir un camino neutro."
+    "Los dilemas morales y viscerales de lealtad (como salvar o encerrar a Dani en el EP 1) son los únicos que movilizan votos reales, mientras que elegir direcciones espaciales abstractas (pozo vs iglesia) deja la participación a cero.",
+    "Los ganchos con anomalías físicas inmediatas y desconcertantes (un candado mordido en el EP 3 o una alerta a las 3:12 en el EP 1) retienen mucho mejor que las frases atmosféricas o crípticas.",
+    "El elenco se ha sobrecargado con cuatro personajes (Ramiro, Nerea, Dani, Lucía), diluyendo la urgencia individual y la empatía en vídeos de solo 60 segundos.",
+    "La duración óptima de guion ronda las 120-130 palabras (como el EP 1); superar las 150 palabras ahoga el ritmo y no deja margen final para que el espectador procese la votación.",
+    "La llamada a la acción en el propio vídeo debe ser tajante e integrada en la trama, en lugar de depender únicamente de comentarios fijados automáticos que la audiencia ignora."
   ],
   "evitar": [
-    "Preguntas de votación A/B que solo elijan un escenario ('iglesia vs pozo', 'bajar vs subir') en vez de una acción crítica de vida o muerte.",
-    "Guiones de más de 130 palabras que aceleren la locución y arruinen el clímax previo a la decisión.",
-    "Dispersar la trama con subtramas de lore críptico cuando la audiencia responde a la urgencia claustrofóbica del búnker."
+    "Plantear preguntas de bifurcación de mapa ('ir a la iglesia o al pozo') sin coste emocional ni consecuencias de vida o muerte evidentes.",
+    "Ganchos poéticos o vagos que no muestran un peligro tangible o una cuenta atrás en los primeros 3 segundos.",
+    "Escenas con tres o más personajes hablando a la vez que dispersan el foco de atención del espectador."
   ],
   "probar": [
-    "Congelar los últimos 5 segundos del vídeo con cuenta atrás sonora y texto gigante en pantalla mostrando el dilema brutal: 'A: Confías en [Nombre] / B: Lo dejas fuera'.",
-    "Introducir una mecánica de traición donde el voto decida a qué superviviente sacrificar o registrar ante una sospecha inminente.",
-    "Abrir el episodio directamente interpelando al espectador en segunda persona con una orden de emergencia ('No abras los ojos hasta que pasen los golpes')."
+    "Dedicar los últimos 5 segundos del vídeo a un temporizador visual y sonoro agresivo en pantalla con el rótulo 'Vota A o B antes de que suene la alarma'.",
+    "Plantear un dilema de sacrificio personal inmediato: obligar al espectador a elegir entre sacrificarse a sí mismo o condenar a Lucía con consecuencias explícitas en el segundo 55.",
+    "Iniciar el episodio con un plano detalle en primera persona rompiendo la cuarta pared, exigiendo al espectador justificar su voto del episodio anterior."
   ],
-  "fecha": "2026-12-10T00:36",
-  "episodios_analizados": 9,
+  "fecha": "2026-12-11T00:36",
+  "episodios_analizados": 10,
   "nuevas_fotos": 1,
   "mejores": [
     {
