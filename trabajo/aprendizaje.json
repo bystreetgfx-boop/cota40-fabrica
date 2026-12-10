@@ -103,12 +103,24 @@
       "vistas": 129,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 1
+      }
+    },
+    "10": {
+      "hora": 0,
+      "duracion": 64.4,
+      "guion": "auto_ep10_b",
+      "vistas": 403,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 52.2
+    "retencion_media": 38.8
   }
 }
