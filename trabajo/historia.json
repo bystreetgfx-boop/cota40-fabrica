@@ -106,6 +106,17 @@
     "opciones": {
       "A": "Entregas a Lucía",
       "B": "Te entregas tú"
+    },
+    "eligieron": "A (Entregas a Lucía) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 11,
+    "guion": "auto_ep11_a",
+    "resumen": "",
+    "narracion": "La empujas hacia la trampilla. Lucía no se resiste. Sonríe. Como si esperara esto. «¡Ciérrala ya! No mires abajo. Si miras, te llama.» Lucía baja. Cada peldaño suena a hueso. La luz verde la recoge. El contador calla. Por fin, silencio. Pero tu pulsera de hilo verde está ardiendo. Nerea te enseña el cuaderno. «Cuatro figuras. Una tachada. Con tu verde.» «Norma siete. Lo que se entrega, se devuelve. Con intereses.» Por la rejilla sube olor a desinfectante. Y alguien tararea una nana muy despacio. «En el ochenta y seis entregamos a una. Volvió a las doce horas. Y no era ella.» El teléfono suena. «Soy Lucía. Estoy bien. Bajad a verme. Los tres. Ahora.» Pasos en la escalera. Suben despacio. Y la trampilla se abre desde abajo.",
+    "opciones": {
+      "A": "Bajas a por Lucía",
+      "B": "Sellas con ella abajo"
     }
   }
 ]

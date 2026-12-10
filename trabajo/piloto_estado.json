@@ -165,7 +165,8 @@
       "votos_recibidos": {
         "A": 0,
         "B": 0
-      }
+      },
+      "limpio": "parcial"
     },
     {
       "ep": 8,
@@ -230,7 +231,30 @@
       "sello": "EL 100 %\nOS QUEDASTEIS",
       "eco": null,
       "cta": "decide",
-      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep10_auto_ep10_b.json"
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep10_auto_ep10_b.json",
+      "votos_recibidos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    {
+      "ep": 11,
+      "guion": "auto_ep11_a",
+      "fecha": "2026-12-11T00:35",
+      "hora": 0,
+      "duracion": 63.6,
+      "ids": {
+        "youtube": "Yk4aJexGhHo"
+      },
+      "a_mano": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "sello": null,
+      "eco": null,
+      "cta": "decide",
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep11_auto_ep11_a.json"
     }
   ]
 }
