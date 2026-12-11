@@ -117,6 +117,17 @@
     "opciones": {
       "A": "Bajas a por Lucía",
       "B": "Sellas con ella abajo"
+    },
+    "eligieron": "A (Bajas a por Lucía) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 12,
+    "guion": "auto_ep12_a",
+    "resumen": "",
+    "narracion": "Bajas. Tu pulsera se apaga. Huele a desinfectante. Lucía está sentada al fondo. De espaldas. Tarareando la nana. Bidones vacíos. En la pared, doce nombres a tiza. El último es el tuyo. «Sube ya. En el ochenta y seis bajé yo a por la mía. Y la que subió, no era ella.» «Mira sus pies. Solo sus pies.» Lucía no tiene sombra. Y se gira despacio. «Norma siete. Lo que baja a buscar, se queda. Gracias por bajar.» «Soy yo. La de verdad. Estoy escondida en el almacén. La de la sala no soy yo.» Por la rejilla asoman unas manos. Golpean bajito. La falsa se levanta. Usa tu voz: «Elige». Detrás de ti, el túnel vuelve a oler a desinfectante.",
+    "opciones": {
+      "A": "Sacas a la escondida",
+      "B": "Abrazas a la que tararea"
     }
   }
 ]

@@ -213,5 +213,22 @@
       "sellar",
       "abajo"
     ]
+  },
+  {
+    "nombre": "EP 12",
+    "videos": [
+      "COTA -40 · EP 12 ·",
+      "c40-ep12"
+    ],
+    "A": [
+      "escondida",
+      "sacas",
+      "rejilla"
+    ],
+    "B": [
+      "abrazas",
+      "tararea",
+      "sala"
+    ]
   }
 ]
