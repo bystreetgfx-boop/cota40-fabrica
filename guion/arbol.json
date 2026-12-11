@@ -193,8 +193,8 @@
   },
   "auto_ep11_a": {
    "siguiente": {
-    "A": "auto_ep12",
-    "B": "auto_ep12"
+    "A": "auto_ep12_a",
+    "B": "auto_ep12_b"
    },
    "sello": {
     "A": "BAJASTEIS POR LUCÍA",
@@ -211,6 +211,30 @@
    "sello": {
     "A": "SUBISTEIS A DELATAR",
     "B": "OS QUEDASTEIS ABAJO"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep12_a": {
+   "siguiente": {
+    "A": "auto_ep13",
+    "B": "auto_ep13"
+   },
+   "sello": {
+    "A": "SACASTEIS A LA ESCONDIDA",
+    "B": "ABRAZASTEIS A LA FALSA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep12_b": {
+   "siguiente": {
+    "A": "auto_ep13",
+    "B": "auto_ep13"
+   },
+   "sello": {
+    "A": "ABRISTEIS LA TRAMPILLA",
+    "B": "AGUANTASTEIS LA PALANCA"
    },
    "defecto": "A",
    "escrito_por": "claude"
