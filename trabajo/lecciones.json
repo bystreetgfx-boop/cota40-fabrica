@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Los dilemas morales y viscerales de lealtad (como salvar o encerrar a Dani en el EP 1) son los únicos que movilizan votos reales, mientras que elegir direcciones espaciales abstractas (pozo vs iglesia) deja la participación a cero.",
-    "Los ganchos con anomalías físicas inmediatas y desconcertantes (un candado mordido en el EP 3 o una alerta a las 3:12 en el EP 1) retienen mucho mejor que las frases atmosféricas o crípticas.",
-    "El elenco se ha sobrecargado con cuatro personajes (Ramiro, Nerea, Dani, Lucía), diluyendo la urgencia individual y la empatía en vídeos de solo 60 segundos.",
-    "La duración óptima de guion ronda las 120-130 palabras (como el EP 1); superar las 150 palabras ahoga el ritmo y no deja margen final para que el espectador procese la votación.",
-    "La llamada a la acción en el propio vídeo debe ser tajante e integrada en la trama, en lugar de depender únicamente de comentarios fijados automáticos que la audiencia ignora."
+    "El dilema moral inmediato y familiar (salvar o traicionar a tu hermano Dani) genera 10 veces más votos que misterios crípticos sobre lore o pueblos vacíos.",
+    "El límite de guion debe ser de 115-125 palabras para dejar 10 segundos limpios al final dedicados exclusivamente a la votación en pantalla y audio.",
+    "El gancho inicial debe apelar directamente al espectador en segunda persona con un peligro inminente tangible (como la alarma de las 3:12 o el candado mordido).",
+    "Tener más de dos personajes en escena diluye la empatía; la tensión funciona cuando el conflicto es íntimo y de supervivencia 1 contra 1.",
+    "Las opciones A y B deben ser acciones viscerales contrapuestas y con consecuencias evidentes al instante, no decisiones pasivas como 'escuchar' o 'decir un nombre'."
   ],
   "evitar": [
-    "Plantear preguntas de bifurcación de mapa ('ir a la iglesia o al pozo') sin coste emocional ni consecuencias de vida o muerte evidentes.",
-    "Ganchos poéticos o vagos que no muestran un peligro tangible o una cuenta atrás en los primeros 3 segundos.",
-    "Escenas con tres o más personajes hablando a la vez que dispersan el foco de atención del espectador."
+    "Dilemas abstractos o poéticos ('romper la luz verde', 'cerrar la tapa para siempre', 'decir su nombre') que no transmiten riesgo de muerte inmediato.",
+    "Sobrecargar el guion por encima de 150 palabras, lo que asfixia el ritmo y elimina el tiempo para el Call To Action.",
+    "Dispersar la trama introduciendo nuevos personajes secundarios (Nerea, Ramiro, Lucía) sin resolver el conflicto nuclear inicial con Dani."
   ],
   "probar": [
-    "Dedicar los últimos 5 segundos del vídeo a un temporizador visual y sonoro agresivo en pantalla con el rótulo 'Vota A o B antes de que suene la alarma'.",
-    "Plantear un dilema de sacrificio personal inmediato: obligar al espectador a elegir entre sacrificarse a sí mismo o condenar a Lucía con consecuencias explícitas en el segundo 55.",
-    "Iniciar el episodio con un plano detalle en primera persona rompiendo la cuarta pared, exigiendo al espectador justificar su voto del episodio anterior."
+    "Plantear un 'ultimátum con temporizador sonoro': usar un sonido de cuenta atrás de 5 segundos al final del vídeo forzando a comentar A o B antes de que termine el audio.",
+    "Hacer que una de las opciones implique sacrificar un objeto o sacrificar a un personaje concreto mediante una votación polarizante ('A: Disparas / B: Saltas').",
+    "Fijar el primer comentario del creador con un gancho provocador que enfrente a la audiencia, tipo: 'El 90 % moriría aquí: ¿A o B?' para activar el algoritmo de comentarios."
   ],
-  "fecha": "2026-12-11T00:36",
-  "episodios_analizados": 10,
+  "fecha": "2026-12-12T00:36",
+  "episodios_analizados": 11,
   "nuevas_fotos": 1,
   "mejores": [
     {

@@ -379,5 +379,43 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "11": {
+    "ep": 11,
+    "guion": "auto_ep11_a",
+    "fecha": "2026-12-11T00:35",
+    "duracion": 63.6,
+    "cta": "decide",
+    "vistas": 216,
+    "me_gusta": 1,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 0.93,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 216,
+        "me_gusta": 1,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Lucía baja… y alguien sube con su bata",
+    "primera_frase": "La empujas hacia la trampilla. Lucía no se resiste. Sonríe. Como si esperara esto.",
+    "pregunta": "A: Bajas a por Lucía / B: Sellas con ella abajo",
+    "palabras": 152,
+    "escenas": 10,
+    "personajes": [
+      "cinta",
+      "linea",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
