@@ -237,7 +237,8 @@
       "votos_recibidos": {
         "A": 0,
         "B": 0
-      }
+      },
+      "limpio": "parcial"
     },
     {
       "ep": 11,
@@ -288,11 +289,11 @@
     {
       "ep": 13,
       "guion": "auto_ep13_a",
-      "fecha": "2026-12-13T00:35",
+      "fecha": "2026-12-13T00:58",
       "hora": 0,
-      "duracion": 65.2,
+      "duracion": 65.0,
       "ids": {
-        "youtube": "BPhWH2gCWHs"
+        "youtube": "y22VPjlSf2M"
       },
       "a_mano": [
         "instagram",

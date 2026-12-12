@@ -417,5 +417,43 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "12": {
+    "ep": 12,
+    "guion": "auto_ep12_a",
+    "fecha": "2026-12-12T00:35",
+    "duracion": 63.3,
+    "cta": "tu",
+    "vistas": 420,
+    "me_gusta": 3,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 0.95,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 420,
+        "me_gusta": 3,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Bajas… y en la pared está tu nombre",
+    "primera_frase": "Bajas. Tu pulsera se apaga. Huele a desinfectante.",
+    "pregunta": "A: Sacas a la escondida / B: Abrazas a la que tararea",
+    "palabras": 154,
+    "escenas": 10,
+    "personajes": [
+      "cinta",
+      "linea",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
