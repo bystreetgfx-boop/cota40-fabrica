@@ -124,7 +124,19 @@
       "hora": 0,
       "duracion": 63.6,
       "guion": "auto_ep11_a",
-      "vistas": 208,
+      "vistas": 238,
+      "comentarios": 1,
+      "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "12": {
+      "hora": 0,
+      "duracion": 63.3,
+      "guion": "auto_ep12_a",
+      "vistas": 4,
       "comentarios": 1,
       "retencion": null,
       "votos": null
@@ -133,6 +145,6 @@
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 41.8
+    "retencion_media": 40.3
   }
 }
