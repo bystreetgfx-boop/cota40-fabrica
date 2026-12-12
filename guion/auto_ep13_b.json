@@ -1,0 +1,389 @@
+{
+ "_ayuda": "Guion escrito por Claude por adelantado.",
+ "serie": "COTA −40",
+ "miniserie": "EL PUEBLO",
+ "parte": 1,
+ "duracion_max": 60,
+ "velocidad_voz": 1.0,
+ "gancho": "La abrazas y tu pulsera se desata",
+ "titulo": "COTA -40 · EP 13 · La abrazas y tu pulsera se desata",
+ "votos": {
+  "A": [
+   "golpeas",
+   "bastón",
+   "falsa"
+  ],
+  "B": [
+   "corres",
+   "lucía",
+   "almacén"
+  ]
+ },
+ "publicacion": {
+  "texto": "La abrazas y tu pulsera se desata ☢️\nA = La golpeas con el bastón  ·  B = Corres a por Lucía\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+  "comentario_fijado": "🗳️ ¿Bastón o correr? Tienes un minuto 👇"
+ },
+ "portada": {
+  "plano": "f1",
+  "texto": "¿LA GOLPEAS?"
+ },
+ "planos": [
+  {
+   "id": "f1",
+   "imagen": "sala_filtros",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f1",
+     "tipo": "narrador",
+     "texto": "La abrazas. Está *tibia*. Tararea contra tu cuello. Tu pulsera se *desata*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "sonidos": [
+    {
+     "s": "golpe_metal",
+     "en": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "imagen": "mano_volante",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f2",
+     "tipo": "narrador",
+     "texto": "El hilo verde cae al suelo. Y el contador, por fin, *calla*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f3",
+   "imagen": "cuaderno_1986",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f3",
+     "tipo": "ramiro",
+     "texto": "«Yo la abracé en el ochenta y seis. Por eso sigo *aquí*. Suéltala, muchacho.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f4",
+   "imagen": "pasillo",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f4",
+     "tipo": "dani",
+     "texto": "«Hermano… no me *sueltes*. Aquí abajo hace mucho frío.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f5",
+   "imagen": "dibujo_nerea",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f5",
+     "tipo": "nerea",
+     "texto": "«Si la sueltas, *muere* la de verdad. Si no, mueres *tú*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f6",
+   "imagen": "radiocasete",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f6",
+     "tipo": "cinta",
+     "texto": "«Norma ocho. Quien abraza, *carga*. Y quien carga, *baja*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f7",
+   "imagen": "bidones",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f7",
+     "tipo": "narrador",
+     "texto": "Del almacén llegan golpes. Es la Lucía de verdad. Pide *auxilio*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f8",
+   "imagen": "telefono_colgando",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f8",
+     "tipo": "linea",
+     "texto": "«Soy yo. Si me oyes, *corre*. Esa cosa lleva tu voz.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f9",
+   "imagen": "geiger_loco",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f9",
+     "tipo": "narrador",
+     "texto": "La falsa aprieta más. Tus costillas *crujen*. El bastón de Ramiro rueda a tus *pies*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f10",
+   "imagen": "tres_siluetas",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f10",
+     "tipo": "narrador",
+     "texto": "Empieza a tararear con tu *garganta*. Y la nana vuelve a sonar en la sala de *filtros*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "99",
+   "imagen": "tarjetas",
+   "tarjetas": {
+    "A": "La golpeas con el bastón",
+    "B": "Corres a por Lucía",
+    "pie": "VOTA A O B EN LOS COMENTARIOS",
+    "mini_a": [
+     "puerta_dentro",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ],
+    "mini_b": [
+     "bidones",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ]
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "q99",
+     "tipo": "narrador",
+     "texto": "¿La golpeas con el bastón o corres a por Lucía? *A o B.* Vota antes de que suene la alarma."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 1.0,
+   "sin_subtitulos": true,
+   "sonidos": [
+    {
+     "s": "clic",
+     "en": 0.05,
+     "vol": 0.6
+    }
+   ]
+  }
+ ]
+}
