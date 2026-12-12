@@ -230,5 +230,22 @@
       "tararea",
       "sala"
     ]
+  },
+  {
+    "nombre": "EP 13",
+    "videos": [
+      "COTA -40 · EP 13 ·",
+      "c40-ep13"
+    ],
+    "A": [
+      "cierras",
+      "trampilla",
+      "lucia"
+    ],
+    "B": [
+      "abres",
+      "dani",
+      "arriba"
+    ]
   }
 ]

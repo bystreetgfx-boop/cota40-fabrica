@@ -128,6 +128,17 @@
     "opciones": {
       "A": "Sacas a la escondida",
       "B": "Abrazas a la que tararea"
+    },
+    "eligieron": "A (Sacas a la escondida) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 13,
+    "guion": "auto_ep13_a",
+    "resumen": "",
+    "narracion": "Tiras de la rejilla. Unas manos heladas te agarran la muñeca. Sale Lucía. Sucia. Temblando. Detrás, la falsa deja de tararear. La falsa sonríe con tu boca. Y se arrastra hacia vosotros. «¡Corred! Solo os sigue mientras la miréis. ¡No miréis atrás!» Corres. Lucía te aprieta la mano. Está helada. Y huele a pan caliente. «Mi dibujo ha cambiado. Ahora salís cuatro. Y yo no.» «Norma ocho. Lo que se rescata, debe una vida. Gracias por rescatar.» El contador chilla. Se dispara contra Lucía. La falsa no le hace nada. «Soy Dani. ¡Abre la trampilla! Estoy arriba y algo se acerca.» Arriba, la trampilla golpea. Lucía te susurra: «No abras. Él no es Dani». Y detrás de ti, por la rejilla, otras manos empiezan a tirar.",
+    "opciones": {
+      "A": "Cierras la trampilla",
+      "B": "Abres a Dani"
     }
   }
 ]
