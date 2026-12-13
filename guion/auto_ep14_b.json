@@ -1,0 +1,389 @@
+{
+ "_ayuda": "Guion escrito por Claude por adelantado.",
+ "serie": "COTA −40",
+ "miniserie": "EL PUEBLO",
+ "parte": 1,
+ "duracion_max": 60,
+ "velocidad_voz": 1.0,
+ "gancho": "Abres a Dani… y su herida brilla en verde",
+ "titulo": "COTA -40 · EP 14 · Abres a Dani… y su herida brilla en verde",
+ "votos": {
+  "A": [
+   "quemas",
+   "quemar",
+   "herida"
+  ],
+  "B": [
+   "cortas",
+   "pulsera",
+   "cortar"
+  ]
+ },
+ "publicacion": {
+  "texto": "Abres a Dani… y su herida brilla en verde ☢️\nA = Le quemas la herida  ·  B = Cortas la pulsera\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+  "comentario_fijado": "🗳️ ¿Le quemas la herida a Dani o cortas la pulsera? Vota antes de que suene la alarma 👇"
+ },
+ "portada": {
+  "plano": "f1",
+  "texto": "¿QUEMAS O CORTAS?"
+ },
+ "planos": [
+  {
+   "id": "f1",
+   "imagen": "puerta_abierta",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f1",
+     "tipo": "narrador",
+     "texto": "Abres. Dani cae dentro, cubierto de *ceniza*. Tiene el brazo abierto hasta el hueso."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "sonidos": [
+    {
+     "s": "golpe_metal",
+     "en": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "imagen": "dani_litera",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f2",
+     "tipo": "dani",
+     "texto": "«Me agarraron en la carretera. No grites. Dime que sigo *vivo*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f3",
+   "imagen": "geiger",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f3",
+     "tipo": "narrador",
+     "texto": "Lo abrazas. Está *helado*. Y el contador, pegado a su herida, no dice nada."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f4",
+   "imagen": "sala_filtros",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f4",
+     "tipo": "narrador",
+     "texto": "Lucía abre el botiquín. Se queda *quieta*. La herida no sangra. Brilla. Verde ácido."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f5",
+   "imagen": "dibujo_nerea",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f5",
+     "tipo": "nerea",
+     "texto": "«Dentro del brazo hay otra *mano*. Se mueve cuando él respira.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f6",
+   "imagen": "radiocasete",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f6",
+     "tipo": "cinta",
+     "texto": "«Norma nueve. Lo que muerde, *llama*. Cuantos más dentro, más fuerte.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f7",
+   "imagen": "pasillo",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f7",
+     "tipo": "narrador",
+     "texto": "Del fondo llega un tarareo. Y Dani, sin abrir la boca, lo *repite*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f8",
+   "imagen": "cuaderno_1986",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f8",
+     "tipo": "ramiro",
+     "texto": "«En el ochenta y seis quemamos a uno. Salvó a todos. Menos a *sí mismo*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f9",
+   "imagen": "telefono",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f9",
+     "tipo": "dani",
+     "texto": "«Soy Dani. El de arriba. ¡No dejes que el de ahí dentro te toque la *pulsera*!»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f10",
+   "imagen": "tres_siluetas",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f10",
+     "tipo": "narrador",
+     "texto": "Tu hermano te agarra la *muñeca*. Su mano brilla igual que su herida."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "99",
+   "imagen": "tarjetas",
+   "tarjetas": {
+    "A": "Le quemas la herida",
+    "B": "Cortas la pulsera",
+    "pie": "VOTA A O B EN LOS COMENTARIOS",
+    "mini_a": [
+     "geiger_loco",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ],
+    "mini_b": [
+     "mano_volante",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ]
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "q99",
+     "tipo": "narrador",
+     "texto": "¿Le quemas la herida o cortas la pulsera? *A o B.* Vota antes de que suene la alarma."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 1.0,
+   "sin_subtitulos": true,
+   "sonidos": [
+    {
+     "s": "clic",
+     "en": 0.05,
+     "vol": 0.6
+    }
+   ]
+  }
+ ]
+}
