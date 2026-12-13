@@ -101,5 +101,10 @@
     "huella": "6c4e8901f14b",
     "ok": true,
     "fallos": []
+  },
+  "auto_ep13_b.json": {
+    "huella": "44e44e515c12",
+    "ok": true,
+    "fallos": []
   }
 }
