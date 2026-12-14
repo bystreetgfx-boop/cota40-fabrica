@@ -247,5 +247,22 @@
       "dani",
       "arriba"
     ]
+  },
+  {
+    "nombre": "EP 14",
+    "videos": [
+      "COTA -40 · EP 14 ·",
+      "c40-ep14"
+    ],
+    "A": [
+      "abres",
+      "palmo",
+      "rendija"
+    ],
+    "B": [
+      "esperas",
+      "amanecer",
+      "fuera"
+    ]
   }
 ]
