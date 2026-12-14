@@ -455,5 +455,43 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "13": {
+    "ep": 13,
+    "guion": "auto_ep13_a",
+    "fecha": "2026-12-13T00:58",
+    "duracion": 65.0,
+    "cta": "bunker",
+    "vistas": 116,
+    "me_gusta": 1,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 1.72,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 116,
+        "me_gusta": 1,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Tiras de la rejilla y sale una mano helada",
+    "primera_frase": "Tiras de la rejilla. Unas manos heladas te agarran la muñeca.",
+    "pregunta": "A: Cierras la trampilla / B: Abres a Dani",
+    "palabras": 156,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 27,
+    "provisional": false
   }
 }

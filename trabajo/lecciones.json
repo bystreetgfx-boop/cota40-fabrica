@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Los dilemas morales y viscerales directos (salvar o encerrar a un familiar) provocan votos reales, mientras que las decisiones crípticas o metafóricas paralizan por completo la participación.",
-    "El gancho de los primeros 3 segundos debe ser una amenaza física activa (alerta nuclear, candado mordido), no una descripción pasiva de la atmósfera.",
-    "Concentrar la trama en un conflicto íntimo de máximo dos personajes funciona mucho mejor que dispersar la atención en un grupo coral de cuatro secundarios.",
-    "Las opciones A y B deben ser acciones tácticas opuestas y de consecuencias claras (huir vs. entrar), comprensibles al instante incluso para quien ve el corto por primera vez.",
-    "Ajustar el guion a 125-135 palabras para dejar 7 segundos de cierre con silencio y pantalla final enfocados puramente en la urgencia del voto."
+    "Los dilemas de sangre y lealtad familiar (Dani) movilizan comentarios reales; el público solo reacciona ante la traición o el rescate de un ser querido, no ante misterios abstractos del lore.",
+    "El gancho visual debe contener una anomalía física y sensorial tangible en la primera frase (como el candado mordido del EP 3 o la alarma del EP 1) para frenar el scroll.",
+    "Sobrecargar un reel de un minuto con cuatro o cinco personajes dispersa el foco; la tensión funciona cuando interactúan un máximo de dos personajes frente a frente.",
+    "Las opciones de voto binarias deben formularse como acciones opuestas viscerales y extremas (matar/salvar, huir/atacar) y no como bifurcaciones pasivas o crípticas.",
+    "Las llamadas a la acción con palabras clave abstractas ('bunker', 'decide') matan la conversión; la orden final en pantalla y audio debe ser taxativa: comenta A o B."
   ],
   "evitar": [
-    "Opciones crípticas o surrealistas como 'abrazar a la que tararea' o 'decir su nombre', que no transmiten consecuencias palpables.",
-    "Tramas sobrecargadas con cuatro personajes a la vez en 60 segundos que diluyen el peligro y la empatía.",
-    "Ganchos explicativos o de mero escenario ('hay nombres en la pared', 'el pueblo lleva vacío') en vez de peligros directos hacia el protagonista."
+    "Opciones poéticas o metafóricas como 'abrazas a la que tararea' o 'rompes la luz verde' que confunden al espectador y provocan cero votos.",
+    "Escenas corales con más de tres personajes hablando en sesenta segundos.",
+    "Finalizar el vídeo sin un rótulo gigante fijo en pantalla con las letras A y B durante los últimos 4 segundos."
   ],
   "probar": [
-    "Añadir en pantalla un temporizador gráfico de 5 segundos de cuenta atrás al final con el texto fijo: 'Vota A o B: la mayoría se equivoca'.",
-    "Regresar a la tensión central con Dani enfrentándolo a un dilema de supervivencia inmediato y tangible (ej. amputar/curar su herida o quitarle la máscara).",
-    "Fijar un comentario del creador que genere debate polarizado citando el comentario del público ('Familia es familia: ¿confías en Dani o lo dejas fuera?')."
+    "Cerrar con una cuenta atrás sonora de 3 segundos en pantalla junto a las opciones A y B para generar urgencia biológica por comentar.",
+    "Plantear un dilema directo de traición inmediata: sacrificar a Dani para salvar a Ramiro o arriesgar el oxígeno de todos por él.",
+    "Fijar como primer comentario del creador una pregunta polarizante de una sola línea ('¿Salvarías a tu hermano sabiendo que no es humano? Vota A o B') en vez de bloques largos de texto."
   ],
-  "fecha": "2026-12-13T00:42",
-  "episodios_analizados": 12,
+  "fecha": "2026-12-14T04:00",
+  "episodios_analizados": 13,
   "nuevas_fotos": 1,
   "mejores": [
     {
