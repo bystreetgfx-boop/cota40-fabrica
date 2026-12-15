@@ -20,7 +20,7 @@
     ]
   },
   "publicacion": {
-    "texto": "Cierras la trampilla… y Dani sigue gritando ☢️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Abres un palmo  ·  B = Esperas al amanecer\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "texto": "Cierras la trampilla… y Dani sigue gritando ☢️\n🗳️ Tú decides el EP 15: escribe A o B en los comentarios 👇\nA = Abres un palmo  ·  B = Esperas al amanecer\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
     "comentario_fijado": "🗳️ ¿Abres un palmo o esperas al amanecer? Vota antes de que suene la alarma 👇\nA = Abres un palmo  ·  B = Esperas al amanecer\n👇 Responde aquí con A o B. Lo más votado decide el EP 15."
   },
   "portada": {
@@ -331,7 +331,7 @@
       "tarjetas": {
         "A": "Abres un palmo",
         "B": "Esperas al amanecer",
-        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
+        "pie": "TU VOTO DECIDE EL EP 15 · COMENTA A O B",
         "mini_a": [
           "puerta_abierta",
           [
@@ -376,7 +376,7 @@
         {
           "id": "cta",
           "tipo": "narrador",
-          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
+          "texto": "Mañana pasa lo que tú digas. Escribe A o B en los *comentarios*."
         }
       ],
       "voz_en": 0.1,
@@ -392,5 +392,5 @@
     }
   ],
   "insignia": "EP 14",
-  "cta": "bunker"
+  "cta": "tu"
 }
