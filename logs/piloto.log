@@ -284,7 +284,8 @@ TypeError: siseo() missing 1 required positional argument: 'seg'
 2026-12-14 16:06 EP 13: A=0 B=0 → gana A → auto_ep14_a
 2026-12-14 16:06 montando EP 14 (auto_ep14_a)…
 2026-12-14 16:21 listo; espero a las 00:35 para publicar
-2026-12-15 16:09 === vuelta del piloto ===
-2026-12-15 16:14 EP 13: A=0 B=0 → gana A → auto_ep14_a
-2026-12-15 16:14 montando EP 14 (auto_ep14_a)…
-2026-12-15 16:32 listo; espero a las 00:35 para publicar
+2026-12-15 22:00 === vuelta del piloto ===
+2026-12-15 22:05 EP 13: A=0 B=0 → gana A → auto_ep14_a
+2026-12-15 22:05 montando EP 14 (auto_ep14_a)…
+2026-12-15 22:21 listo; espero a las 00:35 para publicar
+2026-12-16 00:35 EP 14 publicado · auto: ['youtube'] · a mano: ['instagram', 'facebook', 'tiktok']

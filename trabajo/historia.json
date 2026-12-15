@@ -141,5 +141,15 @@
       "B": "Abres a Dani"
     },
     "eligieron": "A (Cierras la trampilla) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 14,
+    "guion": "auto_ep14_a",
+    "resumen": "",
+    "narracion": "Tiras de la palanca. La trampilla se cierra. Y arriba, Dani empieza a gritar. «¡Me han mordido! ¡No me dejes fuera! ¡Soy yo, soy tu hermano!» El contador no se mueve. Ni un chasquido. Con Lucía chillaba. Con él, nada. Lucía te agarra del brazo. «Ese grito lo he oído abajo. Dos veces. Igual.» «Norma nueve. Quien llama dos veces, ya está dentro.» «Dibujé a Dani sin sombra. Pero con una pulsera verde. Como la tuya.» Por la rendija cae una gota. Negra. Caliente. Huele a pan recién hecho. «Te enseñé a silbar yo, ¿te acuerdas? ¡Escucha! ¡Abre la trampilla!» Silba. La misma melodía de cuando eráis niños. Pero dos veces a la vez. Por la rendija asoman unos dedos. Y otros. Tu mano vuelve sola a la palanca.",
+    "opciones": {
+      "A": "Abres un palmo",
+      "B": "Esperas al amanecer"
+    }
   }
 ]
