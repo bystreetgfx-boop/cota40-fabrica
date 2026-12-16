@@ -124,7 +124,7 @@
       "hora": 0,
       "duracion": 63.6,
       "guion": "auto_ep11_a",
-      "vistas": 312,
+      "vistas": 313,
       "comentarios": 1,
       "retencion": 46.4,
       "votos": {
@@ -136,7 +136,7 @@
       "hora": 0,
       "duracion": 63.3,
       "guion": "auto_ep12_a",
-      "vistas": 458,
+      "vistas": 459,
       "comentarios": 1,
       "retencion": 50.5,
       "votos": {
@@ -151,12 +151,24 @@
       "vistas": 117,
       "comentarios": 1,
       "retencion": 50.7,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "14": {
+      "hora": 0,
+      "duracion": 64.8,
+      "guion": "auto_ep14_a",
+      "vistas": 31,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 49.6
+    "retencion_media": 55.2
   }
 }
