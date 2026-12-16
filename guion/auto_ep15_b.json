@@ -1,0 +1,418 @@
+{
+ "_ayuda": "Guion escrito por Claude por adelantado.",
+ "serie": "COTA −40",
+ "miniserie": "EL PUEBLO",
+ "parte": 1,
+ "duracion_max": 60,
+ "velocidad_voz": 1.0,
+ "gancho": "Esperas al amanecer… y alguien llama bajito",
+ "titulo": "COTA -40 · EP 15 · Esperas al amanecer… y alguien llama bajito",
+ "votos": {
+  "A": [
+   "atacas",
+   "dentro",
+   "golpeas"
+  ],
+  "B": [
+   "abres",
+   "fuera",
+   "abre"
+  ]
+ },
+ "publicacion": {
+  "texto": "Esperas al amanecer… y alguien llama bajito ☢️\nA = Atacas al de dentro  ·  B = Abres al de fuera\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+  "comentario_fijado": "🗳️ ¿Atacas al Dani de dentro o abres al de fuera? Comenta A o B 👇"
+ },
+ "portada": {
+  "plano": "f1",
+  "texto": "¿ATACAS O ABRES?"
+ },
+ "planos": [
+  {
+   "id": "f1",
+   "imagen": "puerta_pies",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f1",
+     "tipo": "narrador",
+     "texto": "Esperas. Los gritos paran de golpe. Y bajo la trampilla alguien dice tu nombre, *bajito*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "sonidos": [
+    {
+     "s": "golpe_metal",
+     "en": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "imagen": "telefono",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f2",
+     "tipo": "linea",
+     "texto": "«Aquí Protección Civil. Compruebe su *pulso*. Si cuenta dos, no abra.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f3",
+   "imagen": "geiger_loco",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f3",
+     "tipo": "narrador",
+     "texto": "El contador se *dispara*. Contra la trampilla. No contra Lucía."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f4",
+   "imagen": "bidones",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f4",
+     "tipo": "narrador",
+     "texto": "Ramiro vierte un bidón sobre el hierro. El agua sale *negra*. Y caliente."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f5",
+   "imagen": "cuaderno_1986",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f5",
+     "tipo": "ramiro",
+     "texto": "«El agua es para los vivos, ¿te acuerdas? Esto *no* bebe, muchacho.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f6",
+   "imagen": "dibujo_nerea",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f6",
+     "tipo": "nerea",
+     "texto": "«Dani ya está *abajo*. Lo dibujé durmiendo en tu litera.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f7",
+   "imagen": "dani_litera",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f7",
+     "tipo": "dani",
+     "texto": "«Tranquilo. Me colé cuando cerraste. Había *hueco*. Vente, que hace frío.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f8",
+   "imagen": "pasillo",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f8",
+     "tipo": "narrador",
+     "texto": "Silencio. Arriba, la voz de Dani sigue *gritando*. Abajo, su voz te sonríe."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f9",
+   "imagen": "espalda_puerta",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f9",
+     "tipo": "narrador",
+     "texto": "Dos Danis, una *palanca*. Ramiro se te pone delante, sin bastón."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f10",
+   "imagen": "tres_siluetas",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f10",
+     "tipo": "narrador",
+     "texto": "Sois tres. Contáis cuatro *sombras*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f11",
+   "imagen": "sala_filtros",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f11",
+     "tipo": "narrador",
+     "texto": "Y bajo la puerta asoman unos *pies*. Descalzos. Sin sombra."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "99",
+   "imagen": "tarjetas",
+   "tarjetas": {
+    "A": "Atacas al de dentro",
+    "B": "Abres al de fuera",
+    "pie": "VOTA A O B EN LOS COMENTARIOS",
+    "mini_a": [
+     "dani_litera",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ],
+    "mini_b": [
+     "puerta_abierta",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ]
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "q99",
+     "tipo": "narrador",
+     "texto": "¿Atacas al de dentro o abres al de fuera? *Comenta A o B.* Vota antes de que suene la alarma."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 1.0,
+   "sin_subtitulos": true,
+   "sonidos": [
+    {
+     "s": "clic",
+     "en": 0.05,
+     "vol": 0.6
+    }
+   ]
+  }
+ ]
+}

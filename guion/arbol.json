@@ -265,8 +265,8 @@
   },
   "auto_ep14_a": {
    "siguiente": {
-    "A": "auto_ep15",
-    "B": "auto_ep15"
+    "A": "auto_ep15_a",
+    "B": "auto_ep15_b"
    },
    "sello": {
     "A": "ABRÍS UN PALMO",
@@ -283,6 +283,30 @@
    "sello": {
     "A": "LE QUEMASTEIS LA HERIDA",
     "B": "CORTASTEIS LA PULSERA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep15_a": {
+   "siguiente": {
+    "A": "auto_ep16",
+    "B": "auto_ep16"
+   },
+   "sello": {
+    "A": "CIERRAS SOBRE SUS DEDOS",
+    "B": "TIRAS Y LO METES"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep15_b": {
+   "siguiente": {
+    "A": "auto_ep16",
+    "B": "auto_ep16"
+   },
+   "sello": {
+    "A": "ATACAS AL DE DENTRO",
+    "B": "ABRES AL DE FUERA"
    },
    "defecto": "A",
    "escrito_por": "claude"
