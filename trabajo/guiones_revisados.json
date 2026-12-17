@@ -126,5 +126,15 @@
     "huella": "c4df540d0fa3",
     "ok": true,
     "fallos": []
+  },
+  "auto_ep16_a.json": {
+    "huella": "213e859d58a4",
+    "ok": true,
+    "fallos": []
+  },
+  "auto_ep16_b.json": {
+    "huella": "d12dbcc7259a",
+    "ok": true,
+    "fallos": []
   }
 }
