@@ -1,0 +1,425 @@
+{
+  "_ayuda": "Guion escrito por Claude por adelantado.",
+  "serie": "COTA −40",
+  "miniserie": "EL PUEBLO",
+  "parte": 1,
+  "duracion_max": 60,
+  "velocidad_voz": 1.0,
+  "gancho": "Abres un palmo… y una mano te agarra",
+  "titulo": "COTA -40 · EP 15 · Abres un palmo… y una mano te agarra",
+  "votos": {
+    "A": [
+      "cierras",
+      "dedos",
+      "cierra"
+    ],
+    "B": [
+      "tiras",
+      "metes",
+      "dentro"
+    ]
+  },
+  "publicacion": {
+    "texto": "Abres un palmo… y una mano te agarra ☢️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Cierras sobre sus dedos  ·  B = Tiras y lo metes\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ ¿Cierras sobre sus dedos o tiras y lo metes? Comenta A o B 👇\nA = Cierras sobre sus dedos  ·  B = Tiras y lo metes\n👇 Responde aquí con A o B. Lo más votado decide el EP 16."
+  },
+  "portada": {
+    "plano": "f1",
+    "texto": "¿CIERRAS O TIRAS?"
+  },
+  "planos": [
+    {
+      "id": "f1",
+      "imagen": "palanca",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f1",
+          "tipo": "narrador",
+          "texto": "Abres un *palmo*. Una mano te agarra la muñeca. Lleva tu pulsera verde."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "imagen": "telefono_colgando",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f2",
+          "tipo": "dani",
+          "texto": "«¡*Tira*, hermano! ¡Me arrastra!»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f3",
+      "imagen": "geiger",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f3",
+          "tipo": "narrador",
+          "texto": "El contador no chasquea. Dani está *limpio*. Huele a pan caliente."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f4",
+      "imagen": "radiocasete",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f4",
+          "tipo": "cinta",
+          "texto": "«Norma diez. Lo que entra con tu nombre, sale con tu *cara*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f5",
+      "imagen": "dibujo_nerea",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f5",
+          "tipo": "nerea",
+          "texto": "«Dibujé dos manos. Una *sangra*. La otra no tiene huesos.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f6",
+      "imagen": "rejilla",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f6",
+          "tipo": "narrador",
+          "texto": "Asoma una segunda mano. Idéntica. También con pulsera *verde*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f7",
+      "imagen": "cuaderno_1986",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f7",
+          "tipo": "ramiro",
+          "texto": "«Yo cavé ese pozo. Si entra una, entran las dos. Corta *ahora*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f8",
+      "imagen": "dani_litera",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f8",
+          "tipo": "dani",
+          "texto": "«No le creas al viejo. Pregúntale qué hay a cuarenta *metros*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f9",
+      "imagen": "espalda_puerta",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f9",
+          "tipo": "narrador",
+          "texto": "Ramiro no lo niega. Le tiembla el bastón. Dentro, alguien da tres *golpes*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f10",
+      "imagen": "tunel",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f10",
+          "tipo": "narrador",
+          "texto": "Las dos manos aprietan. Tu pulsera *quema*. Una no es de tu hermano."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f11",
+      "imagen": "mano_volante",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f11",
+          "tipo": "narrador",
+          "texto": "Y el hierro de la *palanca* ya no se deja cerrar."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Cierras sobre sus dedos",
+        "B": "Tiras y lo metes",
+        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
+        "mini_a": [
+          "puerta_abierta",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "tunel",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Cierras sobre sus dedos o tiras y lo metes? *Comenta A o B.* Vota antes de que suene la alarma."
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 15",
+  "cta": "bunker"
+}

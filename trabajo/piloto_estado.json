@@ -19,7 +19,8 @@
         "A": 8,
         "B": 4
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 2,
@@ -43,7 +44,8 @@
         "A": 0,
         "B": 3
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 3,
@@ -67,7 +69,8 @@
         "A": 2,
         "B": 1
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 4,
@@ -94,7 +97,8 @@
         "A": 0,
         "B": 1
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 5,
@@ -118,7 +122,8 @@
         "A": 0,
         "B": 0
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 6,
@@ -142,7 +147,8 @@
         "A": 0,
         "B": 0
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 7,
@@ -166,7 +172,8 @@
         "A": 0,
         "B": 0
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 8,
@@ -190,7 +197,8 @@
         "A": 0,
         "B": 0
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 9,
@@ -214,7 +222,8 @@
         "A": 0,
         "B": 1
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 10,
@@ -238,7 +247,8 @@
         "A": 0,
         "B": 0
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 11,
@@ -262,7 +272,8 @@
         "A": 0,
         "B": 0
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 12,
@@ -286,7 +297,8 @@
         "A": 0,
         "B": 0
       },
-      "limpio": "parcial"
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 13,
@@ -309,7 +321,9 @@
       "votos_recibidos": {
         "A": 0,
         "B": 0
-      }
+      },
+      "limpio": "parcial",
+      "en_temporada": 1
     },
     {
       "ep": 14,
@@ -328,7 +342,38 @@
       "sello": null,
       "eco": null,
       "cta": "bunker",
-      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep14_auto_ep14_a.json"
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep14_auto_ep14_a.json",
+      "votos_recibidos": {
+        "A": 0,
+        "B": 0
+      },
+      "en_temporada": 1
+    },
+    {
+      "ep": 15,
+      "guion": "auto_ep15_a",
+      "fecha": "2026-12-17T03:02",
+      "hora": 3,
+      "duracion": 62.9,
+      "ids": {
+        "youtube": "qddtdbANFC8"
+      },
+      "a_mano": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "sello": null,
+      "eco": null,
+      "cta": "bunker",
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep15_auto_ep15_a.json",
+      "en_temporada": 1
     }
-  ]
+  ],
+  "temporadas": {
+    "1": {
+      "youtube": "YUnicV_VZuk",
+      "fecha": "2026-12-17T03:19"
+    }
+  }
 }

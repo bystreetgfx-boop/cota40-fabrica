@@ -264,5 +264,22 @@
       "amanecer",
       "fuera"
     ]
+  },
+  {
+    "nombre": "EP 15",
+    "videos": [
+      "COTA -40 · EP 15 ·",
+      "c40-ep15"
+    ],
+    "A": [
+      "cierras",
+      "dedos",
+      "cierra"
+    ],
+    "B": [
+      "tiras",
+      "metes",
+      "dentro"
+    ]
   }
 ]

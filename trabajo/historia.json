@@ -150,6 +150,17 @@
     "opciones": {
       "A": "Abres un palmo",
       "B": "Esperas al amanecer"
+    },
+    "eligieron": "A (Abres un palmo) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 15,
+    "guion": "auto_ep15_a",
+    "resumen": "",
+    "narracion": "Abres un palmo. Una mano te agarra la muñeca. Lleva tu pulsera verde. «¡Tira, hermano! ¡Me arrastra!» El contador no chasquea. Dani está limpio. Huele a pan caliente. «Norma diez. Lo que entra con tu nombre, sale con tu cara.» «Dibujé dos manos. Una sangra. La otra no tiene huesos.» Asoma una segunda mano. Idéntica. También con pulsera verde. «Yo cavé ese pozo. Si entra una, entran las dos. Corta ahora.» «No le creas al viejo. Pregúntale qué hay a cuarenta metros.» Ramiro no lo niega. Le tiembla el bastón. Dentro, alguien da tres golpes. Las dos manos aprietan. Tu pulsera quema. Una no es de tu hermano. Y el hierro de la palanca ya no se deja cerrar.",
+    "opciones": {
+      "A": "Cierras sobre sus dedos",
+      "B": "Tiras y lo metes"
     }
   }
 ]
