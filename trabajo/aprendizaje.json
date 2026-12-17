@@ -160,7 +160,19 @@
       "hora": 0,
       "duracion": 64.8,
       "guion": "auto_ep14_a",
-      "vistas": 95,
+      "vistas": 105,
+      "comentarios": 1,
+      "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "15": {
+      "hora": 3,
+      "duracion": 62.5,
+      "guion": "auto_ep15_a",
+      "vistas": 5,
       "comentarios": 1,
       "retencion": null,
       "votos": null
@@ -169,6 +181,6 @@
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 55.2
+    "retencion_media": 49.3
   }
 }
