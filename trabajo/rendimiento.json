@@ -493,5 +493,42 @@
     "escenas_nuevas": 0,
     "horas": 27,
     "provisional": false
+  },
+  "14": {
+    "ep": 14,
+    "guion": "auto_ep14_a",
+    "fecha": "2026-12-16T00:35",
+    "duracion": 64.8,
+    "cta": "bunker",
+    "vistas": 91,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 1.1,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 91,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Cierras la trampilla… y Dani sigue gritando",
+    "primera_frase": "Tiras de la palanca. La trampilla se cierra. Y arriba, Dani empieza a gritar.",
+    "pregunta": "A: Abres un palmo / B: Esperas al amanecer",
+    "palabras": 159,
+    "escenas": 10,
+    "personajes": [
+      "cinta",
+      "dani",
+      "nerea"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
