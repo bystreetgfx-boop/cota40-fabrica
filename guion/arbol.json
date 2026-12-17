@@ -289,8 +289,8 @@
   },
   "auto_ep15_a": {
    "siguiente": {
-    "A": "auto_ep16",
-    "B": "auto_ep16"
+    "A": "auto_ep16_a",
+    "B": "auto_ep16_b"
    },
    "sello": {
     "A": "CIERRAS SOBRE SUS DEDOS",
@@ -307,6 +307,30 @@
    "sello": {
     "A": "ATACAS AL DE DENTRO",
     "B": "ABRES AL DE FUERA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep16_a": {
+   "siguiente": {
+    "A": "auto_ep17",
+    "B": "auto_ep17"
+   },
+   "sello": {
+    "A": "ENTREGAS A RAMIRO",
+    "B": "ENTREGAS A DANI"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep16_b": {
+   "siguiente": {
+    "A": "auto_ep17",
+    "B": "auto_ep17"
+   },
+   "sello": {
+    "A": "ECHAS AL QUE PARPADEA",
+    "B": "ECHAS AL QUE LLORA"
    },
    "defecto": "A",
    "escrito_por": "claude"
