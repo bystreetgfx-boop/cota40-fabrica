@@ -161,6 +161,17 @@
     "opciones": {
       "A": "Cierras sobre sus dedos",
       "B": "Tiras y lo metes"
+    },
+    "eligieron": "A (Cierras sobre sus dedos) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 16,
+    "guion": "auto_ep16_a",
+    "resumen": "",
+    "narracion": "Tres. Dos. Uno. Cierras. Crujen los dedos. Uno grita. El otro no. «¡Mi mano, hermano! ¡Me la has roto!» Los dedos aplastados no sangran. Se retuercen como gusanos de ceniza. El contador chilla. La segunda mano se suelta, cae al suelo y corre hacia Nerea. «Ya lo dibujé. No viene a morder. Viene a elegir.» «Norma once. Quien aplasta a un hermano, se queda sin hermano.» «Era un cebo. Ahora sabe dónde dormís. Yo lo avisé.» Lucía busca el pulso de Dani por la rejilla. No tiene. Y aun así, respira. Del pasillo llega un tarareo. Cada vez más cerca. Cada vez con tu voz. Habla desde dentro: «Dame a uno y cierro. El viejo o tu hermano.» Y la palanca, sola, vuelve a subir.",
+    "opciones": {
+      "A": "Entregas a Ramiro",
+      "B": "Entregas a Dani"
     }
   }
 ]
