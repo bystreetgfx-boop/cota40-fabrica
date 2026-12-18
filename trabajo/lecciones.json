@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Reducir los diálogos y la duración de las escenas para concentrar la tensión en menos de 90 palabras, tal como funcionó en el episodio 2.",
-    "Plantear dilemas morales directos sobre la familia y la supervivencia en la primera frase, maximizando el impacto emocional inmediato.",
-    "Formular llamadas a la acción claras, exigiendo explícitamente votar A o B en el primer comentario fijado sin rodeos conceptuales.",
-    "Mantener la presencia central de personajes clave como Dani y Nerea, cuyos conflictos generan el mayor porcentaje de interacción.",
-    "Evitar tramas secundarias abstractas en el pueblo y enfocar la narrativa exclusivamente dentro del espacio claustrofóbico del búnker."
+    "Los dilemas morales familiares y de supervivencia inmediata (salvar o condenar a Dani) generan el 100 % de los votos reales frente a acertijos crípticos.",
+    "El exceso de texto ahoga la interacción: los episodios con más de 150 palabras tuvieron 0 votos porque no dejan tiempo en pantalla para procesar y comentar la decisión.",
+    "El elenco está sobrecargado; los mejores episodios se concentraron en un conflicto directo entre 1 o 2 personajes claros en vez de repartir tensión entre cuatro.",
+    "El gancho funciona cuando plantea una amenaza tangible e inmediata (una alarma nuclear, un candado mordido) y fracasa cuando es poético o ambiental.",
+    "Las opciones A/B deben formularse como acciones físicas irreversibles y opuestas (traicionar vs confiar / matar vs huir), nunca como gestos ambiguos."
   ],
   "evitar": [
-    "Exceder las 150 palabras por episodio, lo que diluye el ritmo y hunde drásticamente la tasa de votos y comentarios.",
-    "Lanzar llamadas a votar ambiguas o ausentes que confunden a la audiencia y reducen la participación a cero.",
-    "Introducir demasiados personajes nuevos o secundarios que alejan el foco del dilema principal entre los protagonistas."
+    "Opciones A/B metafóricas o poéticas (como 'abrazar a la que tararea' o 'decirle su nombre') que confunden al espectador sobre las consecuencias.",
+    "Guiones de más de 130 palabras o más de 9 escenas que aceleran el ritmo y quitan espacio al call to action final.",
+    "Tramas dispersas con cuatro personajes simultáneos que diluyen el protagonismo y el apego emocional de la audiencia."
   ],
   "probar": [
-    "Incluir una cuenta atrás visual o sonora dentro de los primeros 10 segundos para forzar una decisión urgente en los comentarios.",
-    "Diseñar un cliffhanger donde la opción A o B implique la eliminación directa y permanente de uno de los personajes principales.",
-    "Publicar el comentario de votación fijado antes del estreno del vídeo para capturar la interacción desde el primer segundo de visualización."
+    "Reservar los últimos 7 segundos del Short exclusivamente para la pantalla dividida A/B con una cuenta atrás sonora de alarma antes de cortar.",
+    "Plantear un dilema directo de traición entre solo dos supervivientes: 'A: Sacrificas a Dani / B: Te contagias con él'.",
+    "Fijar en pantalla desde el segundo 0 un rótulo urgente: 'Tu voto decide quién muere en el EP 16'."
   ],
-  "fecha": "2026-12-17T01:01",
-  "episodios_analizados": 14,
+  "fecha": "2026-12-18T03:55",
+  "episodios_analizados": 15,
   "nuevas_fotos": 1,
   "mejores": [
     {

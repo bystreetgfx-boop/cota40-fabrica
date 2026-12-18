@@ -530,5 +530,43 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "15": {
+    "ep": 15,
+    "guion": "auto_ep15_a",
+    "fecha": "2026-12-17T03:37",
+    "duracion": 62.5,
+    "cta": "bunker",
+    "vistas": 108,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 0.93,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 108,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Abres un palmo… y una mano te agarra",
+    "primera_frase": "Abres un palmo. Una mano te agarra la muñeca. Lleva tu pulsera verde.",
+    "pregunta": "A: Cierras sobre sus dedos / B: Tiras y lo metes",
+    "palabras": 152,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
