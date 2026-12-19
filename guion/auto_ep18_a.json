@@ -1,0 +1,416 @@
+{
+ "_ayuda": "Guion escrito por Claude por adelantado.",
+ "serie": "COTA −40",
+ "miniserie": "EL PUEBLO",
+ "parte": 1,
+ "duracion_max": 60,
+ "velocidad_voz": 1.0,
+ "gancho": "Abres la trampilla… y Ramiro no tiene sombra",
+ "titulo": "COTA -40 · EP 18 · Abres la trampilla… y Ramiro no tiene sombra",
+ "votos": {
+  "A": [
+   "dejas",
+   "beber"
+  ],
+  "B": [
+   "cortas",
+   "paso"
+  ]
+ },
+ "publicacion": {
+  "texto": "Abres la trampilla… y Ramiro no tiene sombra ☢️\nA = Le dejas beber  ·  B = Le cortas el paso\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+  "comentario_fijado": "🗳️ ¿Le dejas beber o Le cortas el paso? Comenta A o B 👇"
+ },
+ "portada": {
+  "plano": "f1",
+  "texto": "¿LE DEJAS BEBER?"
+ },
+ "planos": [
+  {
+   "id": "f1",
+   "imagen": "radiocasete",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f1",
+     "tipo": "narrador",
+     "texto": "Abres la trampilla. Sube Ramiro. Entero. Sonriendo. Y en el radiocasete, su voz *sigue* hablando."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "sonidos": [
+    {
+     "s": "golpe_metal",
+     "en": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "imagen": "telefono_colgando",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f2",
+     "tipo": "cinta",
+     "texto": "«Si me ves subir, no soy yo. Soy lo que *sobró* de mí.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f3",
+   "imagen": "puerta_abierta",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f3",
+     "tipo": "ramiro",
+     "texto": "«Muchacho, estoy helado. Dame tu *chaqueta*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f4",
+   "imagen": "geiger",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f4",
+     "tipo": "narrador",
+     "texto": "El contador no chasquea. Ni uno. Junto a él, la radiación *desaparece*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f5",
+   "imagen": "cuaderno_1986",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f5",
+     "tipo": "narrador",
+     "texto": "En el cuaderno, la letra de Ramiro: «Si vuelvo, no me dejes llegar al *agua*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f6",
+   "imagen": "dani_litera",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f6",
+     "tipo": "dani",
+     "texto": "«Hermano, mírale los pies. No tiene *sombra*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f7",
+   "imagen": "puerta_pies",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f7",
+     "tipo": "narrador",
+     "texto": "El suelo bajo sus botas está *mojado*. Y huele a pan caliente."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f8",
+   "imagen": "bidones",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f8",
+     "tipo": "narrador",
+     "texto": "Camina derecho hacia los bidones. Sin que nadie le diga dónde están. Sin *dudar*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f9",
+   "imagen": "tres_siluetas",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f9",
+     "tipo": "ramiro",
+     "texto": "«Solo quiero beber, muchacho. Llevo cuarenta años con *sed*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f10",
+   "imagen": "sala_filtros",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f10",
+     "tipo": "narrador",
+     "texto": "Se bebe un bidón entero. Y su cara empieza a *parecerse* a la tuya."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f11",
+   "imagen": "mano_volante",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f11",
+     "tipo": "narrador",
+     "texto": "En el radiocasete, la cinta se *rebobina* sola. Alguien quiere que oigas el principio."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "99",
+   "imagen": "tarjetas",
+   "tarjetas": {
+    "A": "Le dejas beber",
+    "B": "Le cortas el paso",
+    "pie": "VOTA A O B EN LOS COMENTARIOS",
+    "mini_a": [
+     "bidones",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ],
+    "mini_b": [
+     "puerta_dentro",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ]
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "q99",
+     "tipo": "narrador",
+     "texto": "¿Le dejas beber o le cortas el paso? *Comenta A o B.* Vota antes de que suene la alarma."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 1.0,
+   "sin_subtitulos": true,
+   "sonidos": [
+    {
+     "s": "clic",
+     "en": 0.05,
+     "vol": 0.6
+    }
+   ]
+  }
+ ]
+}

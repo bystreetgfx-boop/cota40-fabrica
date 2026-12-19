@@ -337,8 +337,8 @@
     },
     "auto_ep17_a": {
       "siguiente": {
-        "A": "auto_ep18",
-        "B": "auto_ep18"
+        "A": "auto_ep18_a",
+        "B": "auto_ep18_b"
       },
       "sello": {
         "A": "ABRES LA TRAMPILLA",
@@ -355,6 +355,30 @@
       "sello": {
         "A": "SALTAS TRAS DANI",
         "B": "DEJAS QUE CIERRE"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep18_a": {
+      "siguiente": {
+        "A": "auto_ep19",
+        "B": "auto_ep19"
+      },
+      "sello": {
+        "A": "LE DEJAS BEBER",
+        "B": "LE CORTAS EL PASO"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep18_b": {
+      "siguiente": {
+        "A": "auto_ep19",
+        "B": "auto_ep19"
+      },
+      "sello": {
+        "A": "ENCIERRAS A DANI",
+        "B": "TE ENCIERRAS TÚ"
       },
       "defecto": "A",
       "escrito_por": "claude"
