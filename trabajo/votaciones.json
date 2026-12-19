@@ -298,5 +298,22 @@
       "hermano",
       "entregas"
     ]
+  },
+  {
+    "nombre": "EP 17",
+    "videos": [
+      "COTA -40 · EP 17 ·",
+      "c40-ep17"
+    ],
+    "A": [
+      "abres",
+      "abre",
+      "trampilla"
+    ],
+    "B": [
+      "atrancas",
+      "atranca",
+      "bastón"
+    ]
   }
 ]

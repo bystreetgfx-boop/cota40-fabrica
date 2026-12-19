@@ -172,6 +172,17 @@
     "opciones": {
       "A": "Entregas a Ramiro",
       "B": "Entregas a Dani"
+    },
+    "eligieron": "A (Entregas a Ramiro) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 17,
+    "guion": "auto_ep17_a",
+    "resumen": "",
+    "narracion": "Empujas a Ramiro. La trampilla lo traga sin ruido. «Yo cavé ese pozo para sacarlo, no para entrar. Perdonadme, hijos.» El contador calla. Algo abajo acaba de comer. «Dibujé al viejo con la boca cosida. Pero ahora habla otra vez.» «Norma doce. Quien paga con un vivo, recibe un eco.» «Hermano… el viejo me llama desde abajo. Con mi voz. Dice que tiene frío.» Huele a pan caliente. Suben pasos descalzos. Lentos. Mojados. Por la rendija asoma la boina de Ramiro. Entera. Y debajo, nada. Lucía te agarra. «Si abres, entra. Si no, se queda llamando.» «Abre, muchacho. Soy yo. Y ahora sé todo lo que hay a cuarenta metros.» Tu móvil vibra: «Abre antes de las tres doce.»",
+    "opciones": {
+      "A": "Abres la trampilla",
+      "B": "Atrancas con el bastón"
     }
   }
 ]
