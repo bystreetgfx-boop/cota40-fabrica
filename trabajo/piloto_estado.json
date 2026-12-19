@@ -414,7 +414,30 @@
       "sello": null,
       "eco": null,
       "cta": "bunker",
-      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep17_auto_ep17_a.json"
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep17_auto_ep17_a.json",
+      "votos_recibidos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    {
+      "ep": 18,
+      "guion": "auto_ep18_a",
+      "fecha": "2026-12-20T00:49",
+      "hora": 0,
+      "duracion": 64.0,
+      "ids": {
+        "youtube": "05uJs4Ohnl0"
+      },
+      "a_mano": [
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "sello": null,
+      "eco": null,
+      "cta": "bunker",
+      "ruta_guion": "/home/runner/work/cota40-fabrica/cota40-fabrica/trabajo/auto/ep18_auto_ep18_a.json"
     }
   ],
   "temporadas": {

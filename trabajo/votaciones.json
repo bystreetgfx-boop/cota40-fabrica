@@ -315,5 +315,20 @@
       "atranca",
       "bastón"
     ]
+  },
+  {
+    "nombre": "EP 18",
+    "videos": [
+      "COTA -40 · EP 18 ·",
+      "c40-ep18"
+    ],
+    "A": [
+      "dejas",
+      "beber"
+    ],
+    "B": [
+      "cortas",
+      "paso"
+    ]
   }
 ]

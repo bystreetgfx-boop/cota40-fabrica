@@ -183,6 +183,17 @@
     "opciones": {
       "A": "Abres la trampilla",
       "B": "Atrancas con el bastón"
+    },
+    "eligieron": "A (Abres la trampilla) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 18,
+    "guion": "auto_ep18_a",
+    "resumen": "",
+    "narracion": "Abres la trampilla. Sube Ramiro. Entero. Sonriendo. Y en el radiocasete, su voz sigue hablando. «Si me ves subir, no soy yo. Soy lo que sobró de mí.» «Muchacho, estoy helado. Dame tu chaqueta.» El contador no chasquea. Ni uno. Junto a él, la radiación desaparece. En el cuaderno, la letra de Ramiro: «Si vuelvo, no me dejes llegar al agua.» «Hermano, mírale los pies. No tiene sombra.» El suelo bajo sus botas está mojado. Y huele a pan caliente. Camina derecho hacia los bidones. Sin que nadie le diga dónde están. Sin dudar. «Solo quiero beber, muchacho. Llevo cuarenta años con sed.» Se bebe un bidón entero. Y su cara empieza a parecerse a la tuya. En el radiocasete, la cinta se rebobina sola. Alguien quiere que oigas el principio.",
+    "opciones": {
+      "A": "Le dejas beber",
+      "B": "Le cortas el paso"
     }
   }
 ]
