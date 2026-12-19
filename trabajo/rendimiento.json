@@ -568,5 +568,43 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "16": {
+    "ep": 16,
+    "guion": "auto_ep16_a",
+    "fecha": "2026-12-18T01:16",
+    "duracion": 63.2,
+    "cta": "bunker",
+    "vistas": 124,
+    "me_gusta": 2,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 2.42,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 124,
+        "me_gusta": 2,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Cierras la palanca… y algo grita con tu voz",
+    "primera_frase": "Tres. Dos. Uno. Cierras. Crujen los dedos. Uno grita. El otro no.",
+    "pregunta": "A: Entregas a Ramiro / B: Entregas a Dani",
+    "palabras": 155,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 25,
+    "provisional": false
   }
 }
