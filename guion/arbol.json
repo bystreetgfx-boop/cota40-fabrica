@@ -361,8 +361,8 @@
     },
     "auto_ep18_a": {
       "siguiente": {
-        "A": "auto_ep19",
-        "B": "auto_ep19"
+        "A": "auto_ep19_a",
+        "B": "auto_ep19_b"
       },
       "sello": {
         "A": "LE DEJAS BEBER",
@@ -379,6 +379,30 @@
       "sello": {
         "A": "ENCIERRAS A DANI",
         "B": "TE ENCIERRAS TÚ"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep19_a": {
+      "siguiente": {
+        "A": "auto_ep20",
+        "B": "auto_ep20"
+      },
+      "sello": {
+        "A": "CREES AL DE LA LITERA",
+        "B": "CREES AL QUE BEBIÓ"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep19_b": {
+      "siguiente": {
+        "A": "auto_ep20",
+        "B": "auto_ep20"
+      },
+      "sello": {
+        "A": "AGUA PARA DANI",
+        "B": "AGUA PARA RAMIRO"
       },
       "defecto": "A",
       "escrito_por": "claude"
