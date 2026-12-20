@@ -199,12 +199,24 @@
       "vistas": 33,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "18": {
+      "hora": 0,
+      "duracion": 64.0,
+      "guion": "auto_ep18_a",
+      "vistas": 0,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 44.3
+    "retencion_media": 42.2
   }
 }

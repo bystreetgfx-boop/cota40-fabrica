@@ -606,5 +606,43 @@
     "escenas_nuevas": 0,
     "horas": 25,
     "provisional": false
+  },
+  "17": {
+    "ep": 17,
+    "guion": "auto_ep17_a",
+    "fecha": "2026-12-19T01:17",
+    "duracion": 63.6,
+    "cta": "bunker",
+    "vistas": 33,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 3.03,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 33,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Empujas al viejo… y la trampilla lo traga",
+    "primera_frase": "Empujas a Ramiro. La trampilla lo traga sin ruido.",
+    "pregunta": "A: Abres la trampilla / B: Atrancas con el bastón",
+    "palabras": 151,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "nerea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
