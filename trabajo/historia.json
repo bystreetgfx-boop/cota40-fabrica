@@ -196,5 +196,15 @@
       "B": "Le cortas el paso"
     },
     "eligieron": "A (Le dejas beber) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 19,
+    "guion": "auto_ep19_a",
+    "resumen": "",
+    "narracion": "Ramiro bebe. Y en la litera, Dani traga saliva a la vez. El agua baja. Su piel se alisa. Pierde cuarenta años de golpe. «Gracias, muchacho. Cuarenta años soñando con esto. Ahora recuerdo tu nombre.» «Norma tres. El agua es para los vivos. Y él acaba de dejar de serlo.» El contador se dispara. Pero no apunta a Ramiro. Apunta a Dani. «Hermano, tengo sed. Mucha sed. Lo siento aquí dentro.» Del suelo de Ramiro brota agua negra. Y sube hacia la litera. Sin prisa. En el cuaderno, la letra de Ramiro: «El agua no se bebe. El agua elige.» «Perdóname. Yo bebí la primera vez. Y mi hermano se quedó abajo.» Dani se incorpora. Ramiro, a su lado, tiene su cara. Idéntica. Misma cazadora. Los dos dicen: «Hermano.» Y en el radiocasete, alguien vuelve a beber.",
+    "opciones": {
+      "A": "Crees al de la litera",
+      "B": "Crees al que bebió"
+    }
   }
 ]
