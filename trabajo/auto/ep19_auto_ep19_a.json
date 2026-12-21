@@ -1,0 +1,425 @@
+{
+  "_ayuda": "Guion escrito por Claude por adelantado.",
+  "serie": "COTA −40",
+  "miniserie": "EL PUEBLO",
+  "parte": 1,
+  "duracion_max": 60,
+  "velocidad_voz": 1.0,
+  "gancho": "Ramiro bebe… y en la litera, Dani traga saliva",
+  "titulo": "COTA -40 · EP 19 · Ramiro bebe… y en la litera, Dani traga saliva",
+  "votos": {
+    "A": [
+      "litera",
+      "crees",
+      "dani"
+    ],
+    "B": [
+      "bebió",
+      "bebio",
+      "agua"
+    ]
+  },
+  "publicacion": {
+    "texto": "Ramiro bebe… y en la litera, Dani traga saliva ☢️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Crees al de la litera  ·  B = Crees al que bebió\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ ¿Crees al de la litera o Crees al que bebió? Comenta A o B 👇\nA = Crees al de la litera  ·  B = Crees al que bebió\n👇 Responde aquí con A o B. Lo más votado decide el EP 20."
+  },
+  "portada": {
+    "plano": "f1",
+    "texto": "¿CUÁL ES TU HERMANO?"
+  },
+  "planos": [
+    {
+      "id": "f1",
+      "imagen": "radiocasete",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f1",
+          "tipo": "narrador",
+          "texto": "Ramiro bebe. Y en la litera, Dani traga saliva *a la vez*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "imagen": "bidones",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f2",
+          "tipo": "narrador",
+          "texto": "El agua baja. Su piel se alisa. Pierde cuarenta años de *golpe*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f3",
+      "imagen": "puerta_abierta",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f3",
+          "tipo": "ramiro",
+          "texto": "«Gracias, muchacho. Cuarenta años soñando con esto. Ahora *recuerdo* tu nombre.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f4",
+      "imagen": "telefono_colgando",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f4",
+          "tipo": "cinta",
+          "texto": "«Norma tres. El agua es para los *vivos*. Y él acaba de dejar de serlo.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f5",
+      "imagen": "geiger",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f5",
+          "tipo": "narrador",
+          "texto": "El contador se dispara. Pero no apunta a Ramiro. Apunta a *Dani*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f6",
+      "imagen": "dani_litera",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f6",
+          "tipo": "dani",
+          "texto": "«Hermano, tengo sed. Mucha *sed*. Lo siento aquí dentro.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f7",
+      "imagen": "puerta_pies",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f7",
+          "tipo": "narrador",
+          "texto": "Del suelo de Ramiro brota agua negra. Y sube hacia la litera. Sin *prisa*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f8",
+      "imagen": "cuaderno_1986",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f8",
+          "tipo": "narrador",
+          "texto": "En el cuaderno, la letra de Ramiro: «El agua no se bebe. El agua *elige*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f9",
+      "imagen": "pasillo",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f9",
+          "tipo": "ramiro",
+          "texto": "«Perdóname. Yo bebí la primera vez. Y mi hermano se quedó *abajo*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f10",
+      "imagen": "tres_siluetas",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f10",
+          "tipo": "narrador",
+          "texto": "Dani se incorpora. Ramiro, a su lado, tiene *su* cara. Idéntica. Misma cazadora."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f11",
+      "imagen": "rejilla",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f11",
+          "tipo": "narrador",
+          "texto": "Los dos dicen: «Hermano.» Y en el radiocasete, alguien vuelve a *beber*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Crees al de la litera",
+        "B": "Crees al que bebió",
+        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
+        "mini_a": [
+          "dani_litera",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "bidones",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Cuál es tu hermano? ¿El de la litera o el que bebió? *Comenta A o B.* Vota antes de que suene la alarma."
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 19",
+  "cta": "bunker"
+}

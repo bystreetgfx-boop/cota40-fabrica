@@ -194,6 +194,7 @@
     "opciones": {
       "A": "Le dejas beber",
       "B": "Le cortas el paso"
-    }
+    },
+    "eligieron": "A (Le dejas beber) con 0 votos A y 0 votos B"
   }
 ]

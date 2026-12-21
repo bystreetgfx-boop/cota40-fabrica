@@ -16,7 +16,7 @@
       "hora": 0,
       "duracion": 41.5,
       "guion": "ms01_p2a",
-      "vistas": 519,
+      "vistas": 520,
       "comentarios": 3,
       "retencion": 42.7,
       "votos": {
@@ -124,7 +124,7 @@
       "hora": 0,
       "duracion": 63.6,
       "guion": "auto_ep11_a",
-      "vistas": 315,
+      "vistas": 316,
       "comentarios": 1,
       "retencion": 46.4,
       "votos": {
@@ -186,7 +186,7 @@
       "guion": "auto_ep16_a",
       "vistas": 124,
       "comentarios": 1,
-      "retencion": 22.0,
+      "retencion": 48.2,
       "votos": {
         "A": 0,
         "B": 0
@@ -196,9 +196,9 @@
       "hora": 1,
       "duracion": 63.6,
       "guion": "auto_ep17_a",
-      "vistas": 33,
+      "vistas": 36,
       "comentarios": 1,
-      "retencion": null,
+      "retencion": 16.0,
       "votos": {
         "A": 0,
         "B": 0

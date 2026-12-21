@@ -644,5 +644,42 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "18": {
+    "ep": 18,
+    "guion": "auto_ep18_a",
+    "fecha": "2026-12-20T00:49",
+    "duracion": 64.0,
+    "cta": "bunker",
+    "vistas": 0,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": null,
+    "tasa_gusta": null,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 0,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Abres la trampilla… y Ramiro no tiene sombra",
+    "primera_frase": "Abres la trampilla. Sube Ramiro. Entero. Sonriendo. Y en el radiocasete, su voz sigue hablando.",
+    "pregunta": "A: Le dejas beber / B: Le cortas el paso",
+    "palabras": 163,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
