@@ -385,8 +385,8 @@
     },
     "auto_ep19_a": {
       "siguiente": {
-        "A": "auto_ep20",
-        "B": "auto_ep20"
+        "A": "auto_ep20_a",
+        "B": "auto_ep20_b"
       },
       "sello": {
         "A": "CREES AL DE LA LITERA",
@@ -399,6 +399,30 @@
       "siguiente": {
         "A": "auto_ep20",
         "B": "auto_ep20"
+      },
+      "sello": {
+        "A": "AGUA PARA DANI",
+        "B": "AGUA PARA RAMIRO"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep20_a": {
+      "siguiente": {
+        "A": "auto_ep21",
+        "B": "auto_ep21"
+      },
+      "sello": {
+        "A": "RÁPIDO, MATA AL FALSO",
+        "B": "ABRE A DANI"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep20_b": {
+      "siguiente": {
+        "A": "auto_ep21",
+        "B": "auto_ep21"
       },
       "sello": {
         "A": "AGUA PARA DANI",
