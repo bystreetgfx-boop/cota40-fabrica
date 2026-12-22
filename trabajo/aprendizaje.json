@@ -223,12 +223,24 @@
       "vistas": 56,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "20": {
+      "hora": 3,
+      "duracion": 63.8,
+      "guion": "auto_ep20_a",
+      "vistas": 1,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 325.4
+    "retencion_media": 419.3
   }
 }
