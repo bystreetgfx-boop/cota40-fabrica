@@ -347,5 +347,22 @@
       "bebio",
       "agua"
     ]
+  },
+  {
+    "nombre": "EP 20",
+    "videos": [
+      "COTA -40 · EP 20 ·",
+      "c40-ep20"
+    ],
+    "A": [
+      "rematas",
+      "falso",
+      "hermano"
+    ],
+    "B": [
+      "abres",
+      "dani",
+      "fuera"
+    ]
   }
 ]

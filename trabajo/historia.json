@@ -205,6 +205,17 @@
     "opciones": {
       "A": "Crees al de la litera",
       "B": "Crees al que bebió"
+    },
+    "eligieron": "A (Crees al de la litera) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 20,
+    "guion": "auto_ep20_a",
+    "resumen": "",
+    "narracion": "Tomas la mano de Dani. El otro, el que bebió, grita con tu propia voz. «Hermano, no le mires. Te roba la cara.» «Muchacho, soy Ramiro. Escúchame. Él miente.» Pegas el contador al pecho de Dani. No suena. Ni un chasquido. En el cuaderno, letra nueva de Ramiro: «Tu hermano no respira desde las tres.» Miras a Dani. Ni una nube de vaho. Y hace frío. «Es el frío, hermano. Siempre fui el tranquilo.» Tu móvil vibra. Un mensaje de Dani. Enviado a las tres y once, desde la fiesta. «Hermano, he salido de la fiesta. Voy al refugio. Estoy en la puerta.» «Norma dos. No abras a quien te llame por tu nombre.» Arriba, alguien golpea el hierro. Y Dani sonríe despacio.",
+    "opciones": {
+      "A": "Rematas a tu falso hermano",
+      "B": "Abres a Dani de fuera"
     }
   }
 ]
