@@ -681,5 +681,42 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "19": {
+    "ep": 19,
+    "guion": "auto_ep19_a",
+    "fecha": "2026-12-21T02:14",
+    "duracion": 69.1,
+    "cta": "bunker",
+    "vistas": 56,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 1.79,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 56,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Ramiro bebe… y en la litera, Dani traga saliva",
+    "primera_frase": "Ramiro bebe. Y en la litera, Dani traga saliva a la vez.",
+    "pregunta": "A: Crees al de la litera / B: Crees al que bebió",
+    "palabras": 173,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 25,
+    "provisional": false
   }
 }
