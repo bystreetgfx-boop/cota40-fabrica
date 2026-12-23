@@ -235,12 +235,24 @@
       "vistas": 95,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "21": {
+      "hora": 2,
+      "duracion": 64.9,
+      "guion": "auto_ep21_a",
+      "vistas": 0,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 314.5
+    "retencion_media": 403.2
   }
 }
