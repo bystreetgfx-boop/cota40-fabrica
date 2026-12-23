@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Los dilemas morales y familiares con vidas en juego (como salvar al hermano en el EP 1 o huir con el grupo en el EP 3) movilizan comentarios reales («familia es familia»), mientras que las micro-acciones físicas mecánicas dejan al público frío.",
-    "El ritmo ideal está entre 120 y 135 palabras y menos de 9 escenas; saturar el minuto con más de 160 palabras y 11 escenas asfixia la tensión sonora y deja sin aire la decisión final.",
-    "Los ganchos que plantean misterios universales o revelaciones conceptuales («El refugio no se construyó para una guerra») retienen más que arrancar directamente describiendo la acción residual del capítulo anterior.",
-    "Las decisiones A/B deben ofrecer dos destinos diametralmente opuestos y comprensibles (ej. descender al fondo vs. huir a la superficie), no adivinanzas a ciegas entre dos sospechosos confusos.",
-    "La llamada a la acción debe integrarse en la narrativa los últimos 5 segundos con una disyuntiva moral visceral de una sola línea, en vez de delegar la interacción a textos automáticos complejos en comentarios."
+    "Arrancar el episodio mostrando la consecuencia física inmediata de la votación anterior (como en el EP 3 con el candado mordido), en lugar de diálogos extensos.",
+    "Plantear ganchos de premisa o revelación del entorno (ej. 'El refugio no se construyó para una guerra') en vez de acciones aisladas o abstractas.",
+    "Formular dilemas A/B de oposición drástica (huir vs. bajar) y de carga moral clara (lealtad familiar), que es lo que mueve a comentar al espectador.",
+    "Reducir el reparto activo a un máximo de 2 o 3 personajes por Short para no saturar la narrativa en solo 150 palabras.",
+    "Mantener la estructura ágil de 9 a 10 escenas máximo para dar aire al ritmo visual antes de la llamada a la acción final."
   ],
   "evitar": [
-    "Dilemas de tipo Quick-Time Event basados en micro-movimientos físicos (como abrir un palmo, atrancar con un bastón o tirar de una palanca) sin peso emocional.",
-    "Superar las 150 palabras por episodio, lo que fuerza una locución acelerada que arruina el suspense del género de terror.",
-    "Primeras frases y ganchos que dependen por completo de saber qué pasó en el segundo anterior, perdiendo a la audiencia fría que entra desde Shorts o Reels."
+    "Opciones A/B ambiguas o basadas en matices confusos de la misma escena (ej. 'creer al de la litera vs. al que bebió' o 'cerrar sobre sus dedos vs. tirar y meter').",
+    "Saturar el capítulo con 4 personajes a la vez en 60 segundos sin desarrollo individual.",
+    "Utilizar llamadas a la acción genéricas o desalineadas en el cierre del Short."
   ],
   "probar": [
-    "Rematar el episodio con un temporizador sonoro de 5 segundos (latidos o alarma del búnker) mientras los textos A y B ocupan media pantalla cada uno para forzar el voto instintivo.",
-    "Plantear un dilema de sacrificio directo con nombres propios en el gancho final: «¿Condenas a Dani o te encierras tú? Comenta A o B».",
-    "Fijar el primer comentario inmediatamente con la fórmula de polarización: «El 90 % elegiría salvar a Dani. ¿Tú qué harías? Responde A o B» para romper la barrera del primer comentario orgánico."
+    "Un dilema de tiempo límite visual e inminente (ej. 'Sacrificar la máscara de oxígeno de Ramiro o romper el sello de la puerta').",
+    "Fijar en pantalla un texto de CTA enfocado en el debate ético del espectador (ej. '¿Aceptarías la ayuda de un impostor si tiene la voz de tu hermano?').",
+    "Introducir un objeto/pista físico revelador en la escena 7 que cambie drásticamente el valor de la decisión A/B en los últimos 10 segundos."
   ],
-  "fecha": "2026-12-22T02:53",
-  "episodios_analizados": 19,
+  "fecha": "2026-12-23T04:49",
+  "episodios_analizados": 20,
   "nuevas_fotos": 1,
   "mejores": [
     {

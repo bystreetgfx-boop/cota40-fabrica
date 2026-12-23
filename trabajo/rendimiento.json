@@ -718,5 +718,43 @@
     "escenas_nuevas": 0,
     "horas": 25,
     "provisional": false
+  },
+  "20": {
+    "ep": 20,
+    "guion": "auto_ep20_a",
+    "fecha": "2026-12-22T03:54",
+    "duracion": 63.8,
+    "cta": "bunker",
+    "vistas": 95,
+    "me_gusta": 1,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 2.11,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 95,
+        "me_gusta": 1,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Tomas la mano de Dani… y no sale vaho de su boca",
+    "primera_frase": "Tomas la mano de Dani. El otro, el que bebió, grita con tu propia voz.",
+    "pregunta": "A: Rematas a tu falso hermano / B: Abres a Dani de fuera",
+    "palabras": 158,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "linea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 25,
+    "provisional": false
   }
 }
