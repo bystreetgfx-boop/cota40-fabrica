@@ -1,0 +1,425 @@
+{
+  "_ayuda": "Guion escrito por Claude por adelantado.",
+  "serie": "COTA −40",
+  "miniserie": "EL PUEBLO",
+  "parte": 1,
+  "duracion_max": 60,
+  "velocidad_voz": 1.0,
+  "gancho": "Golpeas a Dani… y se deshace en agua negra",
+  "titulo": "COTA -40 · EP 21 · Golpeas a Dani… y se deshace en agua negra",
+  "votos": {
+    "A": [
+      "subes",
+      "abrirle",
+      "hermano"
+    ],
+    "B": [
+      "bajas",
+      "cota",
+      "cuarenta"
+    ]
+  },
+  "publicacion": {
+    "texto": "Golpeas a Dani… y se deshace en agua negra ☢️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Subes a abrirle a tu hermano  ·  B = Bajas a la cota −40\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ ¿Subes a abrirle a tu hermano o bajas a la cota −40? Comenta A o B 👇\nA = Subes a abrirle a tu hermano  ·  B = Bajas a la cota −40\n👇 Responde aquí con A o B. Lo más votado decide el EP 22."
+  },
+  "portada": {
+    "plano": "f1",
+    "texto": "¿ERA DANI?"
+  },
+  "planos": [
+    {
+      "id": "f1",
+      "imagen": "radiocasete",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f1",
+          "tipo": "narrador",
+          "texto": "Golpeas a Dani con el bastón. No grita. Se *deshace* en agua negra."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "imagen": "dani_litera",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f2",
+          "tipo": "dani",
+          "texto": "«Hermano… solo quería *calentarme*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f3",
+      "imagen": "bidones",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f3",
+          "tipo": "narrador",
+          "texto": "El charco huele a pan caliente. Y se arrastra hacia los *bidones*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f4",
+      "imagen": "geiger",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f4",
+          "tipo": "narrador",
+          "texto": "El contador calla. Ya no queda nada raro dentro. Solo *tú*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f5",
+      "imagen": "puerta_abierta",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f5",
+          "tipo": "ramiro",
+          "texto": "«Bien hecho, muchacho. Pero el que golpea arriba es *Dani*. El de verdad.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f6",
+      "imagen": "rejilla",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f6",
+          "tipo": "linea",
+          "texto": "«Hermano, soy yo. Estoy helado. Mira, tengo *vaho*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f7",
+      "imagen": "cuaderno_1986",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f7",
+          "tipo": "narrador",
+          "texto": "En el cuaderno, la letra de Ramiro se *emborrona*: «El falso solo ensayaba.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f8",
+      "imagen": "sala_filtros",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f8",
+          "tipo": "narrador",
+          "texto": "En la sala de filtros, el ventilador gira solo. Hacia *dentro*. Como si abajo algo *respirara*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f9",
+      "imagen": "telefono_colgando",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f9",
+          "tipo": "cinta",
+          "texto": "«Norma cinco. Si la cinta se para, no le des la *vuelta*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f10",
+      "imagen": "pasillo",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f10",
+          "tipo": "ramiro",
+          "texto": "«Hay otro Dani en la cota menos cuarenta. Y *te llama* por tu nombre.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f11",
+      "imagen": "telefono",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f11",
+          "tipo": "narrador",
+          "texto": "Arriba, golpes. Abajo, una voz. Y en el radiocasete, la cinta se *para*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Subes a abrirle a tu hermano",
+        "B": "Bajas a la cota −40",
+        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
+        "mini_a": [
+          "puerta_ayuntamiento",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "tunel",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Subes a abrirle a tu hermano o bajas a la cota menos cuarenta? *Comenta A o B.* Vota antes de que suene la alarma."
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 21",
+  "cta": "bunker"
+}

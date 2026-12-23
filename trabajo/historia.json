@@ -216,6 +216,17 @@
     "opciones": {
       "A": "Rematas a tu falso hermano",
       "B": "Abres a Dani de fuera"
+    },
+    "eligieron": "A (Rematas a tu falso hermano) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 21,
+    "guion": "auto_ep21_a",
+    "resumen": "",
+    "narracion": "Golpeas a Dani con el bastón. No grita. Se deshace en agua negra. «Hermano… solo quería calentarme.» El charco huele a pan caliente. Y se arrastra hacia los bidones. El contador calla. Ya no queda nada raro dentro. Solo tú. «Bien hecho, muchacho. Pero el que golpea arriba es Dani. El de verdad.» «Hermano, soy yo. Estoy helado. Mira, tengo vaho.» En el cuaderno, la letra de Ramiro se emborrona: «El falso solo ensayaba.» En la sala de filtros, el ventilador gira solo. Hacia dentro. Como si abajo algo respirara. «Norma cinco. Si la cinta se para, no le des la vuelta.» «Hay otro Dani en la cota menos cuarenta. Y te llama por tu nombre.» Arriba, golpes. Abajo, una voz. Y en el radiocasete, la cinta se para.",
+    "opciones": {
+      "A": "Subes a abrirle a tu hermano",
+      "B": "Bajas a la cota −40"
     }
   }
 ]
