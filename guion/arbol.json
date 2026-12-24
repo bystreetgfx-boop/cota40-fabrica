@@ -1,483 +1,507 @@
 {
-  "_ayuda": "Árbol de episodios que sigue el piloto. 'siguiente' dice qué guion toca según gane A o B; 'sello' es lo que se estampa en el siguiente episodio con el % real; 'camino' elige la apertura de la parte 3; 'defecto' se usa si casi nadie vota. Si 'siguiente' apunta a un guion que no existe, el piloto se para y avisa.",
-  "inicio": "ms01_p1",
-  "episodios": {
-    "ms01_p1": {
-      "siguiente": {
-        "A": "ms01_p2a",
-        "B": "ms01_p2b"
-      },
-      "sello": {
-        "A": "ABRISTEIS",
-        "B": "CERRASTEIS"
-      },
-      "defecto": "A"
-    },
-    "ms01_p2a": {
-      "siguiente": {
-        "A": "ms01_p3",
-        "B": "ms01_p3"
-      },
-      "camino": {
-        "A": "2A-A",
-        "B": "2A-B"
-      },
-      "sello": {
-        "A": "LO ECHASTEIS",
-        "B": "LO ENCERRASTEIS"
-      },
-      "defecto": "B"
-    },
-    "ms01_p2b": {
-      "siguiente": {
-        "A": "ms01_p3",
-        "B": "ms01_p3"
-      },
-      "camino": {
-        "A": "2B-A",
-        "B": "2B-B"
-      },
-      "sello": {
-        "A": "TAPASTEIS LA REJILLA",
-        "B": "BAJASTEIS AL TÚNEL"
-      },
-      "defecto": "B"
-    },
-    "ms01_p3": {
-      "siguiente": {
-        "A": "ms02a_p1",
-        "B": "ms02b_p1"
-      },
-      "sello": {
-        "A": "BAJÁIS CON RAMIRO",
-        "B": "HUÍS"
-      },
-      "defecto": "A"
-    },
-    "ms02a_p1": {
-      "siguiente": {
-        "A": "ms02_p2",
-        "B": "ms02_p2"
-      },
-      "camino": {
-        "A": "4A-A",
-        "B": "4A-B"
-      },
-      "sello": {
-        "A": "SEGUISTEIS BAJANDO",
-        "B": "VOLVISTEIS A POR NEREA"
-      },
-      "defecto": "A"
-    },
-    "ms02b_p1": {
-      "siguiente": {
-        "A": "ms02_p2",
-        "B": "ms02_p2"
-      },
-      "camino": {
-        "A": "4B-A",
-        "B": "4B-B"
-      },
-      "sello": {
-        "A": "CORRISTEIS A LA IGLESIA",
-        "B": "OS ESCONDISTEIS"
-      },
-      "defecto": "A"
-    },
-    "ms02_p2": {
-      "siguiente": {
-        "A": "ms02_p3",
-        "B": "ms02_p3"
-      },
-      "camino": {
-        "A": "A",
-        "B": "B"
-      },
-      "sello": {
-        "A": "OS SENTASTEIS",
-        "B": "ROMPISTEIS LA LUZ"
-      },
-      "defecto": "B"
-    },
-    "ms02_p3": {
-      "siguiente": {
-        "A": "ms03_p1",
-        "B": "ms03_p1"
-      },
-      "camino": {
-        "A": "A",
-        "B": "B"
-      },
-      "sello": {
-        "A": "CONTESTASTEIS",
-        "B": "SUBISTEIS"
-      },
-      "defecto": "A"
-    },
-    "ms03_p1": {
-      "siguiente": {
-        "A": "ms03_p2",
-        "B": "ms03_p2"
-      },
-      "camino": {
-        "A": "A",
-        "B": "B"
-      },
-      "sello": {
-        "A": "ENTRASTEIS",
-        "B": "BAJASTEIS AL POZO"
-      },
-      "defecto": "A"
-    },
-    "ms03_p2": {
-      "siguiente": {
-        "A": "ms03_p3",
-        "B": "ms03_p3"
-      },
-      "camino": {
-        "A": "A",
-        "B": "B"
-      },
-      "sello": {
-        "A": "LE DISTEIS LA MANO",
-        "B": "DIJISTEIS SU NOMBRE"
-      },
-      "defecto": "B"
-    },
-    "ms03_p3": {
-      "siguiente": {
-        "A": "auto_ep10_a",
-        "B": "auto_ep10_b"
-      },
-      "sello": {
-        "A": "CERRASTEIS LA TAPA",
-        "B": "OS QUEDASTEIS"
-      },
-      "defecto": "B"
-    },
-    "especial_ep04": {
-      "siguiente": {
-        "A": "ms02a_p1",
-        "B": "ms02b_p1"
-      },
-      "sello": {
-        "A": "BAJÁIS CON RAMIRO",
-        "B": "HUÍS"
-      },
-      "defecto": "A",
-      "escrito_por": "especial"
-    },
-    "auto_ep10_a": {
-      "siguiente": {
-        "A": "auto_ep11",
-        "B": "auto_ep11"
-      },
-      "sello": {
-        "A": "BAJÓ RAMIRO",
-        "B": "BAJÓ DANI"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep10_b": {
-      "siguiente": {
-        "A": "auto_ep11_a",
-        "B": "auto_ep11_b"
-      },
-      "sello": {
-        "A": "ENTREGASTEIS A LUCÍA",
-        "B": "OS ENTREGASTEIS"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep11_a": {
-      "siguiente": {
-        "A": "auto_ep12_a",
-        "B": "auto_ep12_b"
-      },
-      "sello": {
-        "A": "BAJASTEIS POR LUCÍA",
-        "B": "LA DEJASTEIS ABAJO"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep11_b": {
-      "siguiente": {
-        "A": "auto_ep12",
-        "B": "auto_ep12"
-      },
-      "sello": {
-        "A": "SUBISTEIS A DELATAR",
-        "B": "OS QUEDASTEIS ABAJO"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep12_a": {
-      "siguiente": {
-        "A": "auto_ep13_a",
-        "B": "auto_ep13_b"
-      },
-      "sello": {
-        "A": "SACASTEIS A LA ESCONDIDA",
-        "B": "ABRAZASTEIS A LA FALSA"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep12_b": {
-      "siguiente": {
-        "A": "auto_ep13",
-        "B": "auto_ep13"
-      },
-      "sello": {
-        "A": "ABRISTEIS LA TRAMPILLA",
-        "B": "AGUANTASTEIS LA PALANCA"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep13_a": {
-      "siguiente": {
-        "A": "auto_ep14_a",
-        "B": "auto_ep14_b"
-      },
-      "sello": {
-        "A": "CIERRAS LA TRAMPILLA",
-        "B": "ABRES A DANI"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep13_b": {
-      "siguiente": {
-        "A": "auto_ep14",
-        "B": "auto_ep14"
-      },
-      "sello": {
-        "A": "LA GOLPEAS CON EL BASTÓN",
-        "B": "CORRES A POR LUCÍA"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep14_a": {
-      "siguiente": {
-        "A": "auto_ep15_a",
-        "B": "auto_ep15_b"
-      },
-      "sello": {
-        "A": "ABRÍS UN PALMO",
-        "B": "ESPERÁIS AL AMANECER"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep14_b": {
-      "siguiente": {
-        "A": "auto_ep15",
-        "B": "auto_ep15"
-      },
-      "sello": {
-        "A": "LE QUEMASTEIS LA HERIDA",
-        "B": "CORTASTEIS LA PULSERA"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep15_a": {
-      "siguiente": {
-        "A": "auto_ep16_a",
-        "B": "auto_ep16_b"
-      },
-      "sello": {
-        "A": "CIERRAS SOBRE SUS DEDOS",
-        "B": "TIRAS Y LO METES"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep15_b": {
-      "siguiente": {
-        "A": "auto_ep16",
-        "B": "auto_ep16"
-      },
-      "sello": {
-        "A": "ATACAS AL DE DENTRO",
-        "B": "ABRES AL DE FUERA"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep16_a": {
-      "siguiente": {
-        "A": "auto_ep17_a",
-        "B": "auto_ep17_b"
-      },
-      "sello": {
-        "A": "ENTREGAS A RAMIRO",
-        "B": "ENTREGAS A DANI"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep16_b": {
-      "siguiente": {
-        "A": "auto_ep17",
-        "B": "auto_ep17"
-      },
-      "sello": {
-        "A": "ECHAS AL QUE PARPADEA",
-        "B": "ECHAS AL QUE LLORA"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep17_a": {
-      "siguiente": {
-        "A": "auto_ep18_a",
-        "B": "auto_ep18_b"
-      },
-      "sello": {
-        "A": "ABRES LA TRAMPILLA",
-        "B": "ATRANCAS CON EL BASTÓN"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep17_b": {
-      "siguiente": {
-        "A": "auto_ep18",
-        "B": "auto_ep18"
-      },
-      "sello": {
-        "A": "SALTAS TRAS DANI",
-        "B": "DEJAS QUE CIERRE"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep18_a": {
-      "siguiente": {
-        "A": "auto_ep19_a",
-        "B": "auto_ep19_b"
-      },
-      "sello": {
-        "A": "LE DEJAS BEBER",
-        "B": "LE CORTAS EL PASO"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep18_b": {
-      "siguiente": {
-        "A": "auto_ep19",
-        "B": "auto_ep19"
-      },
-      "sello": {
-        "A": "ENCIERRAS A DANI",
-        "B": "TE ENCIERRAS TÚ"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep19_a": {
-      "siguiente": {
-        "A": "auto_ep20_a",
-        "B": "auto_ep20_b"
-      },
-      "sello": {
-        "A": "CREES AL DE LA LITERA",
-        "B": "CREES AL QUE BEBIÓ"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep19_b": {
-      "siguiente": {
-        "A": "auto_ep20",
-        "B": "auto_ep20"
-      },
-      "sello": {
-        "A": "AGUA PARA DANI",
-        "B": "AGUA PARA RAMIRO"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep20_a": {
-      "siguiente": {
-        "A": "auto_ep21_a",
-        "B": "auto_ep21_b"
-      },
-      "sello": {
-        "A": "RÁPIDO, MATA AL FALSO",
-        "B": "ABRE A DANI"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep20_b": {
-      "siguiente": {
-        "A": "auto_ep21",
-        "B": "auto_ep21"
-      },
-      "sello": {
-        "A": "AGUA PARA DANI",
-        "B": "AGUA PARA RAMIRO"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep21_a": {
-      "siguiente": {
-        "A": "auto_ep22_a",
-        "B": "auto_ep22_b"
-      },
-      "sello": {
-        "A": "SUBES A ABRIR",
-        "B": "BAJAS A LA COTA −40"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep21_b": {
-      "siguiente": {
-        "A": "auto_ep22",
-        "B": "auto_ep22"
-      },
-      "sello": {
-        "A": "SELLAS CON LOS DOS",
-        "B": "SALES TÚ"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep22_a": {
-      "siguiente": {
-        "A": "auto_ep23",
-        "B": "auto_ep23"
-      },
-      "sello": {
-        "A": "BAJAS CON DANI",
-        "B": "ENCIERRAS A DANI"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    },
-    "auto_ep22_b": {
-      "siguiente": {
-        "A": "auto_ep23",
-        "B": "auto_ep23"
-      },
-      "sello": {
-        "A": "SUELTAS SU MANO",
-        "B": "FRENAS LA TAPA"
-      },
-      "defecto": "A",
-      "escrito_por": "claude"
-    }
+ "_ayuda": "Árbol de episodios que sigue el piloto. 'siguiente' dice qué guion toca según gane A o B; 'sello' es lo que se estampa en el siguiente episodio con el % real; 'camino' elige la apertura de la parte 3; 'defecto' se usa si casi nadie vota. Si 'siguiente' apunta a un guion que no existe, el piloto se para y avisa.",
+ "inicio": "ms01_p1",
+ "episodios": {
+  "ms01_p1": {
+   "siguiente": {
+    "A": "ms01_p2a",
+    "B": "ms01_p2b"
+   },
+   "sello": {
+    "A": "ABRISTEIS",
+    "B": "CERRASTEIS"
+   },
+   "defecto": "A"
+  },
+  "ms01_p2a": {
+   "siguiente": {
+    "A": "ms01_p3",
+    "B": "ms01_p3"
+   },
+   "camino": {
+    "A": "2A-A",
+    "B": "2A-B"
+   },
+   "sello": {
+    "A": "LO ECHASTEIS",
+    "B": "LO ENCERRASTEIS"
+   },
+   "defecto": "B"
+  },
+  "ms01_p2b": {
+   "siguiente": {
+    "A": "ms01_p3",
+    "B": "ms01_p3"
+   },
+   "camino": {
+    "A": "2B-A",
+    "B": "2B-B"
+   },
+   "sello": {
+    "A": "TAPASTEIS LA REJILLA",
+    "B": "BAJASTEIS AL TÚNEL"
+   },
+   "defecto": "B"
+  },
+  "ms01_p3": {
+   "siguiente": {
+    "A": "ms02a_p1",
+    "B": "ms02b_p1"
+   },
+   "sello": {
+    "A": "BAJÁIS CON RAMIRO",
+    "B": "HUÍS"
+   },
+   "defecto": "A"
+  },
+  "ms02a_p1": {
+   "siguiente": {
+    "A": "ms02_p2",
+    "B": "ms02_p2"
+   },
+   "camino": {
+    "A": "4A-A",
+    "B": "4A-B"
+   },
+   "sello": {
+    "A": "SEGUISTEIS BAJANDO",
+    "B": "VOLVISTEIS A POR NEREA"
+   },
+   "defecto": "A"
+  },
+  "ms02b_p1": {
+   "siguiente": {
+    "A": "ms02_p2",
+    "B": "ms02_p2"
+   },
+   "camino": {
+    "A": "4B-A",
+    "B": "4B-B"
+   },
+   "sello": {
+    "A": "CORRISTEIS A LA IGLESIA",
+    "B": "OS ESCONDISTEIS"
+   },
+   "defecto": "A"
+  },
+  "ms02_p2": {
+   "siguiente": {
+    "A": "ms02_p3",
+    "B": "ms02_p3"
+   },
+   "camino": {
+    "A": "A",
+    "B": "B"
+   },
+   "sello": {
+    "A": "OS SENTASTEIS",
+    "B": "ROMPISTEIS LA LUZ"
+   },
+   "defecto": "B"
+  },
+  "ms02_p3": {
+   "siguiente": {
+    "A": "ms03_p1",
+    "B": "ms03_p1"
+   },
+   "camino": {
+    "A": "A",
+    "B": "B"
+   },
+   "sello": {
+    "A": "CONTESTASTEIS",
+    "B": "SUBISTEIS"
+   },
+   "defecto": "A"
+  },
+  "ms03_p1": {
+   "siguiente": {
+    "A": "ms03_p2",
+    "B": "ms03_p2"
+   },
+   "camino": {
+    "A": "A",
+    "B": "B"
+   },
+   "sello": {
+    "A": "ENTRASTEIS",
+    "B": "BAJASTEIS AL POZO"
+   },
+   "defecto": "A"
+  },
+  "ms03_p2": {
+   "siguiente": {
+    "A": "ms03_p3",
+    "B": "ms03_p3"
+   },
+   "camino": {
+    "A": "A",
+    "B": "B"
+   },
+   "sello": {
+    "A": "LE DISTEIS LA MANO",
+    "B": "DIJISTEIS SU NOMBRE"
+   },
+   "defecto": "B"
+  },
+  "ms03_p3": {
+   "siguiente": {
+    "A": "auto_ep10_a",
+    "B": "auto_ep10_b"
+   },
+   "sello": {
+    "A": "CERRASTEIS LA TAPA",
+    "B": "OS QUEDASTEIS"
+   },
+   "defecto": "B"
+  },
+  "especial_ep04": {
+   "siguiente": {
+    "A": "ms02a_p1",
+    "B": "ms02b_p1"
+   },
+   "sello": {
+    "A": "BAJÁIS CON RAMIRO",
+    "B": "HUÍS"
+   },
+   "defecto": "A",
+   "escrito_por": "especial"
+  },
+  "auto_ep10_a": {
+   "siguiente": {
+    "A": "auto_ep11",
+    "B": "auto_ep11"
+   },
+   "sello": {
+    "A": "BAJÓ RAMIRO",
+    "B": "BAJÓ DANI"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep10_b": {
+   "siguiente": {
+    "A": "auto_ep11_a",
+    "B": "auto_ep11_b"
+   },
+   "sello": {
+    "A": "ENTREGASTEIS A LUCÍA",
+    "B": "OS ENTREGASTEIS"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep11_a": {
+   "siguiente": {
+    "A": "auto_ep12_a",
+    "B": "auto_ep12_b"
+   },
+   "sello": {
+    "A": "BAJASTEIS POR LUCÍA",
+    "B": "LA DEJASTEIS ABAJO"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep11_b": {
+   "siguiente": {
+    "A": "auto_ep12",
+    "B": "auto_ep12"
+   },
+   "sello": {
+    "A": "SUBISTEIS A DELATAR",
+    "B": "OS QUEDASTEIS ABAJO"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep12_a": {
+   "siguiente": {
+    "A": "auto_ep13_a",
+    "B": "auto_ep13_b"
+   },
+   "sello": {
+    "A": "SACASTEIS A LA ESCONDIDA",
+    "B": "ABRAZASTEIS A LA FALSA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep12_b": {
+   "siguiente": {
+    "A": "auto_ep13",
+    "B": "auto_ep13"
+   },
+   "sello": {
+    "A": "ABRISTEIS LA TRAMPILLA",
+    "B": "AGUANTASTEIS LA PALANCA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep13_a": {
+   "siguiente": {
+    "A": "auto_ep14_a",
+    "B": "auto_ep14_b"
+   },
+   "sello": {
+    "A": "CIERRAS LA TRAMPILLA",
+    "B": "ABRES A DANI"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep13_b": {
+   "siguiente": {
+    "A": "auto_ep14",
+    "B": "auto_ep14"
+   },
+   "sello": {
+    "A": "LA GOLPEAS CON EL BASTÓN",
+    "B": "CORRES A POR LUCÍA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep14_a": {
+   "siguiente": {
+    "A": "auto_ep15_a",
+    "B": "auto_ep15_b"
+   },
+   "sello": {
+    "A": "ABRÍS UN PALMO",
+    "B": "ESPERÁIS AL AMANECER"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep14_b": {
+   "siguiente": {
+    "A": "auto_ep15",
+    "B": "auto_ep15"
+   },
+   "sello": {
+    "A": "LE QUEMASTEIS LA HERIDA",
+    "B": "CORTASTEIS LA PULSERA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep15_a": {
+   "siguiente": {
+    "A": "auto_ep16_a",
+    "B": "auto_ep16_b"
+   },
+   "sello": {
+    "A": "CIERRAS SOBRE SUS DEDOS",
+    "B": "TIRAS Y LO METES"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep15_b": {
+   "siguiente": {
+    "A": "auto_ep16",
+    "B": "auto_ep16"
+   },
+   "sello": {
+    "A": "ATACAS AL DE DENTRO",
+    "B": "ABRES AL DE FUERA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep16_a": {
+   "siguiente": {
+    "A": "auto_ep17_a",
+    "B": "auto_ep17_b"
+   },
+   "sello": {
+    "A": "ENTREGAS A RAMIRO",
+    "B": "ENTREGAS A DANI"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep16_b": {
+   "siguiente": {
+    "A": "auto_ep17",
+    "B": "auto_ep17"
+   },
+   "sello": {
+    "A": "ECHAS AL QUE PARPADEA",
+    "B": "ECHAS AL QUE LLORA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep17_a": {
+   "siguiente": {
+    "A": "auto_ep18_a",
+    "B": "auto_ep18_b"
+   },
+   "sello": {
+    "A": "ABRES LA TRAMPILLA",
+    "B": "ATRANCAS CON EL BASTÓN"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep17_b": {
+   "siguiente": {
+    "A": "auto_ep18",
+    "B": "auto_ep18"
+   },
+   "sello": {
+    "A": "SALTAS TRAS DANI",
+    "B": "DEJAS QUE CIERRE"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep18_a": {
+   "siguiente": {
+    "A": "auto_ep19_a",
+    "B": "auto_ep19_b"
+   },
+   "sello": {
+    "A": "LE DEJAS BEBER",
+    "B": "LE CORTAS EL PASO"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep18_b": {
+   "siguiente": {
+    "A": "auto_ep19",
+    "B": "auto_ep19"
+   },
+   "sello": {
+    "A": "ENCIERRAS A DANI",
+    "B": "TE ENCIERRAS TÚ"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep19_a": {
+   "siguiente": {
+    "A": "auto_ep20_a",
+    "B": "auto_ep20_b"
+   },
+   "sello": {
+    "A": "CREES AL DE LA LITERA",
+    "B": "CREES AL QUE BEBIÓ"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep19_b": {
+   "siguiente": {
+    "A": "auto_ep20",
+    "B": "auto_ep20"
+   },
+   "sello": {
+    "A": "AGUA PARA DANI",
+    "B": "AGUA PARA RAMIRO"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep20_a": {
+   "siguiente": {
+    "A": "auto_ep21_a",
+    "B": "auto_ep21_b"
+   },
+   "sello": {
+    "A": "RÁPIDO, MATA AL FALSO",
+    "B": "ABRE A DANI"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep20_b": {
+   "siguiente": {
+    "A": "auto_ep21",
+    "B": "auto_ep21"
+   },
+   "sello": {
+    "A": "AGUA PARA DANI",
+    "B": "AGUA PARA RAMIRO"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep21_a": {
+   "siguiente": {
+    "A": "auto_ep22_a",
+    "B": "auto_ep22_b"
+   },
+   "sello": {
+    "A": "SUBES A ABRIR",
+    "B": "BAJAS A LA COTA −40"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep21_b": {
+   "siguiente": {
+    "A": "auto_ep22",
+    "B": "auto_ep22"
+   },
+   "sello": {
+    "A": "SELLAS CON LOS DOS",
+    "B": "SALES TÚ"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep22_a": {
+   "siguiente": {
+    "A": "auto_ep23_a",
+    "B": "auto_ep23_b"
+   },
+   "sello": {
+    "A": "BAJAS CON DANI",
+    "B": "ENCIERRAS A DANI"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep22_b": {
+   "siguiente": {
+    "A": "auto_ep23",
+    "B": "auto_ep23"
+   },
+   "sello": {
+    "A": "SUELTAS SU MANO",
+    "B": "FRENAS LA TAPA"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep23_a": {
+   "siguiente": {
+    "A": "auto_ep24",
+    "B": "auto_ep24"
+   },
+   "sello": {
+    "A": "ARRASTRAS A DANI",
+    "B": "TE SIENTAS CON MAMÁ"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
+  },
+  "auto_ep23_b": {
+   "siguiente": {
+    "A": "auto_ep24",
+    "B": "auto_ep24"
+   },
+   "sello": {
+    "A": "ABRES A DANI",
+    "B": "CONTESTAS A MAMÁ"
+   },
+   "defecto": "A",
+   "escrito_por": "claude"
   }
+ }
 }
