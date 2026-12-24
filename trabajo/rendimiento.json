@@ -756,5 +756,43 @@
     "escenas_nuevas": 0,
     "horas": 25,
     "provisional": false
+  },
+  "21": {
+    "ep": 21,
+    "guion": "auto_ep21_a",
+    "fecha": "2026-12-23T02:05",
+    "duracion": 64.9,
+    "cta": "bunker",
+    "vistas": 109,
+    "me_gusta": 2,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 2.75,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 109,
+        "me_gusta": 2,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Golpeas a Dani… y se deshace en agua negra",
+    "primera_frase": "Golpeas a Dani con el bastón. No grita. Se deshace en agua negra.",
+    "pregunta": "A: Subes a abrirle a tu hermano / B: Bajas a la cota −40",
+    "palabras": 166,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "linea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 26,
+    "provisional": false
   }
 }

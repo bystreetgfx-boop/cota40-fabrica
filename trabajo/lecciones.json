@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Arrancar el episodio mostrando la consecuencia física inmediata de la votación anterior (como en el EP 3 con el candado mordido), en lugar de diálogos extensos.",
-    "Plantear ganchos de premisa o revelación del entorno (ej. 'El refugio no se construyó para una guerra') en vez de acciones aisladas o abstractas.",
-    "Formular dilemas A/B de oposición drástica (huir vs. bajar) y de carga moral clara (lealtad familiar), que es lo que mueve a comentar al espectador.",
-    "Reducir el reparto activo a un máximo de 2 o 3 personajes por Short para no saturar la narrativa en solo 150 palabras.",
-    "Mantener la estructura ágil de 9 a 10 escenas máximo para dar aire al ritmo visual antes de la llamada a la acción final."
+    "Los dilemas morales directos sobre salvar o abandonar a la familia (como en el EP 3) generan hasta un 6% más de votos que la paranoia abstracta de clones.",
+    "La primera frase debe arrancar mostrando una consecuencia física e inquietante ya ocurrida (ej. el candado mordido del EP 3) en lugar de una acción en proceso.",
+    "El exceso de palabras (más de 150 palabras y 11 escenas) ahoga el ritmo del Short y correlaciona directamente con la caída a 0 votos.",
+    "Reducir el reparto activo a 2 personajes por episodio aumenta la claridad del conflicto dramático y la empatía del espectador.",
+    "Las llamadas a la acción con la etiqueta repetitiva 'bunker' se han vuelto invisibles para la audiencia y han provocado 0 votos en 12 episodios."
   ],
   "evitar": [
-    "Opciones A/B ambiguas o basadas en matices confusos de la misma escena (ej. 'creer al de la litera vs. al que bebió' o 'cerrar sobre sus dedos vs. tirar y meter').",
-    "Saturar el capítulo con 4 personajes a la vez en 60 segundos sin desarrollo individual.",
-    "Utilizar llamadas a la acción genéricas o desalineadas en el cierre del Short."
+    "Repetir la muletilla 'bunker' como llamada a votar al final del vídeo.",
+    "Crear opciones A/B confusas basadas en doppelgängers o líos de identidades simultáneas ('el que bebió' vs 'el de la litera').",
+    "Superar las 130 palabras por episodio para no recortar el tiempo en pantalla de la pregunta final."
   ],
   "probar": [
-    "Un dilema de tiempo límite visual e inminente (ej. 'Sacrificar la máscara de oxígeno de Ramiro o romper el sello de la puerta').",
-    "Fijar en pantalla un texto de CTA enfocado en el debate ético del espectador (ej. '¿Aceptarías la ayuda de un impostor si tiene la voz de tu hermano?').",
-    "Introducir un objeto/pista físico revelador en la escena 7 que cambie drásticamente el valor de la decisión A/B en los últimos 10 segundos."
+    "Plantear un dilema visceral e irreversible con cuenta atrás implícita en la pregunta A/B ('Le cortas el brazo atrapado' vs 'Te quedas a morir con él').",
+    "Iniciar el episodio con un misterio de entorno físico inmediato ('El aire del refugio se vuelve rojo y la puerta se cierra por fuera').",
+    "Personalizar la llamada a la acción cuestionando la moral del espectador en el comentario fijado ('¿Priorizas la supervivencia o la lealtad?')."
   ],
-  "fecha": "2026-12-23T04:49",
-  "episodios_analizados": 20,
+  "fecha": "2026-12-24T03:35",
+  "episodios_analizados": 21,
   "nuevas_fotos": 1,
   "mejores": [
     {
