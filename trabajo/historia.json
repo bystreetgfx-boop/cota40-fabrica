@@ -227,6 +227,17 @@
     "opciones": {
       "A": "Subes a abrirle a tu hermano",
       "B": "Bajas a la cota −40"
+    },
+    "eligieron": "A (Subes a abrirle a tu hermano) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 22,
+    "guion": "auto_ep22_a",
+    "resumen": "",
+    "narracion": "Giras el volante. Fuera, los golpes paran. «Hermano, soy yo. Mira mi vaho. Llevo horas llamando.» El contador calla. Es Dani de verdad. Lo abrazas. Está helado. «Cierra ya, muchacho. Faltan dos minutos para el sello.» Dani cojea. Trae las botas llenas de barro del pozo. «Salí de la fiesta y me llamó una voz de mujer. Desde abajo.» Dani abre el puño. Un hilo verde. Idéntico a tu pulsera. Lo encontró en el pozo. El ventilador se detiene. Por primera vez. Y de la trampilla sube olor a café. «Es tu madre, muchacho. Murió hace diez años. No contestes.» «Norma cuatro. Lo que entra después del minuto treinta y nueve no se queda.» «Es mamá, hermano. Me llama.» Va hacia la trampilla. Y el volante gira solo.",
+    "opciones": {
+      "A": "Bajas con Dani",
+      "B": "Encierras a Dani arriba"
     }
   }
 ]

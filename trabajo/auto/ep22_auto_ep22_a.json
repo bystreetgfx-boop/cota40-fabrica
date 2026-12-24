@@ -1,0 +1,424 @@
+{
+  "_ayuda": "Guion escrito por Claude por adelantado.",
+  "serie": "COTA −40",
+  "miniserie": "EL PUEBLO",
+  "parte": 1,
+  "duracion_max": 60,
+  "velocidad_voz": 1.0,
+  "gancho": "Abres a Dani… y huele a café de mamá",
+  "titulo": "COTA -40 · EP 22 · Abres a Dani… y huele a café de mamá",
+  "votos": {
+    "A": [
+      "bajas",
+      "dani"
+    ],
+    "B": [
+      "encierras",
+      "dani",
+      "arriba"
+    ]
+  },
+  "publicacion": {
+    "texto": "Abres a Dani… y huele a café de mamá ☢️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Bajas con Dani  ·  B = Encierras a Dani arriba\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ ¿Bajas con Dani o encierras a Dani arriba? Comenta A o B 👇\nA = Bajas con Dani  ·  B = Encierras a Dani arriba\n👇 Responde aquí con A o B. Lo más votado decide el EP 23."
+  },
+  "portada": {
+    "plano": "f1",
+    "texto": "¿QUIÉN LLAMA?"
+  },
+  "planos": [
+    {
+      "id": "f1",
+      "imagen": "mano_volante",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f1",
+          "tipo": "narrador",
+          "texto": "Giras el volante. Fuera, los golpes *paran*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "imagen": "puerta_abierta",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f2",
+          "tipo": "dani",
+          "texto": "«Hermano, soy yo. Mira mi *vaho*. Llevo horas llamando.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f3",
+      "imagen": "geiger",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f3",
+          "tipo": "narrador",
+          "texto": "El contador calla. Es Dani de verdad. Lo abrazas. Está *helado*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f4",
+      "imagen": "pasillo",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f4",
+          "tipo": "ramiro",
+          "texto": "«Cierra ya, muchacho. Faltan dos minutos para el *sello*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f5",
+      "imagen": "puerta_pies",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f5",
+          "tipo": "narrador",
+          "texto": "Dani cojea. Trae las botas llenas de barro del *pozo*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f6",
+      "imagen": "telefono",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f6",
+          "tipo": "dani",
+          "texto": "«Salí de la fiesta y me llamó una voz de mujer. Desde *abajo*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f7",
+      "imagen": "palanca",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f7",
+          "tipo": "narrador",
+          "texto": "Dani abre el puño. Un hilo *verde*. Idéntico a tu pulsera. Lo encontró en el pozo."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f8",
+      "imagen": "sala_filtros",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f8",
+          "tipo": "narrador",
+          "texto": "El ventilador se detiene. Por primera vez. Y de la trampilla sube olor a *café*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f9",
+      "imagen": "rejilla",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f9",
+          "tipo": "ramiro",
+          "texto": "«Es tu madre, muchacho. Murió hace diez años. No *contestes*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f10",
+      "imagen": "telefono_colgando",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f10",
+          "tipo": "cinta",
+          "texto": "«Norma cuatro. Lo que entra después del minuto treinta y nueve no se *queda*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f11",
+      "imagen": "tunel",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f11",
+          "tipo": "dani",
+          "texto": "«Es mamá, hermano. Me llama.» Va hacia la trampilla. Y el volante gira *solo*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Bajas con Dani",
+        "B": "Encierras a Dani arriba",
+        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
+        "mini_a": [
+          "dibujo_trampilla",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "espalda_puerta",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Bajas con Dani o lo encierras arriba? *Comenta A o B.* Vota antes de que suene la alarma."
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 22",
+  "cta": "bunker"
+}

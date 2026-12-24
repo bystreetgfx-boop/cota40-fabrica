@@ -381,5 +381,21 @@
       "cota",
       "cuarenta"
     ]
+  },
+  {
+    "nombre": "EP 22",
+    "videos": [
+      "COTA -40 · EP 22 ·",
+      "c40-ep22"
+    ],
+    "A": [
+      "bajas",
+      "dani"
+    ],
+    "B": [
+      "encierras",
+      "dani",
+      "arriba"
+    ]
   }
 ]
