@@ -1,0 +1,424 @@
+{
+  "_ayuda": "Guion escrito por Claude por adelantado.",
+  "serie": "COTA −40",
+  "miniserie": "EL PUEBLO",
+  "parte": 1,
+  "duracion_max": 60,
+  "velocidad_voz": 1.0,
+  "gancho": "Bajas con Dani… y el café aún humea",
+  "titulo": "COTA -40 · EP 23 · Bajas con Dani… y el café aún humea",
+  "votos": {
+    "A": [
+      "arrastras",
+      "dani",
+      "arriba"
+    ],
+    "B": [
+      "sientas",
+      "mama"
+    ]
+  },
+  "publicacion": {
+    "texto": "Bajas con Dani… y el café aún humea ☢️\n☢️ Si nadie vota, el búnker elige por vosotros (y siempre elige lo peor). Comenta A o B 👇\nA = Arrastras a Dani arriba  ·  B = Te sientas con mamá\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+    "comentario_fijado": "🗳️ ¿Arrastras a Dani arriba o te sientas con mamá? Comenta A o B 👇\nA = Arrastras a Dani arriba  ·  B = Te sientas con mamá\n👇 Responde aquí con A o B. Lo más votado decide el EP 24."
+  },
+  "portada": {
+    "plano": "f1",
+    "texto": "¿QUÉ HUELE?"
+  },
+  "planos": [
+    {
+      "id": "f1",
+      "imagen": "tunel",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f1",
+          "tipo": "narrador",
+          "texto": "Bajas con Dani. La escalera está *caliente*. Como una mano."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2,
+      "sonidos": [
+        {
+          "s": "golpe_metal",
+          "en": 0.0,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "imagen": "sala_filtros",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f2",
+          "tipo": "dani",
+          "texto": "«Hermano, ¿lo hueles? Es el *café* de mamá. Con canela.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f3",
+      "imagen": "pasillo",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f3",
+          "tipo": "narrador",
+          "texto": "Abajo no hay roca. Hay una *cocina*. Con luz de bombilla."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f4",
+      "imagen": "movil_mesilla",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f4",
+          "tipo": "narrador",
+          "texto": "Sobre la mesa, dos tazas humean. En una, tu *nombre*. En la otra, el de Dani."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f5",
+      "imagen": "radiocasete",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f5",
+          "tipo": "cinta",
+          "texto": "«Norma cuatro. Lo que entra después del minuto treinta y nueve no se *queda*.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f6",
+      "imagen": "dani_litera",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f6",
+          "tipo": "dani",
+          "texto": "«Mamá me ha guardado la *silla*. Como cuando éramos pequeños.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f7",
+      "imagen": "geiger_loco",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f7",
+          "tipo": "narrador",
+          "texto": "El contador se vuelve loco. No por Dani. Por *ti*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f8",
+      "imagen": "telefono",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f8",
+          "tipo": "dani",
+          "texto": "«Hijos míos. Solo puede subir *uno*. El otro se queda conmigo.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f9",
+      "imagen": "rejilla",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f9",
+          "tipo": "ramiro",
+          "texto": "«Nunca ha dicho una *mentira*, muchacho. Nunca. Eso es lo peor.»"
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f10",
+      "imagen": "palanca",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f10",
+          "tipo": "narrador",
+          "texto": "Dani te agarra la muñeca. Su hilo verde se enrolla en tu *pulsera*. Y tira."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "f11",
+      "imagen": "puerta_abierta",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "f11",
+          "tipo": "narrador",
+          "texto": "Dani sonríe. Y detrás de ti, la escalera sigue *caliente*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 0.2
+    },
+    {
+      "id": "99",
+      "imagen": "tarjetas",
+      "tarjetas": {
+        "A": "Arrastras a Dani arriba",
+        "B": "Te sientas con mamá",
+        "pie": "COMENTA A O B · SI NO, DECIDE EL BÚNKER",
+        "mini_a": [
+          "palanca",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ],
+        "mini_b": [
+          "dibujo_trampilla",
+          [
+            140,
+            700,
+            940,
+            1400
+          ]
+        ]
+      },
+      "camara": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "centro": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "voces": [
+        {
+          "id": "q99",
+          "tipo": "narrador",
+          "texto": "¿Arrastras a Dani arriba o te sientas con mamá? *Comenta A o B.* Decide ya."
+        },
+        {
+          "id": "cta",
+          "tipo": "narrador",
+          "texto": "Si nadie vota, el búnker elige por vosotros. Y siempre elige lo *peor*."
+        }
+      ],
+      "voz_en": 0.1,
+      "pausa": 1.2,
+      "sin_subtitulos": true,
+      "sonidos": [
+        {
+          "s": "clic",
+          "en": 0.05,
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "insignia": "EP 23",
+  "cta": "bunker"
+}

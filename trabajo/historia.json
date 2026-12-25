@@ -238,6 +238,17 @@
     "opciones": {
       "A": "Bajas con Dani",
       "B": "Encierras a Dani arriba"
+    },
+    "eligieron": "A (Bajas con Dani) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 23,
+    "guion": "auto_ep23_a",
+    "resumen": "",
+    "narracion": "Bajas con Dani. La escalera está caliente. Como una mano. «Hermano, ¿lo hueles? Es el café de mamá. Con canela.» Abajo no hay roca. Hay una cocina. Con luz de bombilla. Sobre la mesa, dos tazas humean. En una, tu nombre. En la otra, el de Dani. «Norma cuatro. Lo que entra después del minuto treinta y nueve no se queda.» «Mamá me ha guardado la silla. Como cuando éramos pequeños.» El contador se vuelve loco. No por Dani. Por ti. «Hijos míos. Solo puede subir uno. El otro se queda conmigo.» «Nunca ha dicho una mentira, muchacho. Nunca. Eso es lo peor.» Dani te agarra la muñeca. Su hilo verde se enrolla en tu pulsera. Y tira. Dani sonríe. Y detrás de ti, la escalera sigue caliente.",
+    "opciones": {
+      "A": "Arrastras a Dani arriba",
+      "B": "Te sientas con mamá"
     }
   }
 ]
