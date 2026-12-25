@@ -232,7 +232,7 @@
       "hora": 3,
       "duracion": 63.8,
       "guion": "auto_ep20_a",
-      "vistas": 108,
+      "vistas": 109,
       "comentarios": 1,
       "retencion": 70.2,
       "votos": {
@@ -259,12 +259,24 @@
       "vistas": 107,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "23": {
+      "hora": 2,
+      "duracion": 63.6,
+      "guion": "auto_ep23_a",
+      "vistas": 1,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 35.8
+    "retencion_media": 47.7
   }
 }

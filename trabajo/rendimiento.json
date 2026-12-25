@@ -794,5 +794,42 @@
     "escenas_nuevas": 0,
     "horas": 26,
     "provisional": false
+  },
+  "22": {
+    "ep": 22,
+    "guion": "auto_ep22_a",
+    "fecha": "2026-12-24T02:12",
+    "duracion": 63.7,
+    "cta": "bunker",
+    "vistas": 107,
+    "me_gusta": 2,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 2.8,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 107,
+        "me_gusta": 2,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Abres a Dani… y huele a café de mamá",
+    "primera_frase": "Giras el volante. Fuera, los golpes paran.",
+    "pregunta": "A: Bajas con Dani / B: Encierras a Dani arriba",
+    "palabras": 159,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 25,
+    "provisional": false
   }
 }
