@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Los ganchos de revelación sobre el peligro (como en el EP3 con la verdadera función del refugio) convierten hasta 6 veces más interacción que los ruidos o trampillas ambiguas.",
-    "Las decisiones éticas directas de lealtad familiar frente a supervivencia (abrir a Dani o huir) activan el debate en comentarios, mientras que elegir entre acciones complejas deja 0 votos.",
-    "Los guiones de menos de 130 palabras y 9 escenas (EP1 y EP3) disparan el porcentaje de me gusta y comentarios al mantener una tensión sin rodeos.",
-    "La primera frase debe mostrar la consecuencia directa e inmediata de la votación anterior (como el candado mordido en EP3) para validar la participación de la audiencia.",
-    "El exceso de plantillas repetitivas en los comentarios fijados agota al espectador; la llamada a votar debe ser orgánica y ligada a la urgencia de la escena."
+    "Los únicos episodios que generaron votos reales (EP 1, EP 2, EP 3) tenían dilemas morales directos sobre la familia ('abrir o dejar morir a tu hermano'), como confirmó el comentario espontáneo 'familia es familia'.",
+    "El gancho inicial debe plantear una anomalía física o revelación de alto impacto en menos de diez palabras ('El refugio no se construyó para una guerra' o 'Alerta nuclear a las 3:12') en lugar de acciones intermedias confusas.",
+    "El exceso de personajes simultáneos (hasta 4 en escena) y reglas sobrenaturales abstractas (doppelgängers, copias en la litera, café) desorientaron a la audiencia y desplomaron los votos a cero a partir del EP 5.",
+    "El guion funciona con mejor ritmo cuando no supera las 130-140 palabras y 9 escenas, permitiendo pausas dramáticas en 60 segundos en vez de correr con 170 palabras.",
+    "Las opciones de votación deben ser excluyentes, viscerales y de supervivencia básica (huir vs. entrar), no decisiones de micro-gestión logística (abrir un palmo, atrancar con bastón)."
   ],
   "evitar": [
-    "Abusar de la fórmula del doppelgänger/clon de Dani y la trampilla, que ha saturado la trama desde el EP13 provocando 0 votos consecutivos.",
-    "Superar las 160 palabras por episodio, lo que ralentiza el ritmo vertical de 1 minuto y destruye la tasa de me gusta/comentarios.",
-    "Publicar comentarios fijados sobrecargados de emojis y texto explicativo que distancian al espectador de la inmersión del terror."
+    "Saturar el minuto con más de 2 personajes activos y tramas confusas de doppelgängers que obligan a sobreexplicar.",
+    "Llamadas a la acción rotas o recortadas ('bunker', 'tu', 'None') que no dicen explícitamente en audio y texto final 'Comenta A o B'.",
+    "Guiones largos de más de 155 palabras que comen el tiempo de lectura de las opciones en pantalla al final del Short."
   ],
   "probar": [
-    "Volver al formato hiperconcentrado de 125 palabras con un dilema moral irreversible entre dos personajes clave.",
-    "Iniciar el episodio 23 mostrando visualmente la consecuencia cruda de la opción elegida en los primeros 3 segundos.",
-    "Usar una pregunta final A/B de máximo 5 palabras que enfrente la culpa personal versus la salvación individual."
+    "Dedicar los últimos 5 segundos en pantalla con pantalla partida visual gigante 'A' vs 'B' con cuenta atrás sonora para forzar el voto antes del loop.",
+    "Plantear un dilema de sacrificio familiar extremo donde salvar a uno condene explícitamente al otro, conectando con el único motor que generó debate.",
+    "Fijar como primer comentario una pregunta polarizante con emojis directos ('¿Salvas a tu hermano aunque no tenga sombra? Responde A o B') para reducir la fricción de comentar."
   ],
-  "fecha": "2026-12-25T03:19",
-  "episodios_analizados": 22,
+  "fecha": "2026-12-26T03:14",
+  "episodios_analizados": 23,
   "nuevas_fotos": 1,
   "mejores": [
     {

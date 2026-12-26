@@ -831,5 +831,42 @@
     "escenas_nuevas": 0,
     "horas": 25,
     "provisional": false
+  },
+  "23": {
+    "ep": 23,
+    "guion": "auto_ep23_a",
+    "fecha": "2026-12-25T02:10",
+    "duracion": 63.6,
+    "cta": "bunker",
+    "vistas": 182,
+    "me_gusta": 1,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 1.1,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 182,
+        "me_gusta": 1,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Bajas con Dani… y el café aún humea",
+    "primera_frase": "Bajas con Dani. La escalera está caliente. Como una mano.",
+    "pregunta": "A: Arrastras a Dani arriba / B: Te sientas con mamá",
+    "palabras": 156,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 25,
+    "provisional": false
   }
 }
