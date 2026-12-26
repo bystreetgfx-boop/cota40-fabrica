@@ -160,7 +160,7 @@
       "hora": 0,
       "duracion": 64.8,
       "guion": "auto_ep14_a",
-      "vistas": 121,
+      "vistas": 122,
       "comentarios": 1,
       "retencion": 61.0,
       "votos": {
@@ -196,7 +196,7 @@
       "hora": 1,
       "duracion": 63.6,
       "guion": "auto_ep17_a",
-      "vistas": 36,
+      "vistas": 37,
       "comentarios": 1,
       "retencion": 1209.7,
       "votos": {
@@ -208,7 +208,7 @@
       "hora": 0,
       "duracion": 64.0,
       "guion": "auto_ep18_a",
-      "vistas": 1,
+      "vistas": 2,
       "comentarios": 1,
       "retencion": 0.0,
       "votos": {
@@ -232,9 +232,9 @@
       "hora": 3,
       "duracion": 63.8,
       "guion": "auto_ep20_a",
-      "vistas": 109,
+      "vistas": 110,
       "comentarios": 1,
-      "retencion": 70.2,
+      "retencion": 100.4,
       "votos": {
         "A": 0,
         "B": 0
@@ -246,7 +246,7 @@
       "guion": "auto_ep21_a",
       "vistas": 109,
       "comentarios": 1,
-      "retencion": 15.0,
+      "retencion": 178.7,
       "votos": {
         "A": 0,
         "B": 0
@@ -258,7 +258,7 @@
       "guion": "auto_ep22_a",
       "vistas": 107,
       "comentarios": 1,
-      "retencion": null,
+      "retencion": 40.2,
       "votos": {
         "A": 0,
         "B": 0
@@ -268,7 +268,7 @@
       "hora": 2,
       "duracion": 63.6,
       "guion": "auto_ep23_a",
-      "vistas": 24,
+      "vistas": 182,
       "comentarios": 1,
       "retencion": null,
       "votos": null
@@ -277,6 +277,6 @@
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 47.7
+    "retencion_media": 94.3
   }
 }

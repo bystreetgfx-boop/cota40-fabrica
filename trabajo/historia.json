@@ -249,6 +249,17 @@
     "opciones": {
       "A": "Arrastras a Dani arriba",
       "B": "Te sientas con mamá"
+    },
+    "eligieron": "A (Arrastras a Dani arriba) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 24,
+    "guion": "auto_ep24_a",
+    "resumen": "",
+    "narracion": "Arrastras a Dani escalera arriba. Sus botas dejan ceniza en cada peldaño. «Suéltame, hermano. Mamá solo quiere abrazarme.» Abajo, la nana suena más fuerte. Cada peldaño que subes, ella sube uno. «Muchacho, mira su hilo verde. No cuelga de la pulsera. Cuelga de abajo.» El contador enloquece. Dani no es el peligro. Es la cuerda. «Norma uno. La puerta se sella a los cuarenta minutos. Lo de dentro no sale.» «Ya casi llegamos. Pero pesa, hermano. Algo se ha agarrado a mí.» Recuerdas la libreta de Ramiro. En 1986 no taparon un refugio. Taparon un pozo. «Lo de abajo no sube solo. Necesita que alguien tire.» El hilo se tensa entre tus manos. Alguien tira desde la cota menos cuarenta. Y sonríe. Y la escalera vuelve a estar caliente.",
+    "opciones": {
+      "A": "Cortas el hilo de Dani",
+      "B": "Sigues tirando de Dani"
     }
   }
 ]
