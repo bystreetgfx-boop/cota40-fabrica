@@ -505,8 +505,8 @@
     },
     "auto_ep24_a": {
       "siguiente": {
-        "A": "auto_ep25",
-        "B": "auto_ep25"
+        "A": "auto_ep25_a",
+        "B": "auto_ep25_b"
       },
       "sello": {
         "A": "CORTAS EL HILO DE DANI",
@@ -523,6 +523,30 @@
       "sello": {
         "A": "TE QUEDAS EN SU LUGAR",
         "B": "HUYES CON DANI"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep25_a": {
+      "siguiente": {
+        "A": "auto_ep26",
+        "B": "auto_ep26"
+      },
+      "sello": {
+        "A": "SELLAS CON DANI FUERA",
+        "B": "DEJAS ENTRAR A LOS DOS"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep25_b": {
+      "siguiente": {
+        "A": "auto_ep26",
+        "B": "auto_ep26"
+      },
+      "sello": {
+        "A": "SUELTAS A DANI AL POZO",
+        "B": "BAJAS TÚ EN SU LUGAR"
       },
       "defecto": "A",
       "escrito_por": "claude"
