@@ -260,6 +260,17 @@
     "opciones": {
       "A": "Cortas el hilo de Dani",
       "B": "Sigues tirando de Dani"
+    },
+    "eligieron": "A (Cortas el hilo de Dani) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 25,
+    "guion": "auto_ep25_a",
+    "resumen": "",
+    "narracion": "Cortas el hilo con los dientes. Abajo, en la oscuridad, alguien grita. «¿Qué has hecho, hermano? Mamá solo quería abrazarme.» El contador se calla. Por fin. Pero Dani ya no proyecta sombra. «Muchacho, cortar no basta. Lo que tiraba de él ahora tira de ti.» Dani se encoge en la litera. Tiembla. Su cazadora huele a café con canela. «Norma dos. No abras nunca a quien te llame por tu nombre.» «Hijo mío. ¿Por qué has cortado? Ahora no puedo soltaros.» En la libreta de Ramiro hay una página nueva. La letra es la tuya. «Ese hilo no ataba a Dani. Ataba a ella. Y lo has soltado, muchacho.» «Gracias por soltarme. Llevaba cuarenta años esperando una mano.» Tu pulsera se afloja. El hilo verde repta por el suelo. Y en el túnel, el hilo vuelve a subir.",
+    "opciones": {
+      "A": "Sellas con Dani fuera",
+      "B": "Dejas entrar a los dos"
     }
   }
 ]

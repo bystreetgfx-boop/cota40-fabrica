@@ -430,5 +430,22 @@
       "tirando",
       "dani"
     ]
+  },
+  {
+    "nombre": "EP 25",
+    "videos": [
+      "COTA -40 · EP 25 ·",
+      "c40-ep25"
+    ],
+    "A": [
+      "sellas",
+      "dani",
+      "fuera"
+    ],
+    "B": [
+      "dejas",
+      "entrar",
+      "dos"
+    ]
   }
 ]
