@@ -868,5 +868,42 @@
     "escenas_nuevas": 0,
     "horas": 25,
     "provisional": false
+  },
+  "24": {
+    "ep": 24,
+    "guion": "auto_ep24_a",
+    "fecha": "2026-12-26T02:05",
+    "duracion": 65.6,
+    "cta": "bunker",
+    "vistas": 91,
+    "me_gusta": 1,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 2.2,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 91,
+        "me_gusta": 1,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Arrastras a Dani… y su hilo baja a la oscuridad",
+    "primera_frase": "Arrastras a Dani escalera arriba. Sus botas dejan ceniza en cada peldaño.",
+    "pregunta": "A: Cortas el hilo de Dani / B: Sigues tirando de Dani",
+    "palabras": 158,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }

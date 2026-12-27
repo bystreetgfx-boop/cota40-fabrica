@@ -283,12 +283,24 @@
       "vistas": 91,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "25": {
+      "hora": 1,
+      "duracion": 65.3,
+      "guion": "auto_ep25_a",
+      "vistas": 0,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 126.5
+    "retencion_media": 135.2
   }
 }
