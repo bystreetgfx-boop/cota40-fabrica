@@ -529,8 +529,8 @@
     },
     "auto_ep25_a": {
       "siguiente": {
-        "A": "auto_ep26",
-        "B": "auto_ep26"
+        "A": "auto_ep26_a",
+        "B": "auto_ep26_b"
       },
       "sello": {
         "A": "SELLAS CON DANI FUERA",
@@ -547,6 +547,30 @@
       "sello": {
         "A": "SUELTAS A DANI AL POZO",
         "B": "BAJAS TÚ EN SU LUGAR"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep26_a": {
+      "siguiente": {
+        "A": "auto_ep27",
+        "B": "auto_ep27"
+      },
+      "sello": {
+        "A": "CORTAS EL BRAZO DE DANI",
+        "B": "ROMPES EL SELLO POR ÉL"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep26_b": {
+      "siguiente": {
+        "A": "auto_ep27",
+        "B": "auto_ep27"
+      },
+      "sello": {
+        "A": "SUJETAS TÚ LA PALANCA",
+        "B": "DANI SUJETA LA PALANCA"
       },
       "defecto": "A",
       "escrito_por": "claude"
