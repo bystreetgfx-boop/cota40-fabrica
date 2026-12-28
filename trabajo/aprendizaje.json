@@ -295,12 +295,24 @@
       "vistas": 62,
       "comentarios": 1,
       "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "26": {
+      "hora": 1,
+      "duracion": 64.3,
+      "guion": "auto_ep26_a",
+      "vistas": 12,
+      "comentarios": 1,
+      "retencion": null,
       "votos": null
     }
   },
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 109.6
+    "retencion_media": 86.6
   }
 }
