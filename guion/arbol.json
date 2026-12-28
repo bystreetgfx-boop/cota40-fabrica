@@ -553,8 +553,8 @@
     },
     "auto_ep26_a": {
       "siguiente": {
-        "A": "auto_ep27",
-        "B": "auto_ep27"
+        "A": "auto_ep27_a",
+        "B": "auto_ep27_b"
       },
       "sello": {
         "A": "CORTAS EL BRAZO DE DANI",
@@ -571,6 +571,30 @@
       "sello": {
         "A": "SUJETAS TÚ LA PALANCA",
         "B": "DANI SUJETA LA PALANCA"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep27_a": {
+      "siguiente": {
+        "A": "auto_ep28",
+        "B": "auto_ep28"
+      },
+      "sello": {
+        "A": "ABRES A SU BRAZO",
+        "B": "BAJAS CON DANI AL POZO"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep27_b": {
+      "siguiente": {
+        "A": "auto_ep28",
+        "B": "auto_ep28"
+      },
+      "sello": {
+        "A": "SUBES A LA PLAZA",
+        "B": "BAJAS A CERRAR LA TRAMPILLA"
       },
       "defecto": "A",
       "escrito_por": "claude"
