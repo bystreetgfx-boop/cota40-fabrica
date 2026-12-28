@@ -271,6 +271,17 @@
     "opciones": {
       "A": "Sellas con Dani fuera",
       "B": "Dejas entrar a los dos"
+    },
+    "eligieron": "A (Sellas con Dani fuera) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 26,
+    "guion": "auto_ep26_a",
+    "resumen": "",
+    "narracion": "El volante se atasca. Un brazo se ha quedado dentro de la puerta. Es el de tu hermano. Y la puerta sigue bajando. «Hermano, me aplasta. Tira de mí. Tira.» El contador chilla. Faltan segundos para el sello. El hierro ya muerde la carne. «Muchacho, si la puerta no cierra del todo, lo de fuera entra.» Por la rendija sube ceniza fría. Y el hilo verde, apretado a su muñeca. Detrás de Dani, algo tira de ese hilo. Hacia el pozo. «No me sueltes. Mamá me arrastra.» «Norma uno. La puerta se sella a los cuarenta minutos. Sin excepciones.» «Hay un hacha en el almacén. Un golpe limpio, y el sello cierra.» Cuarenta años cerrando esta puerta. Y ahora se cierra sobre tu hermano. Decide con las manos temblando.",
+    "opciones": {
+      "A": "Cortas el brazo de Dani",
+      "B": "Rompes el sello por él"
     }
   }
 ]

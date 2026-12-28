@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "El dilema moral directo de supervivencia vs familia (como en EP 1 y EP 3) es el único que moviliza votos reales; las dudas sobre doppelgängers o hilos enredan y enfrían al espectador.",
-    "El guion debe recortarse a un máximo de 125-130 palabras (formato EP 1) para que los últimos 8 segundos pertenezcan exclusivamente a la pantalla de decisión y cuenta atrás.",
-    "Los ganchos que funcionan parten de una amenaza física y terrenal inmediata (alerta nuclear, candado mordido), no de metáforas crípticas o sensoriales suaves como olores a café.",
-    "Tener más de 2 personajes activos por escena satura el formato de 60 segundos; la tensión dramática que retiene audiencia exige un cara a cara claustrofóbico.",
-    "La llamada a la acción en pantalla debe ser una pregunta directa de una sola línea, eliminando términos genéricos o confusos como 'bunker' o 'decide' en los metadatos."
+    "Mantener la estructura del EP 3: recortar a 8-9 escenas y 140-150 palabras para evitar atropellar la locución y mantener la tensión visual.",
+    "Plantear dilemas A/B de consecuencias opuestas e irreversibles (ej. exploración profunda vs. huida a la superficie) en lugar de micro-acciones idénticas sobre el mismo objeto.",
+    "Usar ganchos basados en revelar secretos del refugio o incoherencias del entorno en vez de repetir la fórmula del familiar que llama a la puerta.",
+    "Eliminar la llamada a votar larga y robótica en los comentarios; un mensaje corto de contexto e incitador directo duplica la conversión de votos.",
+    "Limitar la atención a máximo 2 o 3 personajes por episodio para no diluir el apego emocional del espectador en 60 segundos."
   ],
   "evitar": [
-    "Repetir por enésima vez la mecánica de 'abrir o cerrar la trampilla/puerta a Dani', la cual agotó la retención y dejó en cero votos los episodios 13 al 24.",
-    "Superar las 150 palabras y las 10 escenas en 60 segundos, ya que apresura la locución e imposibilita procesar la votación.",
-    "Plantear elecciones abstractas o surrealistas (como sentarse con mamá o cortar un hilo oscuro) cuya consecuencia de supervivencia no es obvia."
+    "Usar plantillas automáticas y textos largos repetidos ('bunker') en el comentario fijado para pedir el voto.",
+    "Saturar el minuto con más de 10 escenas cortadas o textos que superen las 160 palabras.",
+    "Repetir la dinámica del doble/falso hermano (Dani) que ha estancado la interacción entre los episodios 13 y 25."
   ],
   "probar": [
-    "Dedicar los últimos 6 segundos del vídeo a un reloj regresivo con alarma sonora y voz en off rotunda: 'Tienes 5 segundos: comenta A o B antes de que caiga el cerrojo'.",
-    "Un dilema de sacrificio irreversible con solo dos opciones brutales en pantalla (ejemplo: 'A: Amputas la pierna atrapada / B: Lo abandonas antes de que bajen').",
-    "Fijar un comentario del creador inmediatamente tras publicar que confronte la moral del usuario: 'El 90% dejaría morir a su hermano aquí. ¿Tú qué votas, A o B?'."
+    "Introducir un temporizador visual o cuenta atrás en los últimos 5 segundos del Short para forzar la decisión urgente.",
+    "Gancho con revelación sensorial o distorsión física del refugio (ej. el oxígeno cayendo a cero o una radio emitiendo la voz del espectador).",
+    "Una pregunta A/B donde una de las opciones implique sacrificar un objeto/herramienta crucial en lugar de decidir la vida de un personaje."
   ],
-  "fecha": "2026-12-27T02:23",
-  "episodios_analizados": 24,
+  "fecha": "2026-12-28T01:22",
+  "episodios_analizados": 25,
   "nuevas_fotos": 1,
   "mejores": [
     {

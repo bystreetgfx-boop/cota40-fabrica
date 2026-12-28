@@ -905,5 +905,43 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "25": {
+    "ep": 25,
+    "guion": "auto_ep25_a",
+    "fecha": "2026-12-27T01:19",
+    "duracion": 65.3,
+    "cta": "bunker",
+    "vistas": 62,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 1.61,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 62,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Cortas el hilo… y el pozo te devuelve la mano",
+    "primera_frase": "Cortas el hilo con los dientes. Abajo, en la oscuridad, alguien grita.",
+    "pregunta": "A: Sellas con Dani fuera / B: Dejas entrar a los dos",
+    "palabras": 167,
+    "escenas": 11,
+    "personajes": [
+      "cinta",
+      "dani",
+      "linea",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 24,
+    "provisional": false
   }
 }
