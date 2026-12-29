@@ -210,23 +210,17 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Would you knock, or leave? Comment *knock*... or *leave*.",
+     "text": "Comment *knock* on my door... or *leave*.",
      "mood": "normal"
     }
    ],
-   "sounds": [
-    {
-     "s": "golpe_grave",
-     "at": 0,
-     "vol": 0.7
-    }
-   ],
+   "sounds": [],
    "question": {
     "text": "WHAT WOULD YOU DO?",
     "a": "KNOCK",
     "b": "LEAVE"
    },
-   "pause": 1.3
+   "pause": 1.0
   }
  ]
 }

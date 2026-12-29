@@ -75,7 +75,7 @@ THE STORY
 - One shot has "twist": true, around 70% of the story. It changes the meaning of everything before it. No dream, no "it was me all along" unless it is earned by a clue.
 - The last line before the question must leave the door open. Do not explain the monster.
 - At least two different voices speak. Tape lines sound like calm official instructions.
-- Question shot: one real dilemma answered with ONE WORD each. Two short verbs or nouns (3 to 6 letters), both dangerous. Spoken as: "Comment X... or Y."
+- Question shot: one real dilemma answered with ONE WORD each. Two short verbs or nouns (3 to 6 letters), both dangerous. Spoken in ONE short line that explains both choices, max 10 words: "Comment *open* the door... or *burn* the bed." Do not ask the question twice.
 - Mark one key word per line with *asterisks*. Write numbers as words.
 
 FIELDS

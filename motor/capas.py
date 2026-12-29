@@ -30,7 +30,8 @@ ESCENAS["pasillo_apagado"] = lambda w, h: escenas_p1.pasillo(w, h, lamparas=Fals
 CON_TEXTO = {"pantalla_remitente", "pantalla_alerta", "cuaderno_1986", "dibujo_plano"}
 VERSION = "2"
 # dónde mirar en las escenas en las que no basta con buscar siluetas y luces verdes
-FOCOS = {"dibujo_nerea": [(0.55, 0.29), (0.42, 0.50)], "dibujo_trampilla": [(0.50, 0.66), (0.50, 0.14)], "puerta_dentro": [(0.39, 0.50), (0.50, 0.80)],
+FOCOS = {"dani_litera": [(0.43, 0.51)], "puerta_pies": [(0.39, 0.81), (0.39, 0.50)],
+         "dibujo_nerea": [(0.55, 0.29), (0.42, 0.50)], "dibujo_trampilla": [(0.50, 0.66), (0.50, 0.14)], "puerta_dentro": [(0.39, 0.50), (0.50, 0.80)],
          "radiocasete": [(0.50, 0.48), (0.24, 0.48)], "balcon_calle": [(0.55, 0.42), (0.18, 0.40)], "tunel": [(0.50, 0.40)],
          "puerta_ayuntamiento": [(0.30, 0.60), (0.62, 0.75)], "rejilla": [(0.50, 0.60), (0.50, 0.93)], "sala_filtros": [(0.50, 0.27), (0.50, 0.80)]}
 
@@ -128,7 +129,7 @@ def capas(plano, w, h, cache):
     f = cache / f"{clave}.npz"
     if f.exists():
         d = np.load(f)
-        return d["fondo"], (d["frente"] if d["frente"].size else None), [tuple(p) for p in d["puntos"]]
+        return d["fondo"], (d["frente"] if d["frente"].size else None), FOCOS.get(plano.get("image")) or [tuple(p) for p in d["puntos"]]
     _Modo.sin_siluetas, _Modo.ultimo = False, None
     entero = np.asarray(_dibuja(plano, w, h).convert("RGB"))
     L = _Modo.ultimo

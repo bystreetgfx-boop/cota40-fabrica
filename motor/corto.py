@@ -38,7 +38,7 @@ SOBRE = 1.35                       # las escenas se dibujan más grandes que el 
 PAPEL, TINTA, VERDE = (240, 232, 212), (14, 13, 11), (182, 255, 59)
 MIN_S, MAX_S = 25.0, 35.0
 CORTE = 1.55                       # duración ideal de cada corte
-SUB_Y = 1180                       # centro de los subtítulos: por encima de los botones y el título de Shorts
+SUB_Y = 1165                       # centro de los subtítulos: por encima de los botones y el título de Shorts
 ANCHO_SEGURO = 860
 GOLPES = {"golpe_metal": 1.0, "golpe_grave": 0.8}
 
@@ -69,7 +69,7 @@ def cortes(planos):
     out = []
     for p in planos:
         n = max(1, round(p["dur"] / CORTE))
-        if p["dur"] / n > 2.0:
+        if p["dur"] / n > 1.75:
             n += 1
         pts, r = p["pts"], np.random.default_rng(100 + p["i"])
         for k in range(n):
@@ -86,6 +86,19 @@ def cortes(planos):
                 enc = (enc[0] * 1.25, enc[1] * 1.3, enc[2], enc[3])
             out.append((a, b, p, enc))
     return out
+
+
+def gancho_visual(g, planos, cor):
+    """El primer medio segundo enseña lo peor del vídeo (la figura, los ojos): el fotograma 0 tiene que asustar solo."""
+    def miedo(p):
+        el = {e.get("tipo") for e in (p["s"].get("compose") or {}).get("elementos", [])}
+        return 3 if el & {"figura_alta", "ojos"} else 2 if p["i"] == g.get("cover", {}).get("shot") else 0
+    p = planos[g["teaser"]] if "teaser" in g else max(planos[1:-1], key=miedo)
+    a, b, p0, enc = cor[0]
+    if p is planos[0] or b - a < 1.0:
+        return cor
+    fin = 0.6
+    return [(0.0, fin, p, (1.9, 2.25, p["pts"][0], -1.5)), (fin, b, p0, enc)] + cor[1:]
 
 
 # ======================= SONIDO =======================
@@ -124,7 +137,8 @@ def mezcla(g, planos, total, destino):
     for p in planos:
         for v in p["voces"]:
             pon(voz, v["t"], v["a"])
-        pon(efe, p["ini"], sonido.BANCO["golpe_grave"]()[:int(0.35 * SR)], 0.16)     # pulso en cada cambio de plano
+        if p["i"] % 2 == 0 and p["i"] and not p["s"].get("sounds"):                                 # pulso suave, no en todos: repetido suena a plantilla
+            pon(efe, p["ini"], sonido.BANCO["golpe_grave"]()[:int(0.35 * SR)], 0.16)
         for s in p["s"].get("sounds", []):
             t = p["ini"] + (p["dur"] + s["at"] if s.get("at", 0) < 0 else s.get("at", 0.0))
             fn = sonido.BANCO[s["s"]]
@@ -132,6 +146,10 @@ def mezcla(g, planos, total, destino):
             pon(efe, t, fn(seg=seg) if seg else fn(), s.get("vol", 0.7))
             if s["s"] in GOLPES:
                 golpes.append((t, GOLPES[s["s"]] * s.get("vol", 0.7)))
+        if p["s"].get("question"):
+            for t in tiempos_pregunta(p):
+                pon(efe, t, sonido.BANCO["golpe_grave"]()[:int(0.5 * SR)], 0.45)
+                golpes.append((t, 0.35))
     giro = next((p["ini"] for p in planos if p["s"].get("twist")), total * 0.7)
     sub = min(9.0, giro - 1.0)
     pon(fondo, giro - sub, _subida(sub), 0.30)
@@ -147,18 +165,18 @@ def mezcla(g, planos, total, destino):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                     "-af", "highpass=f=35,acompressor=threshold=-24dB:ratio=2.5:attack=10:release=200", str(bruto)],
                    input=x.astype(np.float32).tobytes(), check=True)
-    med = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(bruto), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+    med = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(bruto), "-af", "loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json",
                           "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
     m = json.loads(med[med.rindex("{"):med.rindex("}") + 1])
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(bruto), "-af",
-                    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+                    f"loudnorm=I=-16:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
                     f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", "-ar", str(SR), str(destino)], check=True)
     return golpes
 
 
 # ======================= SUBTÍTULOS Y RÓTULOS =======================
 def subtitulos(planos):
-    """[(ini, fin, [(palabra, clave)])] de 1 a 3 palabras."""
+    """[(ini, fin, [(palabra, clave)], [inicio de cada palabra])] de 1 a 3 palabras, sin solapes."""
     ev = []
     for p in planos:
         if p["s"].get("question"):
@@ -181,8 +199,10 @@ def subtitulos(planos):
             for k, gr in enumerate(crudo):
                 ini = v["t"] + gr[0][2]
                 fin = v["t"] + (crudo[k + 1][0][2] if k + 1 < len(crudo) else len(v["a"]) / SR)
-                ev.append((ini, max(fin, ini + 0.18), [(re.sub(r"[.,;:—]+$", "", w).upper(), c) for w, c, _, _ in gr]))
-    return ev
+                ev.append((ini, max(fin, ini + 0.18), [(re.sub(r"[.,;:—]+$", "", w).upper(), c) for w, c, _, _ in gr],
+                           [v["t"] + x[2] for x in gr]))
+    ev.sort(key=lambda e: e[0])
+    return [(a, min(b, ev[k + 1][0]) if k + 1 < len(ev) else b, w, ts) for k, (a, b, w, ts) in enumerate(ev)]
 
 
 def _cabe(d, texto, tam, ancho):
@@ -191,14 +211,16 @@ def _cabe(d, texto, tam, ancho):
     return letra(tam)
 
 
-def capa_sub(palabras):
+def capa_sub(palabras, dichas=9):
+    """Las palabras que aún no se han dicho van apagadas: se encienden con la voz."""
     im = Image.new("RGBA", (W, 260), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     txt = " ".join(w for w, _ in palabras)
     f = _cabe(d, txt, 150, ANCHO_SEGURO)
     x = (W - d.textlength(txt, font=f)) / 2
-    for w, c in palabras:
-        d.text((x, 130), w, font=f, fill=(VERDE if c else PAPEL) + (255,), stroke_width=13, stroke_fill=TINTA + (255,), anchor="lm")
+    for k, (w, c) in enumerate(palabras):
+        color = (VERDE if c else PAPEL) if k < dichas else (112, 108, 98)
+        d.text((x, 130), w, font=f, fill=color + (255,), stroke_width=13, stroke_fill=TINTA + (255,), anchor="lm")
         x += d.textlength(w + " ", font=f)
     return np.asarray(im)
 
@@ -212,10 +234,15 @@ def _lineas(d, texto, tam, ancho):
             act = w
         else:
             act = pr
-    return out + [act]
+    out.append(act)
+    if len(out) == 2:                                    # dos líneas parecidas, sin palabra huérfana
+        ws = texto.split()
+        out = min(([" ".join(ws[:k]), " ".join(ws[k:])] for k in range(1, len(ws))),
+                  key=lambda x: max(d.textlength(y, font=f) for y in x))
+    return out
 
 
-def capa_gancho(texto):
+def capa_gancho(texto, placa=VERDE, tinta=TINTA):
     """Rótulo del gancho: cartel verde sobre negro, como una etiqueta de Protección Civil."""
     im = Image.new("RGBA", (W, 620), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -230,22 +257,23 @@ def capa_gancho(texto):
     for k, x in enumerate(ls):
         an = d.textlength(x, font=letra(tam))
         cy = y + alto * k + alto // 2
-        d.rectangle([(W - an) / 2 - 26, cy - alto / 2 + 3, (W + an) / 2 + 26, cy + alto / 2 - 3], fill=VERDE + (255,))
-        d.text((W / 2, cy), x, font=letra(tam), fill=TINTA + (255,), anchor="mm")
+        d.rectangle([(W - an) / 2 - 26, cy - alto / 2 + 3, (W + an) / 2 + 26, cy + alto / 2 - 3], fill=placa + (255,))
+        d.text((W / 2, cy), x, font=letra(tam), fill=tinta + (255,), anchor="mm")
     return np.asarray(im.rotate(-2.2, resample=Image.BICUBIC))
 
 
-def capa_pregunta(q):
-    """COMMENT / OPEN or BURN: dos placas grandes, nada más."""
+def capa_pregunta(q, placas=2):
+    """COMMENT / OPEN or BURN: dos placas grandes, nada más. Cada una cae cuando la voz la nombra."""
     im = Image.new("RGBA", (W, 1000), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.text((W / 2, 80), q["text"].upper(), font=_cabe(d, q["text"].upper(), 92, 880), fill=PAPEL + (255,), stroke_width=9,
+    d.text((W / 2, 80), q["text"].upper(), font=_cabe(d, q["text"].upper(), 92, 780), fill=PAPEL + (255,), stroke_width=9,
            stroke_fill=TINTA + (255,), anchor="mm")
     d.text((W / 2, 215), "COMMENT", font=letra(120), fill=VERDE + (255,), stroke_width=11, stroke_fill=TINTA + (255,), anchor="mm")
-    for y, w, fondo, tinta in ((300, q["a"], VERDE, TINTA), (590, q["b"], PAPEL, TINTA)):
-        d.rounded_rectangle([140, y, W - 140, y + 215], radius=22, fill=fondo + (255,), outline=TINTA + (255,), width=10)
-        d.text((W / 2, y + 108), w.upper(), font=_cabe(d, w.upper(), 200, 700), fill=tinta + (255,), anchor="mm")
-    d.text((W / 2, 552), "OR", font=letra(76), fill=PAPEL + (255,), stroke_width=9, stroke_fill=TINTA + (255,), anchor="mm")
+    for y, w, fondo, tinta in ((300, q["a"], VERDE, TINTA), (590, q["b"], PAPEL, TINTA))[:placas]:
+        d.rounded_rectangle([190, y, W - 190, y + 215], radius=22, fill=fondo + (255,), outline=TINTA + (255,), width=10)
+        d.text((W / 2, y + 108), w.upper(), font=_cabe(d, w.upper(), 200, 620), fill=tinta + (255,), anchor="mm")
+    if placas == 2:
+        d.text((W / 2, 552), "OR", font=letra(76), fill=PAPEL + (255,), stroke_width=9, stroke_fill=TINTA + (255,), anchor="mm")
     return np.asarray(im)
 
 
@@ -304,12 +332,23 @@ def _marco():
     return cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)[..., None].clip(0, 1) * 0.93
 
 
+def tiempos_pregunta(q):
+    """Cuándo dice la voz cada una de las dos palabras."""
+    out = []
+    for k, x in (("a", 0.35), ("b", 0.65)):
+        w = q["s"]["question"][k].lower()
+        t = [v["t"] + ini for v in q["voces"] for p, ini, _ in v["pal"] if re.sub(r"\W", "", p).lower() == w]
+        out.append(max(q["ini"], (t[-1] if t else q["ini"] + q["dur"] * x) - 0.05))
+    return sorted(out)
+
+
 def fotogramas(g, planos, cor, ev, golpes, total):
     vin, cen, marco = _vineta(), Ceniza(), _marco()
-    subs = [(a, b, capa_sub(p)) for a, b, p in ev]
+    subs = [(a, b, [capa_sub(p, k + 1) for k in range(len(p))], ts) for a, b, p, ts in ev]
     gancho = capa_gancho(g["hook_text"])
     q = next((p for p in planos if p["s"].get("question")), None)
-    preg = capa_pregunta(q["s"]["question"]) if q else None
+    preg = [capa_pregunta(q["s"]["question"], k) for k in range(3)] if q else None
+    caen = tiempos_pregunta(q) if q else []
     fin_gancho = min(2.6, planos[0]["ini"] + planos[0]["dur"])
     giro_t = next((p["ini"] for p in planos if p["s"].get("twist")), -9)
     r = np.random.default_rng(3)
@@ -318,7 +357,8 @@ def fotogramas(g, planos, cor, ev, golpes, total):
         a, b, p, (z0, z1, (cx, cy), giro) = next((c for c in cor if c[0] <= t < c[1]), cor[-1])
         f = (t - a) / (b - a)
         entra = 1 - (1 - min(1.0, (t - a) / 0.22)) ** 3                 # cada corte entra con un empujón corto
-        z = (z0 + (z1 - z0) * f) * (1.07 - 0.07 * entra)
+        fz = f * f * (3 - 2 * f) if z1 > z0 and z0 > 1.6 else 1 - (1 - f) ** 2.2   # primer plano: suave por los dos lados; resto: frena largo
+        z = (z0 + (z1 - z0) * fz) * (1.07 - 0.07 * entra)
         lado = 1 if (p["i"] + int(a * 10)) % 2 else -1
         ox, oy = lado * 0.030 * (f - 0.5), 0.012 * (f - 0.5)
         sx = sy = tg = 0.0
@@ -345,19 +385,25 @@ def fotogramas(g, planos, cor, ev, golpes, total):
         luz = 1.0 - 0.05 * (math.sin(t * 13) * math.sin(t * 7.7) > 0.55)   # fluorescente cansado (solo baja, nunca destella)
         if 0 <= t - giro_t < 0.30:
             luz *= 0.35 + 0.65 * ((t - giro_t) / 0.30)                  # el giro entra desde la oscuridad
+        if 0 < p["ini"] + p["dur"] - t <= 0.10 and p is not planos[-1]:   # justo antes de cambiar de escena, un parpadeo a oscuro
+            luz *= 0.6
         en_q = q is not None and t >= q["ini"]
         if en_q:
             luz *= 0.42
+        brillo = float(img[::24, ::24].mean()) * luz * 0.85             # exposición: una puerta verde llena de luz no deslumbra
+        luz *= min(1.0, 95 / max(1.0, brillo))
         img = (img * (vin * luz)).astype(np.uint8)
         cen.pinta(img, t, ox * 2 + cx, oy * 2 + cy)
         if t < fin_gancho:                                              # gancho ya puesto en el fotograma 0
-            pega(img, gancho, 260, min(1.0, (fin_gancho - t) / 0.15), 1.0 + 0.10 * max(0.0, 1 - t / 0.14) + 0.02 * t)
+            pega(img, gancho, 260, min(1.0, (fin_gancho - t) / 0.15), 1.0 + 0.10 * max(0.0, 1 - t / 0.14))
         if en_q:
-            lt = t - q["ini"]
-            pega(img, preg, 400, min(1.0, lt / 0.10 + 0.3), 1.0 + 0.12 * max(0.0, 1 - lt / 0.16) + 0.012 * math.sin(lt * 7))
+            hay = sum(x <= t for x in caen)
+            lt = t - ([q["ini"]] + caen)[hay]
+            pega(img, preg[hay], 400, 1.0, 1.0 + 0.07 * max(0.0, 1 - lt / 0.16) ** 2)
         else:
-            for s0, s1, c in subs:
+            for s0, s1, cs, ts in subs:
                 if s0 <= t < s1:
+                    c = cs[max(0, sum(x <= t + 0.03 for x in ts) - 1)]
                     pega(img, c, SUB_Y - 130, 1.0, 0.86 + 0.14 * min(1.0, (t - s0) / 0.09 + 0.25))
                     break
         yield img
@@ -367,7 +413,7 @@ def srt(ev, destino):
     def ts(x):
         ms = int(round(x * 1000))
         return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
-    destino.write_text("\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{' '.join(w for w, _ in p)}\n" for i, (a, b, p) in enumerate(ev, 1)),
+    destino.write_text("\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{' '.join(w for w, _ in p)}\n" for i, (a, b, p, _) in enumerate(ev, 1)),
                        encoding="utf-8")
 
 
@@ -380,7 +426,9 @@ def portada(g, planos, destino):
     ih, iw = f.shape[:2]
     img = cv2.warpAffine(f, _matriz(iw, ih, 1.45, *p["pts"][0], 0, 0, 0), (W, H), flags=cv2.INTER_AREA)
     img = (img * _vineta()).astype(np.uint8)
-    pega(img, capa_gancho(g.get("cover", {}).get("text") or g["hook_text"]), 1000)
+    zona = img[1050:1560, 150:930].reshape(-1, 3).mean(0)
+    verde = zona[1] > 110 and zona[1] - zona[2] > 40            # sobre fondo verde, placa negra con letra verde
+    pega(img, capa_gancho(g.get("cover", {}).get("text") or g["hook_text"], *((TINTA, VERDE) if verde else (VERDE, TINTA))), 1000)
     Image.fromarray(img).save(destino, quality=92)
 
 
@@ -414,7 +462,7 @@ def montar(ruta, previa=False):
         p["fondo"], p["frente"], p["pts"] = capas.capas(p["s"], iw, ih, RAIZ / "trabajo" / "capas_cache")
         if p["s"].get("focus"):
             p["pts"] = [tuple(p["s"]["focus"])] + p["pts"]
-    cor = cortes(planos)
+    cor = gancho_visual(g, planos, cortes(planos))
     log(f"    {len(cor)} cortes, uno cada {total / len(cor):.2f} s · 3/4 sonido")
     golpes = mezcla(g, planos, total, trabajo / "mezcla.wav")
     ev = subtitulos(planos)
@@ -426,15 +474,24 @@ def montar(ruta, previa=False):
                            "-i", str(trabajo / "mezcla.wav"), "-map", "0:v", "-map", "1:a", *esc, "-c:v", "libx264",
                            "-preset", "veryfast" if previa else "medium", "-crf", "24" if previa else "20", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(destino)], stdin=subprocess.PIPE)
+    brillo, antes, quieto, peor_quieto = [], None, 0.0, 0.0
     for k, img in enumerate(fotogramas(g, planos, cor, ev, golpes, total)):
         pr.stdin.write(img.tobytes())
+        mini = cv2.resize(img, (54, 96), interpolation=cv2.INTER_AREA).astype(np.float32)
+        brillo.append(float(mini.mean()))
+        quieto = quieto + 1 / FPS if antes is not None and np.abs(mini - antes).mean() < 0.25 else 0.0
+        peor_quieto, antes = max(peor_quieto, quieto), mini
         if k % (FPS * 10) == 0:
             log(f"    {k / FPS:4.1f} / {total:.1f} s")
     pr.stdin.close()
     if pr.wait():
         raise RuntimeError("ffmpeg falló al codificar")
+    salto = max((b - a for a, b in zip(brillo, brillo[4:])), default=0)
+    log(f"    revisión: brillo máx {max(brillo):.0f}/255 · subida más brusca {salto:.0f} · quieto como mucho {peor_quieto:.1f} s")
+    if max(brillo) > 120 or peor_quieto > 2:
+        log("    AVISO: demasiado brillo o plano quieto; mira la hoja de contactos")
     portada(g, planos, salida / f"{nombre}_portada.jpg")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(destino), "-vf", "fps=1.25,scale=216:384,tile=10x5", "-frames:v", "1",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(destino), "-vf", "fps=2,scale=180:320,tile=12x6", "-frames:v", "1",
                     str(salida / f"{nombre}_hoja.jpg")], check=True)
     log(f"hecho en {(time.time() - t0) / 60:.1f} min → {destino}")
     return destino, total

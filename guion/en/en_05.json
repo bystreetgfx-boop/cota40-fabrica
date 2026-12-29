@@ -145,23 +145,17 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Go down, or seal it forever? Comment *dig*... or *seal*.",
+     "text": "Comment *dig* deeper... or *seal* it forever.",
      "mood": "normal"
     }
    ],
-   "sounds": [
-    {
-     "s": "golpe_grave",
-     "at": 0,
-     "vol": 0.7
-    }
-   ],
+   "sounds": [],
    "question": {
     "text": "WHAT WOULD YOU DO?",
     "a": "DIG",
     "b": "SEAL"
    },
-   "pause": 1.3
+   "pause": 1.0
   }
  ]
 }
