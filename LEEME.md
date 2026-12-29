@@ -20,6 +20,7 @@ Desde el 29 de diciembre de 2026. La serie antigua en español, sus guías y sus
 |---|---|
 | `motor/antologia.py` | Turno del día: votos, guion, montaje, hora y publicación |
 | `motor/compilar_relatos.py` | Pasa los relatos a guiones montables |
+| `motor/medir_relatos.py` | Mide con la voz real si cada relato cabe en 25-35 s (tarea `duraciones`) |
 | `motor/guionista_en.py` | Revisa cada guion; Gemini, de último recurso |
 | `motor/voz_en.py` | Voces Kokoro (Apache 2.0), de fábrica: no se clona a nadie |
 | `motor/capas.py` | Separa cada escena en fondo y siluetas para el parallax |

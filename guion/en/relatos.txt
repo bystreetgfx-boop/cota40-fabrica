@@ -150,7 +150,7 @@ mano_volante > n: Comment *burn* everything... or *open* the door.
 
 = 19 | Twelve of us held hands in the dark | COUNT THE HANDS | HIDE/RUN | HIDE, COUNT | 6, WHO IS HOLDING MY HAND?
 ~ Twelve of us hid in the filter room, holding hands in the dark. Then I remembered where I was standing.
-dormitorio+ojos(0.72,0.8,0.24) blackout:0.5 > n.whisper: Don't *hide* under the bed. It's *taken*.
+dormitorio+ojos(0.68,0.73,0.32) blackout:0.5 > n.whisper: Don't *hide* under the bed. It's *taken*.
 radiocasete > t: In an emergency, hide in the *filter* room. ; clac_casete@0:0.8, alerta@0.3:0.25
 sala_filtros > n: Twelve of us, in the dark, holding *hands*. ; siseo@0:0.4
 tres_siluetas > l.whisper: Squeeze once, so we know you're *alive*.
@@ -241,7 +241,7 @@ pozo > n: The bottom of his box was *gone*. ; golpe_metal@0:0.5
 tunel > n: A tunnel. Smooth. Still *warm*. ; susurro@0:0.5
 espalda_puerta > n: I followed it on the map. It passes under the *bunker*.
 rejilla TWIST > n.slow: It stops under my *bed*. ; aranazo@0:0.9
-dormitorio+ojos(0.72,0.8,0.26) blackout:0.3 > p.slow: Hello, sweetheart. Can't *sleep*? ; susurro@0:0.5
+dormitorio+ojos(0.68,0.73,0.34) blackout:0.3 > p.slow: Hello, sweetheart. Can't *sleep*? ; susurro@0:0.5
 mano_volante > n: Comment *dig*... or *burn* the bed.
 
 = 27 | A little girl is asking to come in | TOO TALL FOR SIX | OPEN/RUN | OPEN | 6, I CAN BE SMALLER

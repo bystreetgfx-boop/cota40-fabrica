@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       tarea:
-        description: "episodio | respuestas | analista | comprobar | ensayo (prueba sin publicar) | ensayo-ia (prueba con guion nuevo)"
+        description: "episodio | respuestas | analista | comprobar | ensayo (prueba sin publicar) | ensayo-ia (prueba con guion nuevo) | duraciones (mide los relatos)"
         default: "respuestas"
 permissions:
   contents: write
@@ -58,7 +58,7 @@ jobs:
           # ¿puede tocar publicar? (así solo se instala la voz cuando hace falta)
           H=$(TZ=Europe/Madrid date +%H)
           M=no
-          case "$T" in ensayo*) M=si ;; episodio|respuestas) if [ -e NUBE_EPISODIOS ] && [ "$H" -ge 17 ] && [ "$H" -le 22 ]; then M=si; fi ;; esac
+          case "$T" in ensayo*|duraciones) M=si ;; episodio|respuestas) if [ -e NUBE_EPISODIOS ] && [ "$H" -ge 17 ] && [ "$H" -le 22 ]; then M=si; fi ;; esac
           echo "tarea=$T" >> "$GITHUB_OUTPUT"; echo "montar=$M" >> "$GITHUB_OUTPUT"; echo "Tarea: $T · montar: $M"
 
       - name: Claves (secretos cifrados de GitHub)
@@ -105,6 +105,10 @@ jobs:
             salida/**/*.jpg
           retention-days: 14
 
+      - name: Medir los relatos escritos (sin montar ni publicar)
+        if: steps.que.outputs.tarea == 'duraciones'
+        run: python motor/medir_relatos.py
+
       - name: Comprobar YouTube (sin publicar nada)
         if: steps.que.outputs.tarea == 'comprobar'
         run: python motor/comprobar_redes.py
@@ -120,7 +124,7 @@ jobs:
         run: cd analista && python analista.py
 
       - name: Vídeo del día (solo si existe NUBE_EPISODIOS y toca)
-        if: steps.que.outputs.montar == 'si' && !startsWith(steps.que.outputs.tarea, 'ensayo')
+        if: steps.que.outputs.montar == 'si' && (steps.que.outputs.tarea == 'episodio' || steps.que.outputs.tarea == 'respuestas')
         run: python motor/antologia.py
 
       - name: Vigía del robot PZF (avisa si su cadena se para)

@@ -20,9 +20,9 @@
     "elementos": [
      {
       "tipo": "ojos",
-      "x": 0.72,
-      "y": 0.8,
-      "tam": 0.24
+      "x": 0.68,
+      "y": 0.73,
+      "tam": 0.32
      }
     ],
     "ceniza": true

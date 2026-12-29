@@ -68,8 +68,8 @@ def cabezas(s):
     """En las escenas compuestas la cámara busca la cara de las figuras antes que las luces."""
     out = []
     for e in (s.get("compose") or {}).get("elementos", []):
-        alto = {"figura_alta": 0.95, "nino": 0.51, "multitud": 0.85, "figura": 0.93, "mujer": 0.93, "hombre": 0.93, "viejo": 0.90}.get(e["tipo"])
-        if alto:
+        alto = {"ojos": 0.0, "figura_alta": 0.95, "nino": 0.51, "multitud": 0.85, "figura": 0.93, "mujer": 0.93, "hombre": 0.93, "viejo": 0.90}.get(e["tipo"])
+        if alto is not None:
             out.append((min(0.85, max(0.15, e["x"])), max(0.08, e["y"] - e["tam"] * alto)))
     if len(out) == 2 and abs(out[0][0] - out[1][0]) < 0.45 and abs(out[0][1] - out[1][1]) < 0.2:      # caben las dos
         out = [((out[0][0] + out[1][0]) / 2, (out[0][1] + out[1][1]) / 2)]
@@ -536,7 +536,7 @@ def montar(ruta, previa=False):
     iw, ih = int(W * SOBRE), int(H * SOBRE)
     for p in planos:
         p["fondo"], p["frente"], p["pts"] = capas.capas(p["s"], iw, ih, RAIZ / "trabajo" / "capas_cache")
-        p["pts"] = cabezas(p["s"]) + p["pts"]
+        p["pts"] = cabezas(p["s"]) or p["pts"]             # si hay alguien, la cámara no se va a otro sitio
         if p["s"].get("focus"):
             p["pts"] = [tuple(p["s"]["focus"])] + p["pts"]
     cor = gancho_visual(g, planos, cortes(planos))
