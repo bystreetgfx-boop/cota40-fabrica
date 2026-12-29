@@ -943,5 +943,42 @@
     "escenas_nuevas": 0,
     "horas": 24,
     "provisional": false
+  },
+  "26": {
+    "ep": 26,
+    "guion": "auto_ep26_a",
+    "fecha": "2026-12-28T01:37",
+    "duracion": 64.3,
+    "cta": "bunker",
+    "vistas": 36,
+    "me_gusta": 0,
+    "comentarios": 1,
+    "votos": 0,
+    "votos_A": 0,
+    "votos_B": 0,
+    "retencion": null,
+    "tasa_voto": 0.0,
+    "tasa_gusta": 2.78,
+    "por_plataforma": {
+      "youtube": {
+        "vistas": 36,
+        "me_gusta": 0,
+        "comentarios": 1,
+        "retencion": null
+      }
+    },
+    "gancho": "Sellas la puerta… y su brazo se queda dentro",
+    "primera_frase": "El volante se atasca. Un brazo se ha quedado dentro de la puerta. Es el de tu hermano. Y la puerta sigue bajando.",
+    "pregunta": "A: Cortas el brazo de Dani / B: Rompes el sello por él",
+    "palabras": 158,
+    "escenas": 10,
+    "personajes": [
+      "cinta",
+      "dani",
+      "ramiro"
+    ],
+    "escenas_nuevas": 0,
+    "horas": 25,
+    "provisional": false
   }
 }

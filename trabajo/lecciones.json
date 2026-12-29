@@ -1,23 +1,23 @@
 {
   "lecciones": [
-    "Mantener la estructura del EP 3: recortar a 8-9 escenas y 140-150 palabras para evitar atropellar la locución y mantener la tensión visual.",
-    "Plantear dilemas A/B de consecuencias opuestas e irreversibles (ej. exploración profunda vs. huida a la superficie) en lugar de micro-acciones idénticas sobre el mismo objeto.",
-    "Usar ganchos basados en revelar secretos del refugio o incoherencias del entorno en vez de repetir la fórmula del familiar que llama a la puerta.",
-    "Eliminar la llamada a votar larga y robótica en los comentarios; un mensaje corto de contexto e incitador directo duplica la conversión de votos.",
-    "Limitar la atención a máximo 2 o 3 personajes por episodio para no diluir el apego emocional del espectador en 60 segundos."
+    "Los dilemas de sangre y lealtad familiar ('familia es familia') son los únicos que convierten espectadores pasivos en votantes activos.",
+    "El exceso de metraje y texto (más de 130 palabras) asfixia el clímax; EP 1 y EP 3 triunfaron por ser concisos y dejar tiempo para asimilar la decisión.",
+    "Los ganchos que revelan una verdad siniestra del entorno funcionan diez veces mejor que los micro-detalles gore o de acción física.",
+    "Bifurcar en bucles repetitivos de 'abrir/cerrar trampilla' desgastó la tensión e hizo caer los votos a cero a partir del episodio 5.",
+    "Las opciones A y B deben plantear rumbos opuestos claros (explorar vs. huir) y no acciones mecánicas secundarias (cortar hilo, mirar litera)."
   ],
   "evitar": [
-    "Usar plantillas automáticas y textos largos repetidos ('bunker') en el comentario fijado para pedir el voto.",
-    "Saturar el minuto con más de 10 escenas cortadas o textos que superen las 160 palabras.",
-    "Repetir la dinámica del doble/falso hermano (Dani) que ha estancado la interacción entre los episodios 13 y 25."
+    "Textos superiores a 140 palabras o con más de 8 escenas que consuman los últimos 10 segundos vitales para el llamado a votar.",
+    "Decisiones mecánicas basadas en 'abrir o cerrar' trampillas, puertas o sellos que se han repetido durante más de diez episodios.",
+    "Ganchos centrados en miembros mutilados o líquidos negros que desensibilizan al público en vez de generar intriga psicológica."
   ],
   "probar": [
-    "Introducir un temporizador visual o cuenta atrás en los últimos 5 segundos del Short para forzar la decisión urgente.",
-    "Gancho con revelación sensorial o distorsión física del refugio (ej. el oxígeno cayendo a cero o una radio emitiendo la voz del espectador).",
-    "Una pregunta A/B donde una de las opciones implique sacrificar un objeto/herramienta crucial en lugar de decidir la vida de un personaje."
+    "Reducir el guion a 110-120 palabras y dedicar los últimos 8 segundos en pantalla a un cronómetro visual con tensión sonora para forzar el voto inmediato.",
+    "Un dilema moral directo de traición familiar inspirado en el éxito del EP 1 y EP 3: elegir explícitamente entre salvar a Dani o sacrificarte tú.",
+    "Fijar en el comentario destacado una sola pregunta corta y visceral sin texto robótico, como: '¿Salvarías a tu hermano sabiendo que no es humano? A o B'."
   ],
-  "fecha": "2026-12-28T01:22",
-  "episodios_analizados": 25,
+  "fecha": "2026-12-29T02:49",
+  "episodios_analizados": 26,
   "nuevas_fotos": 1,
   "mejores": [
     {
