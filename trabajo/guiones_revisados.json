@@ -246,5 +246,15 @@
     "huella": "2b84e900af02",
     "ok": true,
     "fallos": []
+  },
+  "auto_ep28_a.json": {
+    "huella": "7d7ef4d0baf4",
+    "ok": true,
+    "fallos": []
+  },
+  "auto_ep28_b.json": {
+    "huella": "be23d7c8393c",
+    "ok": true,
+    "fallos": []
   }
 }
