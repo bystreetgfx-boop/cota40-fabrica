@@ -1,0 +1,179 @@
+{
+ "id": "en_15",
+ "title": "If you wake up early, pretend you didn't",
+ "hook_text": "KEEP YOUR EYES CLOSED",
+ "description": "At four in the morning the staff checks the beds. There is no staff.",
+ "pinned": "Be honest: WAKE or HIDE? The most voted word starts the next story 👇",
+ "serves": [
+  "WAKE"
+ ],
+ "cover": {
+  "shot": 5,
+  "text": "THIS ONE IS AWAKE"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "dani_litera",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "If you *wake* up before the siren, don't move.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "At four a.m., the staff will check the *beds*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.0,
+     "vol": 0.8
+    },
+    {
+     "s": "siseo",
+     "at": 0.2,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "There is no staff. There never *was*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Footsteps. One bed. Then the *next*.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "pasos",
+     "at": 0.0,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.88,
+      "tam": 0.68
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "approach",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "It listens to us breathe. It likes the *slow* ones.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.32,
+      "y": 0.96,
+      "tam": 0.86
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "twitch",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "It stopped at mine. It leaned *in*.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "geiger_loco",
+   "twist": true,
+   "voice": [
+    {
+     "who": "tape",
+     "text": "This one... is *awake*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "geiger_loco",
+     "at": 0.5,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "puerta_dentro",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "That's when I knew who recorded the *tape*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.5,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *wake* the others... or *hide*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "WAKE",
+    "b": "HIDE"
+   },
+   "pause": 1.0
+  }
+ ]
+}

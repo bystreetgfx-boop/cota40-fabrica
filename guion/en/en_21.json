@@ -1,0 +1,168 @@
+{
+ "id": "en_21",
+ "title": "The phone answered before I asked",
+ "hook_text": "DON'T THINK OF ANYTHING",
+ "description": "I picked up the phone and it answered a question I hadn't asked yet.",
+ "pinned": "Be honest: ANSWER or LOOK? The most voted word starts the next story 👇",
+ "serves": [
+  "ANSWER"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "SHE HAS NO SHADOW"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "telefono",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I picked up the phone and it *answered* my question.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "timbre",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "telefono_colgando",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I hadn't *asked* it yet.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "line",
+     "text": "Yes. He's dead. No. You *can't*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "So I thought of a question I'd never say out *loud*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "dani_litera",
+   "voice": [
+    {
+     "who": "line",
+     "text": "Tonight. While you *sleep*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "puerta_dentro",
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "Who are you talking to? That line was cut in *March*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "twist": true,
+   "voice": [
+    {
+     "who": "line",
+     "text": "Ask her why she has no *shadow*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "mujer",
+      "x": 0.5,
+      "y": 0.9,
+      "tam": 0.6
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "approach",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I should have asked something *else*.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *answer* it... or *look* at her.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "ANSWER",
+    "b": "LOOK"
+   },
+   "pause": 1.0
+  }
+ ]
+}

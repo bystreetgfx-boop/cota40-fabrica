@@ -1,0 +1,186 @@
+{
+ "id": "en_11",
+ "title": "My mother calls the bunker every night",
+ "hook_text": "SHE DIED IN MARCH",
+ "description": "My mother calls every night and I always answer. She died in March. Tonight she asked where the door is.",
+ "pinned": "Be honest: ANSWER or HIDE? The most voted word starts the next story 👇",
+ "serves": [
+  "ANSWER"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "FOUND IT, LOVE"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "telefono",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "My mother calls me every night at *three*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "timbre",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "telefono_colgando",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I always *answer*. She died in March.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "mujer",
+      "x": 0.27,
+      "y": 0.93,
+      "tam": 0.62
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "sway",
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "Are you eating, love? Are you *warm*?",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "She never asked where I was. Until *tonight*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "calle_pueblo",
+    "elementos": [
+     {
+      "tipo": "mujer",
+      "x": 0.5,
+      "y": 0.9,
+      "tam": 0.42
+     },
+     {
+      "tipo": "farola",
+      "x": 0.2,
+      "y": 0.85,
+      "tam": 0.5
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "recede",
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "I'm in the village, love. I can't find the *door*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "So I told her. Of course I told her. She's my *mother*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "puerta_ayuntamiento",
+   "twist": true,
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "Kid. Who have you been giving *directions* to?",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "puerta_pies",
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "Found it, *love*.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.6,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "telefono",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *answer* her... or *hide*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "timbre",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "ANSWER",
+    "b": "HIDE"
+   },
+   "pause": 1.0
+  }
+ ]
+}

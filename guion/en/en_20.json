@@ -1,0 +1,163 @@
+{
+ "id": "en_20",
+ "title": "We have been running since Tuesday",
+ "hook_text": "WRONG WAY OUT",
+ "description": "We ran for the exit. Same corridor, same lamp, same shoe. Then Ramiro touched the wall.",
+ "pinned": "Be honest: RUN or BURN? The most voted word starts the next story 👇",
+ "serves": [
+  "RUN"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "IT BLINKED"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We *ran* for the exit. That was on Tuesday.",
+     "mood": "tense"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "pasos",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "tunel",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Same corridor. Same lamp. Same *footprint*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "bidones",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "So I left my shoe behind, to be *sure*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "An hour later, there it was. Shined. *Laces* tied.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 1.2,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "dani",
+     "text": "Somebody's looking *after* us.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "image": "sala_filtros",
+   "twist": true,
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "It's not a corridor, kid. Touch the wall. It *swallows*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Then the exit light, far ahead...",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.36
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "vanish",
+   "at": 0.6,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "It *blinked*.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *run* back... or *burn* the walls.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "RUN",
+    "b": "BURN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

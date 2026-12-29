@@ -1,0 +1,192 @@
+{
+ "id": "en_10",
+ "title": "If you hear running in the tunnel, run too",
+ "hook_text": "DON'T ASK WHY",
+ "description": "Something runs through our tunnel every night. It isn't chasing us.",
+ "pinned": "Be honest: RUN or HIDE? The most voted word starts the next story 👇",
+ "serves": [
+  "RUN"
+ ],
+ "cover": {
+  "shot": 4,
+  "text": "IT'S RUNNING AWAY"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "tunel",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "If you hear running in this tunnel, *run* too.",
+     "mood": "tense"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "pasos",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "Do not overtake it. Do not let it overtake *you*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.0,
+     "vol": 0.8
+    },
+    {
+     "s": "siseo",
+     "at": 0.2,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Nobody told me which way. So I *stopped*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The footsteps stopped too. Right *beside* me.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.45,
+      "y": 0.88,
+      "tam": 0.7
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "appear",
+   "at": 0.3,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "It was breathing like it had run for *years*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.4,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "Kid, that thing never chased *anybody*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.3
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.3,
+   "twist": true,
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "It's running *away*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.3,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "puerta_dentro",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "And far below us, something new began to *walk*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": 0.8,
+     "vol": 0.6
+    },
+    {
+     "s": "golpe_metal",
+     "at": 1.7,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *run* with it... or *hide*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "RUN",
+    "b": "HIDE"
+   },
+   "pause": 1.0
+  }
+ ]
+}

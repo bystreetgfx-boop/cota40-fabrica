@@ -2,13 +2,13 @@
  "id": "en_03",
  "title": "The phone in the bunker has no cable",
  "hook_text": "DON'T ANSWER IT",
- "description": "The shelter phone was cut off in 1986. Tonight it rings, and the voice on the line knows what happens next. Would you answer or cut it?",
- "pinned": "It's ringing again. ANSWER it or CUT it? ☎️",
+ "description": "The shelter phone was cut off in 1986. Tonight it rings, and the voice on the line knows what happens next. Would you answer or hide?",
+ "pinned": "Be honest: ANSWER or HIDE? The most voted word starts the next story 👇",
  "cover": {
   "shot": 0,
   "text": "IT HAS NO CABLE"
  },
- "source": "reserva",
+ "source": "a mano",
  "shots": [
   {
    "image": "telefono",
@@ -67,7 +67,8 @@
      "at": -0.7,
      "vol": 0.9
     }
-   ]
+   ],
+   "move": "flicker"
   },
   {
    "image": "puerta_pies",
@@ -152,14 +153,16 @@
      "at": 0,
      "vol": 0.6
     }
-   ]
+   ],
+   "move": "blackout",
+   "at": 0.35
   },
   {
    "image": "mano_volante",
    "voice": [
     {
      "who": "narrator",
-     "text": "It's ringing again. Comment *answer*... or *cut*.",
+     "text": "It's ringing again. Comment *answer*... or *hide*.",
      "mood": "normal"
     }
    ],
@@ -167,9 +170,12 @@
    "question": {
     "text": "IT RINGS AGAIN",
     "a": "ANSWER",
-    "b": "CUT"
+    "b": "HIDE"
    },
    "pause": 1.0
   }
+ ],
+ "serves": [
+  "ANSWER"
  ]
 }

@@ -1,0 +1,172 @@
+{
+ "id": "en_08",
+ "title": "We burned him on Monday. He came to dinner.",
+ "hook_text": "HE DOESN'T KNOW",
+ "description": "We burned the body on Monday. On Tuesday he sat down to eat and asked who smelled of smoke.",
+ "pinned": "Be honest: BURN or RUN? The most voted word starts the next story 👇",
+ "serves": [
+  "BURN"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "HE'S BACK"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "hombre",
+      "x": 0.5,
+      "y": 0.85,
+      "tam": 0.55
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "sway",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We *burned* the body on Monday.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "On Tuesday, he sat down to *dinner*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "hombre",
+      "x": 0.27,
+      "y": 0.93,
+      "tam": 0.62
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "twitch",
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "Don't stare. He doesn't know he's *dead*.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "bidones",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "He ate nothing. He just asked who smelled of *smoke*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Nobody answered. Then he looked at my *hands*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "They were black. I don't remember lighting any *fire*.",
+     "mood": "slow"
+    }
+   ]
+  },
+  {
+   "image": "puerta_dentro",
+   "twist": true,
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "Kid. Sit down. We didn't burn *him*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.5,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.86,
+      "tam": 0.66
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "approach",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "We burned *you*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *burn* me again... or *run*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "BURN",
+    "b": "RUN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

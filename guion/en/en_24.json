@@ -1,0 +1,218 @@
+{
+ "id": "en_24",
+ "title": "Nobody told me the bunker had a window",
+ "hook_text": "WE'RE UNDERGROUND",
+ "description": "Forty metres underground there is a window. Every night the same man walks by, a little closer.",
+ "pinned": "Be honest: LOOK or HIDE? The most voted word starts the next story 👇",
+ "serves": [
+  "LOOK"
+ ],
+ "cover": {
+  "shot": 4,
+  "text": "HE'S CLOSER"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "*Look*. A window. Forty metres under the *ground*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "calle_pueblo",
+    "elementos": [
+     {
+      "tipo": "farola",
+      "x": 0.22,
+      "y": 0.85,
+      "tam": 0.5
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "There's a street outside. A streetlight. *Rain*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "I built this place, kid. I never built *that*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "calle_pueblo",
+    "elementos": [
+     {
+      "tipo": "figura",
+      "x": 0.52,
+      "y": 0.8,
+      "tam": 0.24
+     },
+     {
+      "tipo": "farola",
+      "x": 0.22,
+      "y": 0.85,
+      "tam": 0.5
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "cross",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Every night the same man walks by.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "pasos",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "calle_pueblo",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.96,
+      "tam": 0.8
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "approach",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Every night, he's *closer*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "dibujo_nerea",
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "He wrote on the glass. It's not *backwards*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Then he's on the *inside*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.36
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.4,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "So where are *we*?",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.74,
+      "y": 0.62,
+      "tam": 0.5
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *look* out... or *hide*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "LOOK",
+    "b": "HIDE"
+   },
+   "pause": 1.0
+  }
+ ]
+}

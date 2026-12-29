@@ -1,0 +1,182 @@
+{
+ "id": "en_13",
+ "title": "The bunker tape has a second side",
+ "hook_text": "DON'T FLIP THE TAPE",
+ "description": "Side one tells us how to survive. We listened to side two. It isn't for us.",
+ "pinned": "Be honest: LISTEN or BURN? The most voted word starts the next story 👇",
+ "serves": [
+  "LISTEN"
+ ],
+ "cover": {
+  "shot": 5,
+  "text": "IT'S FOR THEM"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The survival tape has a second side. We *listened*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.0,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "Good evening. This side is not for *them*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "There are four of them. They sleep at *eleven*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "dani_litera",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "The one who locks the door is always *tired*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I lock the door. It was five to *eleven*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.34
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.4,
+   "twist": true,
+   "voice": [
+    {
+     "who": "tape",
+     "text": "Thank you for waiting so *long* down there.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "rejilla",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "You may come up *now*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.7,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.88,
+      "tam": 0.7
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "enter",
+   "at": 0.2,
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "Did somebody turn the tape *over*?",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "bidones",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *listen* to the end... or *burn* it.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "LISTEN",
+    "b": "BURN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

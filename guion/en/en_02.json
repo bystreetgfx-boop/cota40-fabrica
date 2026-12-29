@@ -3,12 +3,12 @@
  "title": "We counted the people in the bunker twice",
  "hook_text": "ONE TOO MANY",
  "description": "Four people went down into the shelter. Tonight there are five, and everybody remembers everybody. Would you count again or hide?",
- "pinned": "Five people. Four went in. Would you COUNT again or HIDE? 👀",
+ "pinned": "Be honest: COUNT or HIDE? The most voted word starts the next story 👇",
  "cover": {
   "shot": 5,
   "text": "WHO IS THE FIFTH?"
  },
- "source": "reserva",
+ "source": "a mano",
  "shots": [
   {
    "image": "tres_siluetas",
@@ -101,7 +101,8 @@
      "vol": 0.7
     }
    ],
-   "twist": true
+   "twist": true,
+   "move": "approach"
   },
   {
    "image": "espalda_puerta",
@@ -128,7 +129,8 @@
      "at": -0.4,
      "vol": 0.8
     }
-   ]
+   ],
+   "move": "flicker"
   },
   {
    "image": "tunel",
@@ -147,5 +149,8 @@
    },
    "pause": 1.0
   }
+ ],
+ "serves": [
+  "COUNT"
  ]
 }

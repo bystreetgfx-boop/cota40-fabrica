@@ -2,13 +2,13 @@
  "id": "en_06",
  "title": "Everyone in my village is facing the wall",
  "hook_text": "THEY'RE ALL AWAKE",
- "description": "I left the shelter after three days. The whole village is home, standing in the dark, facing the wall. Would you knock or leave?",
- "pinned": "One of them just moved. KNOCK or LEAVE? 🏚️",
+ "description": "I left the shelter after three days. The whole village is home, standing in the dark, facing the wall. Would you open that door or run?",
+ "pinned": "Be honest: OPEN or RUN? The most voted word starts the next story 👇",
  "cover": {
   "shot": 1,
   "text": "DON'T LOOK IN"
  },
- "source": "reserva",
+ "source": "a mano",
  "shots": [
   {
    "image": "balcon_calle",
@@ -52,7 +52,8 @@
      "text": "In every house. *Facing* the wall.",
      "mood": "normal"
     }
-   ]
+   ],
+   "move": "sway"
   },
   {
    "compose": {
@@ -186,7 +187,9 @@
      "at": 0,
      "vol": 0.5
     }
-   ]
+   ],
+   "move": "rise",
+   "at": 0.25
   },
   {
    "image": "espalda_puerta",
@@ -210,17 +213,20 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Comment *knock* on my door... or *leave*.",
+     "text": "Comment *open* my door... or *run*.",
      "mood": "normal"
     }
    ],
    "sounds": [],
    "question": {
     "text": "WHAT WOULD YOU DO?",
-    "a": "KNOCK",
-    "b": "LEAVE"
+    "a": "OPEN",
+    "b": "RUN"
    },
    "pause": 1.0
   }
+ ],
+ "serves": [
+  "LOOK"
  ]
 }

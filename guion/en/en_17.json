@@ -1,0 +1,166 @@
+{
+ "id": "en_17",
+ "title": "The scratching under our floor stopped",
+ "hook_text": "QUIET IS WORSE",
+ "description": "It scratched under the floor for three years. We slept like babies. Last night it went quiet.",
+ "pinned": "Be honest: OPEN or LISTEN? The most voted word starts the next story 👇",
+ "serves": [
+  "OPEN",
+  "LISTEN"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "IT'S LISTENING"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "rejilla",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Never *open* this grate when it's quiet. *Listen* first.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "aranazo",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "If it is scratching, you are *safe*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.0,
+     "vol": 0.8
+    },
+    {
+     "s": "aranazo",
+     "at": 0.4,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "dani_litera",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "It scratched for three years. We slept like *babies*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "aranazo",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Last night, it went *quiet*.",
+     "mood": "slow"
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "Quiet means it isn't *under* us anymore.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We checked the beds. The doors. The barrels. *Nothing*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "sala_filtros",
+   "twist": true,
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "Did you check the *ceiling*?",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "aranazo",
+     "at": -0.9,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.9,
+      "tam": 0.8
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.35,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Why is it being so *quiet*?",
+     "mood": "whisper"
+    },
+    {
+     "who": "nerea",
+     "text": "It's *listening*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "puerta_dentro",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *open* the grate... or *listen*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "OPEN",
+    "b": "LISTEN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

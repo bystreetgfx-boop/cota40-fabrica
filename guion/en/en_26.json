@@ -1,0 +1,195 @@
+{
+ "id": "en_26",
+ "title": "We buried my father facing down",
+ "hook_text": "HE DUG THE WRONG WAY",
+ "description": "We dug up my father. He was buried face down, on purpose, and his box had a hole in it.",
+ "pinned": "Be honest: DIG or BURN? The most voted word starts the next story 👇",
+ "serves": [
+  "DIG"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "CAN'T SLEEP?"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "campo",
+    "elementos": [
+     {
+      "tipo": "cruz",
+      "x": 0.5,
+      "y": 0.8,
+      "tam": 0.35
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We *dug* up my father. He was facing *down*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "iglesia",
+    "elementos": [
+     {
+      "tipo": "viejo",
+      "x": 0.5,
+      "y": 0.88,
+      "tam": 0.6
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "That's how we did it in eighty six.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "So if they dig, they dig the wrong *way*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo",
+    "elementos": [],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The bottom of his box was *gone*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "tunel",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "A tunnel. Smooth. Still *warm*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I followed it on the map. It passes under the *bunker*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "rejilla",
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "It stops under my *bed*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "aranazo",
+     "at": 0.0,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.72,
+      "y": 0.8,
+      "tam": 0.26
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.3,
+   "voice": [
+    {
+     "who": "line",
+     "text": "Hello, sweetheart. Can't *sleep*?",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *dig*... or *burn* the bed.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "DIG",
+    "b": "BURN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "id": "en_14",
+ "title": "He only moves when nobody is watching",
+ "hook_text": "DON'T LOOK AWAY",
+ "description": "There is a man in the corner of the bunker. As long as somebody looks at him, he stays there.",
+ "pinned": "Be honest: LOOK or RUN? The most voted word starts the next story 👇",
+ "serves": [
+  "LOOK"
+ ],
+ "cover": {
+  "shot": 0,
+  "text": "DON'T BLINK"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.3,
+      "y": 0.93,
+      "tam": 0.74
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Whatever happens, don't *look* away from him.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.72,
+      "tam": 0.34
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The first night, he was at the end of the *hall*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Then the power failed. For one *second*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.4,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.92,
+      "tam": 0.8
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "approach",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "One second was *enough*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "So we take turns. One sleeps. One *watches*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "dani_litera",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I woke up. Lucia's chair was *empty*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "puerta_pies",
+   "twist": true,
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "I'm here. Behind you. Keep looking at *him*.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.28,
+      "y": 0.92,
+      "tam": 0.7
+     },
+     {
+      "tipo": "figura_alta",
+      "x": 0.72,
+      "y": 0.95,
+      "tam": 0.78
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "appear",
+   "at": 0.35,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Lucia... how many of him are *there*?",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *look* at him... or *run*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "LOOK",
+    "b": "RUN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

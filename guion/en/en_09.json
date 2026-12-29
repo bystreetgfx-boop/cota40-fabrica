@@ -1,0 +1,180 @@
+{
+ "id": "en_09",
+ "title": "The little girl always wins at hide and seek",
+ "hook_text": "WHO ELSE IS HIDING?",
+ "description": "We played hide and seek in the bunker. I found her in ten seconds. She told me to find the other one.",
+ "pinned": "Be honest: HIDE or LOOK? The most voted word starts the next story 👇",
+ "serves": [
+  "HIDE"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "DON'T TURN AROUND"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We played *hide* and seek in the bunker. Once.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "sala_filtros",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I counted to forty, with my eyes *closed*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "nino",
+      "x": 0.62,
+      "y": 0.94,
+      "tam": 0.6
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "appear",
+   "at": 0.35,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I found Nerea in ten *seconds*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "nino",
+      "x": 0.5,
+      "y": 0.92,
+      "tam": 0.7
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "You found me. Now find the *other* one.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "What other one?",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "pasos",
+     "at": 0.2,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "dibujo_nerea",
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "The one who was counting *with* you.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "tunel",
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I counted alone. But I remember two *voices*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.3,
+      "y": 0.93,
+      "tam": 0.76
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "rise",
+   "at": 0.2,
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "Don't turn around. It thinks you're still *playing*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.3,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "puerta_pies",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *hide* again... or *look* behind you.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "HIDE",
+    "b": "LOOK"
+   },
+   "pause": 1.0
+  }
+ ]
+}

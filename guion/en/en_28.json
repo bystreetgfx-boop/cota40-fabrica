@@ -1,0 +1,186 @@
+{
+ "id": "en_28",
+ "title": "When the siren sounds, cover the water",
+ "hook_text": "IT LOOKS UP",
+ "description": "Ten seconds to hide when the siren sounds. Cover the mirrors. Cover the water. I left one barrel open.",
+ "pinned": "Be honest: LOOK or HIDE? The most voted word starts the next story 👇",
+ "serves": [
+  "LOOK",
+  "HIDE"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "BEHIND ME"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "pasillo",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "When the siren sounds, you have ten seconds to *hide*.",
+     "mood": "tense"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "alerta",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "Cover every mirror. Cover the *water*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.0,
+     "vol": 0.8
+    },
+    {
+     "s": "siseo",
+     "at": 0.2,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Why the water?",
+     "mood": "normal"
+    },
+    {
+     "who": "ramiro",
+     "text": "Because it *looks* up, kid.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "bidones",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I covered every barrel but *one*. I was thirsty.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Lights out. I held my breath over the *water*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "My reflection was already *there*, looking at me.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "mujer",
+      "x": 0.5,
+      "y": 0.92,
+      "tam": 0.68
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "twitch",
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "It wasn't holding its *breath*. It was screaming.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.9,
+      "tam": 0.8
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "appear",
+   "at": 0.4,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "And pointing *behind* me.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.8,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *look*... or *hide*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "LOOK",
+    "b": "HIDE"
+   },
+   "pause": 1.0
+  }
+ ]
+}

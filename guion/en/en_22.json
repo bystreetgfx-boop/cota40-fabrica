@@ -1,0 +1,176 @@
+{
+ "id": "en_22",
+ "title": "There is one more bed every morning",
+ "hook_text": "WHO ARE THEY FOR?",
+ "description": "Every morning there is one more bed in the bunker, with a name on it. By night, that person arrives.",
+ "pinned": "Be honest: COUNT or OPEN? The most voted word starts the next story 👇",
+ "serves": [
+  "COUNT"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "THEY'RE COMING"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I *count* the beds every morning. Today there's one *more*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "dani_litera",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Clean sheets. A name card. Always somebody *new*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "Please prepare for the *arrivals*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.0,
+     "vol": 0.8
+    },
+    {
+     "s": "siseo",
+     "at": 0.2,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "puerta_dentro",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Monday's card said Daniel. By night, somebody *knocked*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.9,
+     "vol": 0.8
+    },
+    {
+     "s": "golpe_metal",
+     "at": -0.4,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "puerta_abierta",
+   "move": "approach",
+   "voice": [
+    {
+     "who": "dani",
+     "text": "How did you know my *name*?",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "bidones",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Wednesday, twenty beds. Thursday, *sixty*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "balcon_calle",
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "That's everyone in my *village*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "iglesia",
+    "elementos": [
+     {
+      "tipo": "multitud",
+      "x": 0.5,
+      "y": 0.84,
+      "tam": 0.46
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "sway",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Tonight the cards are blank. It stopped *asking* names.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *count* the beds... or *open* the door.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "COUNT",
+    "b": "OPEN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

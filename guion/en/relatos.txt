@@ -1,0 +1,293 @@
+# Relatos escritos a mano. Se convierten en guion/en/en_XX.json con:  python motor/compilar_relatos.py
+# = id | título | rótulo del gancho | PALABRA/PALABRA | palabras que ganan y llevan a este relato | plano de portada, texto de portada
+# ~ descripción
+# escena [movimiento[:momento]] [TWIST] > voz[.tono]: texto  || voz: texto   ; sonido@segundo:volumen, ...
+# escena = una imagen ya dibujada, o fondo+elemento(x,y,tamaño)+elemento(...)
+# voces: n narradora, t cinta, d Dani, r Ramiro, k Nerea, l Lucía, p línea de teléfono
+
+= 07 | I opened the door. I was already outside. | THAT'S ME OUTSIDE | OPEN/HIDE | OPEN | 0, WHICH ONE IS ME?
+~ I opened the bunker door and I was standing outside, asking to come home.
+puerta_abierta approach > n.tense: I *opened* the bunker door. I was standing outside. ; golpe_grave@0.1:0.8
+espalda_puerta > n: Same face. Same scar. But *tired*, like it had walked for years.
+pasillo > n.whisper: Don't let me *in*, it said. Not until you check. ; viento@0:0.4
+radiocasete > t: If you meet yourself, the one *inside* is the copy. ; clac_casete@0:0.8, siseo@0.2:0.4
+tres_siluetas > n: Everybody took one step *away* from me.
+geiger_loco TWIST > n: So I pointed the Geiger counter at my own *chest*. ; geiger_loco@0.6:0.9
+puerta_pies > n.whisper: Now you know. Let me come *home*. ; golpe_metal@-0.6:0.6
+mano_volante > n: Comment *open* the door... or *hide* from yourself.
+
+= 08 | We burned him on Monday. He came to dinner. | HE DOESN'T KNOW | BURN/RUN | BURN | 7, HE'S BACK
+~ We burned the body on Monday. On Tuesday he sat down to eat and asked who smelled of smoke.
+hospital+hombre(0.5,0.85,0.55) sway > n: We *burned* the body on Monday.
+tres_siluetas > n: On Tuesday, he sat down to *dinner*. ; golpe_grave@0:0.6
+dormitorio+hombre(0.27,0.93,0.62) twitch > l.whisper: Don't stare. He doesn't know he's *dead*.
+bidones > n: He ate nothing. He just asked who smelled of *smoke*.
+pasillo_apagado flicker > n: Nobody answered. Then he looked at my *hands*.
+espalda_puerta > n.slow: They were black. I don't remember lighting any *fire*.
+puerta_dentro TWIST > r: Kid. Sit down. We didn't burn *him*. ; golpe_metal@-0.5:0.7
+hospital+figura_alta(0.5,0.86,0.66) approach > r.slow: We burned *you*. ; susurro@0:0.6
+palanca > n: Comment *burn* me again... or *run*.
+
+= 09 | The little girl always wins at hide and seek | WHO ELSE IS HIDING? | HIDE/LOOK | HIDE | 7, DON'T TURN AROUND
+~ We played hide and seek in the bunker. I found her in ten seconds. She told me to find the other one.
+pasillo > n: We played *hide* and seek in the bunker. Once.
+sala_filtros > n: I counted to forty, with my eyes *closed*. ; siseo@0:0.4
+dormitorio+nino(0.62,0.94,0.6) appear:0.35 > n: I found Nerea in ten *seconds*.
+interior_casa+nino(0.5,0.92,0.7) > k: You found me. Now find the *other* one.
+pasillo_apagado flicker > n: What other one? ; pasos@0.2:0.5
+dibujo_nerea > k: The one who was counting *with* you.
+tunel TWIST > n.slow: I counted alone. But I remember two *voices*. ; golpe_grave@0:0.8
+dormitorio+figura_alta(0.3,0.93,0.76) rise:0.2 > k: Don't turn around. It thinks you're still *playing*. ; susurro@0.3:0.6
+puerta_pies > n: Comment *hide* again... or *look* behind you.
+
+= 10 | If you hear running in the tunnel, run too | DON'T ASK WHY | RUN/HIDE | RUN | 4, IT'S RUNNING AWAY
+~ Something runs through our tunnel every night. It isn't chasing us.
+tunel > n.tense: If you hear running in this tunnel, *run* too. ; pasos@0:0.8
+radiocasete > t: Do not overtake it. Do not let it overtake *you*. ; clac_casete@0:0.8, siseo@0.2:0.4
+pasillo > n: Nobody told me which way. So I *stopped*.
+pasillo_apagado > n: The footsteps stopped too. Right *beside* me. ; golpe_grave@0:0.7
+hospital+figura_alta(0.45,0.88,0.7) appear:0.3 > n: It was breathing like it had run for *years*. ; susurro@0.4:0.7
+palanca > r: Kid, that thing never chased *anybody*.
+pozo_dentro+ojos(0.5,0.5,0.3) blackout:0.3 TWIST > r.slow: It's running *away*. ; golpe_grave@0.3:0.9
+puerta_dentro > n: And far below us, something new began to *walk*. ; golpe_metal@0.8:0.6, golpe_metal@1.7:0.8
+mano_volante > n: Comment *run* with it... or *hide*.
+
+= 11 | My mother calls the bunker every night | SHE DIED IN MARCH | ANSWER/HIDE | ANSWER | 7, FOUND IT, LOVE
+~ My mother calls every night and I always answer. She died in March. Tonight she asked where the door is.
+telefono > n: My mother calls me every night at *three*. ; timbre@0:0.7
+telefono_colgando > n: I always *answer*. She died in March.
+dormitorio+mujer(0.27,0.93,0.62) sway > l.slow: Are you eating, love? Are you *warm*? ; siseo@0:0.4
+pasillo > n: She never asked where I was. Until *tonight*.
+calle_pueblo+mujer(0.5,0.9,0.42)+farola(0.2,0.85,0.5) recede > l: I'm in the village, love. I can't find the *door*. ; viento@0:0.5
+espalda_puerta > n: So I told her. Of course I told her. She's my *mother*.
+puerta_ayuntamiento TWIST > r: Kid. Who have you been giving *directions* to? ; golpe_grave@0:0.8
+puerta_pies > l.whisper: Found it, *love*. ; golpe_metal@-0.6:0.9
+telefono > n: Comment *answer* her... or *hide*. ; timbre@0:0.4
+
+= 12 | Never count the stairs on the way back up | ONE STEP TOO MANY | COUNT/RUN | COUNT | 7, IT MOVED
+~ Two hundred steps down to the bunker. Two hundred and one going back up. One of them is warm.
+tunel > n: Two hundred steps down to the bunker. *Count* them.
+puerta_ayuntamiento > n: Going back up, there are two hundred and *one*. ; viento@0:0.4
+palanca > r: Don't step on the extra one. It's *new*.
+pasillo > n: How do I know which one it is?
+pozo_dentro > r.slow: It's *warm*. ; golpe_grave@0:0.8
+pasillo_apagado flicker > n: The lights died. I climbed barefoot. Cold. Cold. *Cold*. ; pasos@0:0.7
+espalda_puerta TWIST > n.slow: Warm. And it *moved* when I stood on it. ; susurro@0:0.7
+pozo_dentro+ojos(0.5,0.5,0.34) blackout:0.35 > n.whisper: Every step after that was warm *too*.
+mano_volante > n: Comment *count* them again... or *run*.
+
+= 13 | The bunker tape has a second side | DON'T FLIP THE TAPE | LISTEN/BURN | LISTEN | 5, IT'S FOR THEM
+~ Side one tells us how to survive. We listened to side two. It isn't for us.
+radiocasete > n: The survival tape has a second side. We *listened*. ; clac_casete@0:0.9
+pasillo > t: Good evening. This side is not for *them*. ; siseo@0:0.4
+tres_siluetas > t: There are four of them. They sleep at *eleven*.
+dani_litera > t.slow: The one who locks the door is always *tired*. ; siseo@0:0.3
+espalda_puerta > n: I lock the door. It was five to *eleven*. ; golpe_grave@0:0.6
+pozo_dentro+ojos(0.5,0.5,0.34) blackout:0.4 TWIST > t: Thank you for waiting so *long* down there. ; susurro@0:0.6
+rejilla > t.slow: You may come up *now*. ; golpe_metal@-0.7:0.9
+hospital+figura_alta(0.5,0.88,0.7) enter:0.2 > l.whisper: Did somebody turn the tape *over*?
+bidones > n: Comment *listen* to the end... or *burn* it.
+
+= 14 | He only moves when nobody is watching | DON'T LOOK AWAY | LOOK/RUN | LOOK | 0, DON'T BLINK
+~ There is a man in the corner of the bunker. As long as somebody looks at him, he stays there.
+dormitorio+figura_alta(0.3,0.93,0.74) > n.whisper: Whatever happens, don't *look* away from him.
+hospital+figura_alta(0.5,0.72,0.34) > n: The first night, he was at the end of the *hall*.
+pasillo_apagado flicker > n: Then the power failed. For one *second*. ; golpe_grave@0.4:0.8
+hospital+figura_alta(0.5,0.92,0.8) approach > n: One second was *enough*. ; susurro@0:0.6
+tres_siluetas > l: So we take turns. One sleeps. One *watches*.
+dani_litera > n: I woke up. Lucia's chair was *empty*.
+puerta_pies TWIST > l.whisper: I'm here. Behind you. Keep looking at *him*. ; golpe_grave@0:0.7
+interior_casa+figura_alta(0.28,0.92,0.7)+figura_alta(0.72,0.95,0.78) appear:0.35 > n.whisper: Lucia... how many of him are *there*?
+palanca > n: Comment *look* at him... or *run*.
+
+= 15 | If you wake up early, pretend you didn't | KEEP YOUR EYES CLOSED | WAKE/HIDE | WAKE | 5, THIS ONE IS AWAKE
+~ At four in the morning the staff checks the beds. There is no staff.
+dani_litera > n.whisper: If you *wake* up before the siren, don't move.
+radiocasete > t: At four a.m., the staff will check the *beds*. ; clac_casete@0:0.8, siseo@0.2:0.4
+pasillo > n: There is no staff. There never *was*.
+pasillo_apagado flicker > n.whisper: Footsteps. One bed. Then the *next*. ; pasos@0:0.9
+hospital+figura_alta(0.5,0.88,0.68) approach > n.whisper: It listens to us breathe. It likes the *slow* ones. ; susurro@0:0.5
+dormitorio+figura_alta(0.32,0.96,0.86) twitch > n.whisper: It stopped at mine. It leaned *in*.
+geiger_loco TWIST > t.slow: This one... is *awake*. ; geiger_loco@0.5:0.8
+puerta_dentro > n: That's when I knew who recorded the *tape*. ; golpe_metal@-0.5:0.8
+mano_volante > n: Comment *wake* the others... or *hide*.
+
+= 16 | We dug for water and hit a door | IT OPENS FROM BELOW | DIG/RUN | DIG | 6, IT RANG
+~ Three metres under the bunker the shovel hit a door. An old one. With a bell.
+pozo > n: We *dug* for water under the bunker. ; golpe_metal@0.5:0.5
+rejilla > n: Three metres down, the shovel hit *wood*. ; golpe_metal@1.1:0.9
+dibujo_trampilla > r: That's a door, kid. An old one. With a *bell*.
+pasillo > n: Who puts a bell on a *buried* door?
+palanca > r.slow: Somebody who wants to know when it's *answered*.
+espalda_puerta > n: We covered it. Nobody touched the *bell*.
+pozo_dentro+ojos(0.5,0.5,0.34) blackout:0.4 TWIST > n.slow: That night, it rang from *below*. ; timbre@0:0.8
+interior_casa+nino(0.5,0.92,0.7) sway > k: They say thank you. They were only *halfway*. ; susurro@0:0.5
+tunel > n: Comment *dig*... or *run*.
+
+= 17 | The scratching under our floor stopped | QUIET IS WORSE | OPEN/LISTEN | OPEN, LISTEN | 7, IT'S LISTENING
+~ It scratched under the floor for three years. We slept like babies. Last night it went quiet.
+rejilla > n: Never *open* this grate when it's quiet. *Listen* first. ; aranazo@0:0.8
+radiocasete > t: If it is scratching, you are *safe*. ; clac_casete@0:0.8, aranazo@0.4:0.4
+dani_litera > n: It scratched for three years. We slept like *babies*. ; aranazo@0:0.5
+pasillo_apagado > n.slow: Last night, it went *quiet*.
+palanca > r: Quiet means it isn't *under* us anymore.
+tres_siluetas > n: We checked the beds. The doors. The barrels. *Nothing*.
+sala_filtros TWIST > k: Did you check the *ceiling*? ; aranazo@-0.9:0.9
+hospital+figura_alta(0.5,0.9,0.8) blackout:0.35 > n.whisper: Why is it being so *quiet*? || k: It's *listening*.
+puerta_dentro > n: Comment *open* the grate... or *listen*.
+
+= 18 | I burned my sister's coat. It came back. | STILL WARM | BURN/OPEN | BURN | 7, THERE'S FORTY OF US
+~ I burned my sister's coat twice. Then I left it outside with a note, and someone wrote back.
+interior_casa+mujer(0.73,0.92,0.62) > n: I *burned* my sister's coat. It's hanging here again.
+espalda_puerta > n: Still warm. Still smelling of *smoke*. ; golpe_grave@0:0.5
+tres_siluetas > l: Maybe somebody's cold, and too polite to *ask*.
+puerta_dentro > n: So I left it outside, with a note. *Keep* it. ; golpe_metal@-0.5:0.6
+puerta_pies > n: In the morning the coat was gone. The note said thank *you*. ; viento@0:0.4
+bidones > n.slow: And under that: *we* also need shoes.
+calle_pueblo+multitud(0.55,0.86,0.42) recede TWIST > n.whisper: *We*. ; golpe_grave@0:0.9
+puerta_abierta approach > d: Hello? There's forty of us out here. It's so *cold*. ; viento@0:0.5
+mano_volante > n: Comment *burn* everything... or *open* the door.
+
+= 19 | Twelve of us held hands in the dark | COUNT THE HANDS | HIDE/RUN | HIDE, COUNT | 6, WHO IS HOLDING MY HAND?
+~ Twelve of us hid in the filter room, holding hands in the dark. Then I remembered where I was standing.
+dormitorio+ojos(0.72,0.8,0.24) blackout:0.5 > n.whisper: Don't *hide* under the bed. It's *taken*.
+radiocasete > t: In an emergency, hide in the *filter* room. ; clac_casete@0:0.8, alerta@0.3:0.25
+sala_filtros > n: Twelve of us, in the dark, holding *hands*. ; siseo@0:0.4
+tres_siluetas > l.whisper: Squeeze once, so we know you're *alive*.
+pasillo_apagado flicker > n: *Count* them. Eleven squeezes. Then it was my turn.
+espalda_puerta > n: Left hand, *squeeze*. Right hand, squeeze.
+hospital+figura_alta(0.5,0.9,0.78) appear:0.5 TWIST > n.slow: Then I remembered. I was at the *end* of the line. ; golpe_grave@1.4:0.9
+pozo_dentro+ojos(0.5,0.5,0.34) > l.whisper: Who's still *squeezing*? ; susurro@0:0.6
+tunel > n: Comment *hide*... or *run*.
+
+= 20 | We have been running since Tuesday | WRONG WAY OUT | RUN/BURN | RUN | 7, IT BLINKED
+~ We ran for the exit. Same corridor, same lamp, same shoe. Then Ramiro touched the wall.
+pasillo > n.tense: We *ran* for the exit. That was on Tuesday. ; pasos@0:0.8
+tunel > n: Same corridor. Same lamp. Same *footprint*.
+bidones > n: So I left my shoe behind, to be *sure*.
+espalda_puerta > n: An hour later, there it was. Shined. *Laces* tied. ; golpe_grave@1.2:0.6
+tres_siluetas > d: Somebody's looking *after* us. ; siseo@0:0.3
+sala_filtros TWIST > r: It's not a corridor, kid. Touch the wall. It *swallows*. ; golpe_grave@0:0.8
+pasillo_apagado flicker > n: Then the exit light, far ahead... ; susurro@0:0.5
+pozo_dentro+ojos(0.5,0.5,0.36) vanish:0.6 > n.whisper: It *blinked*.
+palanca > n: Comment *run* back... or *burn* the walls.
+
+= 21 | The phone answered before I asked | DON'T THINK OF ANYTHING | ANSWER/LOOK | ANSWER | 7, SHE HAS NO SHADOW
+~ I picked up the phone and it answered a question I hadn't asked yet.
+telefono > n: I picked up the phone and it *answered* my question. ; timbre@0:0.6
+telefono_colgando > n: I hadn't *asked* it yet.
+pasillo > p: Yes. He's dead. No. You *can't*. ; siseo@0:0.4
+espalda_puerta > n: So I thought of a question I'd never say out *loud*.
+dani_litera > p.slow: Tonight. While you *sleep*. ; golpe_grave@0:0.7
+puerta_dentro > l: Who are you talking to? That line was cut in *March*. ; golpe_metal@0:0.5
+pasillo_apagado TWIST > p: Ask her why she has no *shadow*. ; siseo@0:0.4
+hospital+mujer(0.5,0.9,0.6) approach > n.whisper: I should have asked something *else*. ; susurro@0:0.6
+mano_volante > n: Comment *answer* it... or *look* at her.
+
+= 22 | There is one more bed every morning | WHO ARE THEY FOR? | COUNT/OPEN | COUNT | 7, THEY'RE COMING
+~ Every morning there is one more bed in the bunker, with a name on it. By night, that person arrives.
+hospital > n: I *count* the beds every morning. Today there's one *more*.
+dani_litera > n: Clean sheets. A name card. Always somebody *new*.
+radiocasete > t: Please prepare for the *arrivals*. ; clac_casete@0:0.8, siseo@0.2:0.4
+puerta_dentro > n: Monday's card said Daniel. By night, somebody *knocked*. ; golpe_metal@-0.9:0.8, golpe_metal@-0.4:0.7
+puerta_abierta approach > d: How did you know my *name*? ; viento@0:0.4
+bidones > n: Wednesday, twenty beds. Thursday, *sixty*.
+balcon_calle TWIST > n.slow: That's everyone in my *village*. ; golpe_grave@0:0.8
+iglesia+multitud(0.5,0.84,0.46) sway > n.whisper: Tonight the cards are blank. It stopped *asking* names. ; susurro@0:0.5
+mano_volante > n: Comment *count* the beds... or *open* the door.
+
+= 23 | Something under the floor learned to talk | IT SOUNDS LIKE YOU | LISTEN/ANSWER | LISTEN, ANSWER | 6, SAME VOICE
+~ First it breathed. Then it coughed like Ramiro. Last night it said my name.
+rejilla > n: *Listen*. Something under the floor is learning to *talk*. ; aranazo@0:0.5
+pozo_dentro > n: The first night, it only *breathed*. ; susurro@0:0.7
+palanca > n: The second night, it coughed like *Ramiro*. || r: Not funny, kid.
+pasillo_apagado > n: The third night, it said good *night*. We all *answered*. ; golpe_grave@0:0.6
+interior_casa+nino(0.5,0.92,0.7) > k: It's good at *you* now.
+espalda_puerta > n: I leaned down and said hello. ; siseo@0:0.3
+pozo_dentro+ojos(0.5,0.5,0.36) blackout:0.3 TWIST > n.slow: It said hello. Same voice. Same *fear*. ; golpe_grave@0:0.8
+pasillo > l: Why are you calling me from *downstairs*? ; golpe_metal@-0.4:0.6
+telefono_colgando > n: Comment *listen*... or *answer* it.
+
+= 24 | Nobody told me the bunker had a window | WE'RE UNDERGROUND | LOOK/HIDE | LOOK | 4, HE'S CLOSER
+~ Forty metres underground there is a window. Every night the same man walks by, a little closer.
+interior_casa > n: *Look*. A window. Forty metres under the *ground*.
+calle_pueblo+farola(0.22,0.85,0.5) > n: There's a street outside. A streetlight. *Rain*. ; viento@0:0.5
+tres_siluetas > r: I built this place, kid. I never built *that*.
+calle_pueblo+figura(0.52,0.8,0.24)+farola(0.22,0.85,0.5) cross > n: Every night the same man walks by. ; pasos@0:0.6
+calle_pueblo+figura_alta(0.5,0.96,0.8) approach > n: Every night, he's *closer*. ; golpe_grave@0:0.7
+dibujo_nerea > k: He wrote on the glass. It's not *backwards*.
+espalda_puerta TWIST > n.slow: Then he's on the *inside*. ; golpe_grave@0:0.8
+pozo_dentro+ojos(0.5,0.5,0.36) blackout:0.4 > n.whisper: So where are *we*? ; susurro@0:0.6
+interior_casa+figura_alta(0.74,0.62,0.5) > n: Comment *look* out... or *hide*.
+
+= 25 | Dani gives directions in his sleep | DON'T WAKE HIM | WAKE/HIDE | WAKE | 7, THE HANDLE TURNED
+~ Never wake Dani when he talks in his sleep. He isn't dreaming. He's giving directions.
+dani_litera > n: Never *wake* Dani when he's talking.
+rejilla > d.slow: Third step. Loose board. *Careful*. ; siseo@0:0.3
+pasillo > n: I laughed. Then I heard the board *creak*. ; clic@1.3:0.9
+pasillo_apagado flicker > d.slow: Left at the pipes. She's in the first *bed*. ; pasos@0:0.7
+espalda_puerta > n.slow: *I'm* in the first bed. ; golpe_grave@0:0.8
+tres_siluetas TWIST > l.whisper: He's not dreaming. He's giving *directions*.
+puerta_pies > d.slow: That's the door. She's awake now. Be *nice*. ; golpe_metal@-0.6:0.7
+dormitorio+figura_alta(0.3,0.93,0.78) enter:0.25 > n.whisper: The handle *turned*. ; volante@0:0.7
+mano_volante > n: Comment *wake* him... or *hide*.
+
+= 26 | We buried my father facing down | HE DUG THE WRONG WAY | DIG/BURN | DIG | 7, CAN'T SLEEP?
+~ We dug up my father. He was buried face down, on purpose, and his box had a hole in it.
+campo+cruz(0.5,0.8,0.35) > n: We *dug* up my father. He was facing *down*. ; viento@0:0.5
+iglesia+viejo(0.5,0.88,0.6) > r: That's how we did it in eighty six.
+palanca > r.slow: So if they dig, they dig the wrong *way*. ; golpe_grave@0:0.7
+pozo > n: The bottom of his box was *gone*. ; golpe_metal@0:0.5
+tunel > n: A tunnel. Smooth. Still *warm*. ; susurro@0:0.5
+espalda_puerta > n: I followed it on the map. It passes under the *bunker*.
+rejilla TWIST > n.slow: It stops under my *bed*. ; aranazo@0:0.9
+dormitorio+ojos(0.72,0.8,0.26) blackout:0.3 > p.slow: Hello, sweetheart. Can't *sleep*? ; susurro@0:0.5
+mano_volante > n: Comment *dig*... or *burn* the bed.
+
+= 27 | A little girl is asking to come in | TOO TALL FOR SIX | OPEN/RUN | OPEN | 6, I CAN BE SMALLER
+~ A six year old is knocking on the bunker door. I looked under it. The shoes were empty.
+puerta_dentro > k: Please *open*. I'm only *six*. ; golpe_metal@0:0.7
+puerta_pies > n: I looked under the door. A child's *shoes*.
+tres_siluetas > l: Ask her something only a child would *know*.
+espalda_puerta > n: What do you want to be when you grow up? ; viento@0:0.3
+pasillo_apagado > k.slow: *Inside*. ; golpe_grave@0:0.9
+puerta_pies > n.slow: I looked again. There were no feet in the *shoes*. ; susurro@0:0.6
+hospital+figura_alta(0.5,0.9,0.86) recede TWIST > k.slow: I can be *smaller*, if that helps. ; golpe_grave@0:0.7
+geiger_loco > n: Then the door started to *bend*. ; geiger_loco@0:0.8, golpe_metal@-0.5:0.9
+mano_volante > n: Comment *open*... or *run*.
+
+= 28 | When the siren sounds, cover the water | IT LOOKS UP | LOOK/HIDE | LOOK, HIDE | 7, BEHIND ME
+~ Ten seconds to hide when the siren sounds. Cover the mirrors. Cover the water. I left one barrel open.
+pasillo flicker > n.tense: When the siren sounds, you have ten seconds to *hide*. ; alerta@0:0.5
+radiocasete > t: Cover every mirror. Cover the *water*. ; clac_casete@0:0.8, siseo@0.2:0.4
+palanca > n: Why the water? || r: Because it *looks* up, kid.
+bidones > n: I covered every barrel but *one*. I was thirsty.
+pasillo_apagado > n: Lights out. I held my breath over the *water*. ; golpe_grave@0:0.6
+espalda_puerta > n: My reflection was already *there*, looking at me.
+interior_casa+mujer(0.5,0.92,0.68) twitch TWIST > n.slow: It wasn't holding its *breath*. It was screaming. ; susurro@0:0.8
+hospital+figura_alta(0.5,0.9,0.8) appear:0.4 > n.whisper: And pointing *behind* me. ; golpe_grave@0.8:0.9
+mano_volante > n: Comment *look*... or *hide*.
+
+= 29 | The driver already knew where I lived | DON'T GET IN | RUN/OPEN | RUN | 6, LAST STOP
+~ I ran for a ride home. The driver knew my name. We passed my own funeral.
+carretera+coche(0.5,0.86,0.6) approach > n: I *ran* for a ride home. The driver knew my *name*. ; viento@0:0.5
+coche_dentro > p: You don't live up here anymore. You live *below*. ; siseo@0:0.3
+calle_pueblo+ventana_luz(0.74,0.62,0.4) > n: We passed my house. The lights were *on*.
+interior_casa+mujer(0.73,0.92,0.6) sway > n: I saw *myself* in there, making dinner. ; golpe_grave@0:0.7
+bosque+figura_alta(0.5,0.92,0.75) > p: She's settling in nicely. Don't you *think*? ; susurro@0:0.5
+iglesia+multitud(0.5,0.84,0.46) TWIST > n.slow: At the church, they were burying *me*. ; golpe_grave@0:0.8
+puerta_ayuntamiento > p.slow: Last *stop*.
+puerta_abierta approach > d: Come on. We kept your bed *warm*. ; viento@0:0.4
+mano_volante > n: Comment *run*... or *open* the door.
+
+= 30 | We burn one chair every night | DON'T LET IT GO OUT | BURN/RUN | BURN | 6, WE NEVER HAD CHAIRS
+~ It hates the light, so we burn one chair every night. Nerea says we never had any chairs.
+hospital+luz_verde(0.5,0.7,0.5) > n: We *burn* one chair every night. It hates the *light*. ; siseo@0:0.4
+pasillo_apagado flicker > n: When the fire dies, it comes one step *closer*. ; golpe_grave@1.0:0.7
+hospital+figura_alta(0.5,0.72,0.36) approach > n: We had forty chairs. Then twenty. Then *six*. ; susurro@0:0.4
+tres_siluetas > r: Don't count them, kid. Just *burn*.
+bidones > n: The ashes smelled strange. Sweet. Like *Sunday* lunch.
+interior_casa+nino(0.5,0.92,0.7) TWIST > k: We never had any *chairs*. ; golpe_grave@0:0.9
+espalda_puerta > n.whisper: There used to be forty of *us*. ; susurro@0:0.6
+dormitorio+figura_alta(0.3,0.93,0.78) rise:0.25 > r.slow: Your turn to *choose*, kid. ; golpe_metal@0:0.6
+palanca > n: Comment *burn* one more... or *run*.

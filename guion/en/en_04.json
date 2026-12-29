@@ -3,12 +3,12 @@
  "title": "She only draws things before they happen",
  "hook_text": "SHE DREW ME DEAD",
  "description": "Nerea is eight and she never speaks. She draws, and then it happens. Tonight she drew me. Would you burn the drawing or run?",
- "pinned": "She's drawing again. BURN the page or RUN? 🖍️",
+ "pinned": "Be honest: BURN or RUN? The most voted word starts the next story 👇",
  "cover": {
   "shot": 7,
   "text": "IT HAPPENS TONIGHT"
  },
- "source": "reserva",
+ "source": "a mano",
  "shots": [
   {
    "image": "dibujo_nerea",
@@ -90,7 +90,8 @@
      "at": 0,
      "vol": 0.7
     }
-   ]
+   ],
+   "move": "sway"
   },
   {
    "image": "rejilla",
@@ -129,7 +130,9 @@
      "text": "She doesn't draw the future. Something down there sends her *orders*.",
      "mood": "tense"
     }
-   ]
+   ],
+   "move": "blackout",
+   "at": 0.4
   },
   {
    "voice": [
@@ -163,7 +166,9 @@
      }
     ],
     "ceniza": true
-   }
+   },
+   "move": "appear",
+   "at": 0.35
   },
   {
    "image": "palanca",
@@ -183,5 +188,8 @@
    "pause": 1.0
   }
  ],
- "teaser": 7
+ "teaser": 7,
+ "serves": [
+  "WAKE"
+ ]
 }

@@ -1,0 +1,186 @@
+{
+ "id": "en_19",
+ "title": "Twelve of us held hands in the dark",
+ "hook_text": "COUNT THE HANDS",
+ "description": "Twelve of us hid in the filter room, holding hands in the dark. Then I remembered where I was standing.",
+ "pinned": "Be honest: HIDE or RUN? The most voted word starts the next story 👇",
+ "serves": [
+  "HIDE",
+  "COUNT"
+ ],
+ "cover": {
+  "shot": 6,
+  "text": "WHO IS HOLDING MY HAND?"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.72,
+      "y": 0.8,
+      "tam": 0.24
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.5,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Don't *hide* under the bed. It's *taken*.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "In an emergency, hide in the *filter* room.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.0,
+     "vol": 0.8
+    },
+    {
+     "s": "alerta",
+     "at": 0.3,
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "image": "sala_filtros",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Twelve of us, in the dark, holding *hands*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "Squeeze once, so we know you're *alive*.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "*Count* them. Eleven squeezes. Then it was my turn.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Left hand, *squeeze*. Right hand, squeeze.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.9,
+      "tam": 0.78
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "appear",
+   "at": 0.5,
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Then I remembered. I was at the *end* of the line.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 1.4,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.34
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "Who's still *squeezing*?",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "tunel",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *hide*... or *run*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "HIDE",
+    "b": "RUN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

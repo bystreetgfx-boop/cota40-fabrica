@@ -1,0 +1,145 @@
+{
+ "id": "en_07",
+ "title": "I opened the door. I was already outside.",
+ "hook_text": "THAT'S ME OUTSIDE",
+ "description": "I opened the bunker door and I was standing outside, asking to come home.",
+ "pinned": "Be honest: OPEN or HIDE? The most voted word starts the next story 👇",
+ "serves": [
+  "OPEN"
+ ],
+ "cover": {
+  "shot": 0,
+  "text": "WHICH ONE IS ME?"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "puerta_abierta",
+   "move": "approach",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I *opened* the bunker door. I was standing outside.",
+     "mood": "tense"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.1,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Same face. Same scar. But *tired*, like it had walked for years.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Don't let me *in*, it said. Not until you check.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "If you meet yourself, the one *inside* is the copy.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.0,
+     "vol": 0.8
+    },
+    {
+     "s": "siseo",
+     "at": 0.2,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Everybody took one step *away* from me.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "geiger_loco",
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "So I pointed the Geiger counter at my own *chest*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "geiger_loco",
+     "at": 0.6,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "puerta_pies",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Now you know. Let me come *home*.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.6,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *open* the door... or *hide* from yourself.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "OPEN",
+    "b": "HIDE"
+   },
+   "pause": 1.0
+  }
+ ]
+}

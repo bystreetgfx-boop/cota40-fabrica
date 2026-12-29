@@ -1,0 +1,171 @@
+{
+ "id": "en_16",
+ "title": "We dug for water and hit a door",
+ "hook_text": "IT OPENS FROM BELOW",
+ "description": "Three metres under the bunker the shovel hit a door. An old one. With a bell.",
+ "pinned": "Be honest: DIG or RUN? The most voted word starts the next story 👇",
+ "serves": [
+  "DIG"
+ ],
+ "cover": {
+  "shot": 6,
+  "text": "IT RANG"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "pozo",
+    "elementos": [],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We *dug* for water under the bunker.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": 0.5,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "rejilla",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Three metres down, the shovel hit *wood*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": 1.1,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "dibujo_trampilla",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "That's a door, kid. An old one. With a *bell*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Who puts a bell on a *buried* door?",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "Somebody who wants to know when it's *answered*.",
+     "mood": "slow"
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We covered it. Nobody touched the *bell*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.34
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.4,
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "That night, it rang from *below*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "timbre",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "nino",
+      "x": 0.5,
+      "y": 0.92,
+      "tam": 0.7
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "sway",
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "They say thank you. They were only *halfway*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "tunel",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *dig*... or *run*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "DIG",
+    "b": "RUN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

@@ -6,6 +6,7 @@ Escribe con la API gratuita de Gemini. Si falla, antologia.py usa la reserva esc
 import json
 import os
 import re
+import time
 import sys
 from pathlib import Path
 
@@ -18,8 +19,9 @@ import comun  # noqa: E402
 RESERVA = RAIZ / "guion" / "en"
 MODELOS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-flash-latest", "gemini-3.5-flash", "gemini-flash-lite-latest"]
 QUIEN = {"narrator", "tape", "dani", "ramiro", "nerea", "lucia", "line"}
+MOVIMIENTOS = {"rise", "appear", "vanish", "approach", "recede", "enter", "cross", "sway", "twitch", "flicker", "blackout"}
 MOODS = {"normal", "slow", "tense", "whisper"}
-PALABRAS = (58, 92)
+PALABRAS = (52, 92)
 
 # lo que se ve en cada escena dibujada, para que imagen y texto cuenten lo mismo
 VISTAS = {
@@ -92,6 +94,7 @@ FIELDS
 {fondos}
   element types: {tipos}  (figura_alta is the thing: very tall, thin, green eyes; x and y from 0 to 1, y is where the feet touch the floor, tam is height)
 - What we see must match what we hear in that shot.
+- optional "move" (animates the figure in 4 or 5 shots): approach, recede, appear, vanish, rise, enter, cross, sway, twitch, or for the light: flicker, blackout (only green eyes remain). "at": 0 to 1, when it happens.
 
 ALREADY USED, DO NOT REPEAT the idea, the title or the two words:
 {anteriores or "  (nothing yet)"}
@@ -148,6 +151,8 @@ def validar(g):
         mal.append("images repeated")
     for i, s in enumerate(sh):
         mal += [f"shot {i}: {x}" for x in capas.validar(s)]
+        if s.get("move") and s["move"] not in MOVIMIENTOS:
+            mal.append(f"shot {i}: move '{s['move']}' does not exist")
         for x in s.get("sounds", []):
             if x.get("s") not in sonido.BANCO:
                 mal.append(f"shot {i}: sound '{x.get('s')}' does not exist")
@@ -175,14 +180,18 @@ def escribir(id_, ganadora=None, anteriores="", datos=""):
         print("guionista: sin clave de Gemini")
         return None
     prompt = _prompt(id_, ganadora, anteriores, datos)
+    limite = time.time() + 480                    # Gemini saturado no puede comerse la tarde: 8 min y a la reserva
     for intento in range(5):
+        if time.time() > limite:
+            print("guionista: se acabó el tiempo")
+            break
         r = None
         for modelo in MODELOS:
             try:
                 r = comun.pedir(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent", "POST",
                                 json_body={"contents": [{"parts": [{"text": prompt}]}],
                                            "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"}},
-                                cabeceras={"x-goog-api-key": clave}, espera=240, intentos=1)
+                                cabeceras={"x-goog-api-key": clave}, espera=90, intentos=1)
                 break
             except Exception as e:  # noqa: BLE001
                 print(f"guionista: {modelo}: {str(e)[:90]}")

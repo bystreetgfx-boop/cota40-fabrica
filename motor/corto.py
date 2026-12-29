@@ -343,6 +343,53 @@ def tiempos_pregunta(q):
     return sorted(out)
 
 
+def _suave(x):
+    x = min(1.0, max(0.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def animar(p, t):
+    """Lo que hace la figura dentro del plano → dict(escala, x, y, giro, alfa, luz, apagon). x, y en fracciones de pantalla.
+
+    rise: se levanta desde abajo · appear / vanish: está o deja de estar tras un parpadeo a oscuras · approach / recede: viene o se va ·
+    enter: entra de lado · cross: cruza el plano · sway: se mece · twitch: da tirones · flicker: la luz falla · blackout: se va la luz y
+    solo queda lo verde (los ojos).  "at" (0-1) = cuándo pasa dentro del plano."""
+    m = p["s"].get("move")
+    r = dict(escala=1.0, x=0.0, y=0.0, giro=0.0, alfa=1.0, luz=1.0, apagon=0.0)
+    if not m or t < p["ini"]:                                  # (en el gancho del segundo cero la figura sale entera)
+        return r
+    u, s = (t - p["ini"]) / p["dur"], t - p["ini"]
+    at = p["s"].get("at", 0.45)
+    pasado = (u - at) * p["dur"]                               # segundos desde el momento clave
+    lado = 1 if p["i"] % 2 else -1
+    if m == "rise":
+        r["y"] = 0.62 * (1 - _suave(pasado / 0.9)) if u >= at else 0.62
+    elif m in ("appear", "vanish"):
+        esta = u >= at
+        r["alfa"] = float(esta if m == "appear" else not esta)
+        r["luz"] = 0.12 if abs(pasado) < 0.07 else 1.0
+    elif m == "approach":
+        r["escala"] = 1 + 0.42 * u ** 1.8
+    elif m == "recede":
+        r["escala"] = 1.30 - 0.30 * _suave(u)
+    elif m == "enter":
+        r["x"] = lado * 0.85 * (1 - _suave(pasado / 0.7)) if u >= at else lado * 0.85
+    elif m == "cross":
+        r["x"] = lado * (0.9 - 1.8 * u)
+    elif m == "sway":
+        r["giro"] = 2.2 * math.sin(s * 2.4)
+        r["x"] = 0.012 * math.sin(s * 2.4 + 0.6)
+    elif m == "twitch":
+        k = int(s / 0.10)                                      # tirones secos de una décima, con pausas
+        if (k * 7919) % 5 < 2:
+            r["giro"], r["x"] = ((k * 31) % 7 - 3) * 1.1, ((k * 17) % 5 - 2) * 0.008
+    elif m == "flicker":
+        r["luz"] = 0.22 if (s % 1.15) < 0.13 or 0.30 < (s % 1.9) < 0.38 else 1.0     # solo baja, y menos de 3 veces por segundo
+    elif m == "blackout" and u >= at:
+        r["apagon"] = min(1.0, pasado / 0.08)
+    return r
+
+
 def fotogramas(g, planos, cor, ev, golpes, total):
     vin, cen, marco = _vineta(), Ceniza(), _marco()
     subs = [(a, b, [capa_sub(p, k + 1) for k in range(len(p))], ts) for a, b, p, ts in ev]
@@ -370,13 +417,16 @@ def fotogramas(g, planos, cor, ev, golpes, total):
         sx += 0.0016 * math.sin(t * 2.3)                                # cámara en mano, casi nada
         sy += 0.0012 * math.sin(t * 3.1 + 1)
         fondo, frente = p["fondo"], p["frente"]
+        an = animar(p, t)
         ih, iw = fondo.shape[:2]
         M = _matriz(iw, ih, z, cx, cy, giro + tg, sx - ox * 0.35, sy - oy * 0.35)
         img = cv2.warpAffine(fondo, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
         if frente is not None:                                          # las siluetas se mueven más y crecen más
-            M2 = _matriz(iw, ih, z * (1.02 + 0.05 * f), cx, cy, giro + tg * 1.3, sx * 1.6 + ox * 0.55, sy * 1.6 + oy * 0.55)
+            M2 = _matriz(iw, ih, z * (1.02 + 0.05 * f) * an["escala"], cx, cy, giro + tg * 1.3 + an["giro"], sx * 1.6 + ox * 0.55, sy * 1.6 + oy * 0.55)
+            M2[0, 2] += an["x"] * W
+            M2[1, 2] += an["y"] * H
             fr = cv2.warpAffine(frente, M2, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
-            m = fr[..., 3:].astype(np.float32) / 255
+            m = fr[..., 3:].astype(np.float32) / 255 * an["alfa"]
             img = (img * (1 - m) + fr[..., :3] * m).astype(np.uint8)
         elif z < 1.6:                                                   # sin personajes: marco cercano que cruza más deprisa
             mm = marco if lado > 0 else marco[:, ::-1]
@@ -384,6 +434,7 @@ def fotogramas(g, planos, cor, ev, golpes, total):
             mm = cv2.warpAffine(mm, np.float32([[1, 0, d], [0, 1, 0]]), (W, H), borderMode=cv2.BORDER_REPLICATE)[..., None]
             img = (img * (1 - mm)).astype(np.uint8)
         luz = 1.0 - 0.05 * (math.sin(t * 13) * math.sin(t * 7.7) > 0.55)   # fluorescente cansado (solo baja, nunca destella)
+        luz *= an["luz"]
         if 0 <= t - giro_t < 0.30:
             luz *= 0.35 + 0.65 * ((t - giro_t) / 0.30)                  # el giro entra desde la oscuridad
         if 0 < p["ini"] + p["dur"] - t <= 0.10 and p is not planos[-1]:   # justo antes de cambiar de escena, un parpadeo a oscuro
@@ -393,6 +444,11 @@ def fotogramas(g, planos, cor, ev, golpes, total):
             luz *= 0.42
         brillo = float(img[::24, ::24].mean()) * luz * 0.85             # exposición: una puerta verde llena de luz no deslumbra
         luz *= min(1.0, 95 / max(1.0, brillo))
+        if an["apagon"]:                                                # sin luz: solo brilla lo verde puro
+            c = img.astype(np.int16)
+            vivo = ((c[..., 1] > 170) & (c[..., 1] - c[..., 2] > 110) & (c[..., 1] - c[..., 0] > 35)).astype(np.float32)
+            vivo = cv2.GaussianBlur(cv2.erode(vivo, np.ones((3, 3), np.uint8)), (0, 0), 2.0)[..., None]
+            img = (img * (1 - an["apagon"] * (0.88 - 0.88 * np.clip(vivo * 1.4, 0, 1)))).astype(np.uint8)
         img = (img * (vin * luz)).astype(np.uint8)
         cen.pinta(img, t, ox * 2 + cx, oy * 2 + cy)
         if t < fin_gancho:                                              # gancho ya puesto en el fotograma 0

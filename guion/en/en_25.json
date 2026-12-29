@@ -1,0 +1,170 @@
+{
+ "id": "en_25",
+ "title": "Dani gives directions in his sleep",
+ "hook_text": "DON'T WAKE HIM",
+ "description": "Never wake Dani when he talks in his sleep. He isn't dreaming. He's giving directions.",
+ "pinned": "Be honest: WAKE or HIDE? The most voted word starts the next story 👇",
+ "serves": [
+  "WAKE"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "THE HANDLE TURNED"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "dani_litera",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Never *wake* Dani when he's talking.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "rejilla",
+   "voice": [
+    {
+     "who": "dani",
+     "text": "Third step. Loose board. *Careful*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I laughed. Then I heard the board *creak*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clic",
+     "at": 1.3,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "dani",
+     "text": "Left at the pipes. She's in the first *bed*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "pasos",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "*I'm* in the first bed.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "twist": true,
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "He's not dreaming. He's giving *directions*.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "puerta_pies",
+   "voice": [
+    {
+     "who": "dani",
+     "text": "That's the door. She's awake now. Be *nice*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.6,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.3,
+      "y": 0.93,
+      "tam": 0.78
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "enter",
+   "at": 0.25,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The handle *turned*.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "volante",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *wake* him... or *hide*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "WAKE",
+    "b": "HIDE"
+   },
+   "pause": 1.0
+  }
+ ]
+}

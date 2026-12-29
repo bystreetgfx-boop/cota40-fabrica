@@ -2,13 +2,13 @@
  "id": "en_05",
  "title": "This bunker was never built to keep us safe",
  "hook_text": "IT'S NOT A SHELTER",
- "description": "Every bolt on the bunker door is on the wrong side. The old man who built it finally told me why. Would you dig or seal it?",
- "pinned": "It's awake. DIG down or SEAL it forever? ⛏️",
+ "description": "Every bolt on the bunker door is on the wrong side. The old man who built it finally told me why. Would you dig deeper or run?",
+ "pinned": "Be honest: DIG or RUN? The most voted word starts the next story 👇",
  "cover": {
   "shot": 5,
   "text": "IT'S A LID"
  },
- "source": "reserva",
+ "source": "a mano",
  "shots": [
   {
    "image": "puerta_dentro",
@@ -106,7 +106,9 @@
      "vol": 0.9
     }
    ],
-   "twist": true
+   "twist": true,
+   "move": "blackout",
+   "at": 0.4
   },
   {
    "image": "palanca",
@@ -145,7 +147,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Comment *dig* deeper... or *seal* it forever.",
+     "text": "Comment *dig* deeper... or *run*.",
      "mood": "normal"
     }
    ],
@@ -153,9 +155,13 @@
    "question": {
     "text": "WHAT WOULD YOU DO?",
     "a": "DIG",
-    "b": "SEAL"
+    "b": "RUN"
    },
    "pause": 1.0
   }
+ ],
+ "serves": [
+  "DIG",
+  "OPEN"
  ]
 }

@@ -1,0 +1,204 @@
+{
+ "id": "en_30",
+ "title": "We burn one chair every night",
+ "hook_text": "DON'T LET IT GO OUT",
+ "description": "It hates the light, so we burn one chair every night. Nerea says we never had any chairs.",
+ "pinned": "Be honest: BURN or RUN? The most voted word starts the next story 👇",
+ "serves": [
+  "BURN"
+ ],
+ "cover": {
+  "shot": 6,
+  "text": "WE NEVER HAD CHAIRS"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "luz_verde",
+      "x": 0.5,
+      "y": 0.7,
+      "tam": 0.5
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We *burn* one chair every night. It hates the *light*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "When the fire dies, it comes one step *closer*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 1.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "hospital",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.72,
+      "tam": 0.36
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "approach",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We had forty chairs. Then twenty. Then *six*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "Don't count them, kid. Just *burn*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "bidones",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The ashes smelled strange. Sweet. Like *Sunday* lunch.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "nino",
+      "x": 0.5,
+      "y": 0.92,
+      "tam": 0.7
+     }
+    ],
+    "ceniza": true
+   },
+   "twist": true,
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "We never had any *chairs*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "There used to be forty of *us*.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.3,
+      "y": 0.93,
+      "tam": 0.78
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "rise",
+   "at": 0.25,
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "Your turn to *choose*, kid.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *burn* one more... or *run*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "BURN",
+    "b": "RUN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

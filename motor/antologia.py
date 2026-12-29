@@ -110,25 +110,26 @@ def _resultados(db, e):
 def reserva(e, palabra=None):
     usados = {h["id"] for h in e["history"]}
     libres = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(guionista_en.RESERVA.glob("*.json")) if f.stem not in usados]
-    if palabra:                                   # si alguno usa la palabra ganadora, ese primero
-        libres.sort(key=lambda g: not re.search(rf"\b{palabra}\b", json.dumps([g["hook_text"], g["shots"][:3]]), re.I))
+    if palabra:                                   # primero los relatos que arrancan con la palabra ganadora
+        libres.sort(key=lambda g: palabra not in g.get("serves", []))
     return libres
 
 
 def guiones(e, db, palabra, ia=False):
     """Va dando guiones por orden de preferencia; si uno no se puede montar, se pide el siguiente."""
     res = reserva(e, palabra)
-    if not e["history"] and not ia:               # el estreno es el que has visto en la prueba
+    if res and not ia:                            # los relatos escritos a mano mandan; Gemini solo cuando se acaben
         yield from res
-        return
+        log("ningún relato escrito a mano se pudo montar: último recurso, Gemini")
     ant = "\n".join(f"  {h['title']} ({'/'.join(h['words'])})" for h in e["history"][-25:])
     ant += "".join(f"\n  {g['title']} ({g['shots'][-1]['question']['a']}/{g['shots'][-1]['question']['b']})" for g in res)
     for _ in range(2):
         g = guionista_en.escribir(f"cota_{ahora():%Y%m%d}", palabra, ant, _resultados(db, e) if db else "")
         if g:
             yield g
-    log("sin guion de Gemini: tiro de la reserva")
-    yield from res
+    if ia:
+        log("sin guion de Gemini: tiro de la reserva")
+        yield from res
 
 
 def preparar(e, db, palabra, ia=False):
@@ -256,12 +257,14 @@ def turno():
                            etiquetas=["horror", "scary stories", "horror stories", "creepy", "bunker", "shorts"])
     q = g["shots"][-1]["question"]
     e["history"].append({"id": g["id"], "title": titulo, "hook": g["hook_text"], "date": ahora().isoformat(timespec="minutes"), "youtube": vid,
-                         "duration": round(dur, 1), "words": [q["a"], q["b"]], "built_on": palabra, "source": g.get("source", "reserva")})
+                         "duration": round(dur, 1), "words": [q["a"], q["b"]], "built_on": palabra if palabra in g.get("serves", []) or g.get("source") == "gemini" else None, "source": g.get("source", "reserva")})
     guardar(e)                                                 # lo primero, para no repetir pase lo que pase después
     log(f"publicado «{titulo}» https://youtu.be/{vid}")
     print("extras:", publicar.youtube_extras(cfg, vid, fijado))
     publicar.youtube_portada(cfg, vid, video.with_name(f"{g['id']}_portada.jpg"))
-    comun.avisar_ntfy(cfg, f"Publicado en YouTube: {titulo}\nhttps://youtu.be/{vid}", titulo="COTA -40", prioridad=2)
+    quedan = len(reserva(e))
+    aviso = f"\nQuedan {quedan} relatos escritos a mano: pide más a Claude." if quedan <= 7 else ""
+    comun.avisar_ntfy(cfg, f"Publicado en YouTube: {titulo}\nhttps://youtu.be/{vid}{aviso}", titulo="COTA -40", prioridad=4 if aviso else 2)
 
 
 def main():

@@ -1,0 +1,160 @@
+{
+ "id": "en_12",
+ "title": "Never count the stairs on the way back up",
+ "hook_text": "ONE STEP TOO MANY",
+ "description": "Two hundred steps down to the bunker. Two hundred and one going back up. One of them is warm.",
+ "pinned": "Be honest: COUNT or RUN? The most voted word starts the next story 👇",
+ "serves": [
+  "COUNT"
+ ],
+ "cover": {
+  "shot": 7,
+  "text": "IT MOVED"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "tunel",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Two hundred steps down to the bunker. *Count* them.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "puerta_ayuntamiento",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Going back up, there are two hundred and *one*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "Don't step on the extra one. It's *new*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "How do I know which one it is?",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "It's *warm*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "move": "flicker",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The lights died. I climbed barefoot. Cold. Cold. *Cold*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "pasos",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Warm. And it *moved* when I stood on it.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.34
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.35,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Every step after that was warm *too*.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *count* them again... or *run*.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "COUNT",
+    "b": "RUN"
+   },
+   "pause": 1.0
+  }
+ ]
+}

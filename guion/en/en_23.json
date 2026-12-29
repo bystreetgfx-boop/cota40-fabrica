@@ -1,0 +1,190 @@
+{
+ "id": "en_23",
+ "title": "Something under the floor learned to talk",
+ "hook_text": "IT SOUNDS LIKE YOU",
+ "description": "First it breathed. Then it coughed like Ramiro. Last night it said my name.",
+ "pinned": "Be honest: LISTEN or ANSWER? The most voted word starts the next story 👇",
+ "serves": [
+  "LISTEN",
+  "ANSWER"
+ ],
+ "cover": {
+  "shot": 6,
+  "text": "SAME VOICE"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "image": "rejilla",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "*Listen*. Something under the floor is learning to *talk*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "aranazo",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The first night, it only *breathed*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The second night, it coughed like *Ramiro*.",
+     "mood": "normal"
+    },
+    {
+     "who": "ramiro",
+     "text": "Not funny, kid.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The third night, it said good *night*. We all *answered*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "nino",
+      "x": 0.5,
+      "y": 0.92,
+      "tam": 0.7
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "It's good at *you* now.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I leaned down and said hello.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.36
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "blackout",
+   "at": 0.3,
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "It said hello. Same voice. Same *fear*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "pasillo",
+   "voice": [
+    {
+     "who": "lucia",
+     "text": "Why are you calling me from *downstairs*?",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.4,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "image": "telefono_colgando",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *listen*... or *answer* it.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "LISTEN",
+    "b": "ANSWER"
+   },
+   "pause": 1.0
+  }
+ ]
+}

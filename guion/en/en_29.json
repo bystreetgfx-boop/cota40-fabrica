@@ -1,0 +1,218 @@
+{
+ "id": "en_29",
+ "title": "The driver already knew where I lived",
+ "hook_text": "DON'T GET IN",
+ "description": "I ran for a ride home. The driver knew my name. We passed my own funeral.",
+ "pinned": "Be honest: RUN or OPEN? The most voted word starts the next story 👇",
+ "serves": [
+  "RUN"
+ ],
+ "cover": {
+  "shot": 6,
+  "text": "LAST STOP"
+ },
+ "source": "a mano",
+ "shots": [
+  {
+   "compose": {
+    "fondo": "carretera",
+    "elementos": [
+     {
+      "tipo": "coche",
+      "x": 0.5,
+      "y": 0.86,
+      "tam": 0.6
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "approach",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I *ran* for a ride home. The driver knew my *name*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "coche_dentro",
+    "elementos": [],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "line",
+     "text": "You don't live up here anymore. You live *below*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "siseo",
+     "at": 0.0,
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "calle_pueblo",
+    "elementos": [
+     {
+      "tipo": "ventana_luz",
+      "x": 0.74,
+      "y": 0.62,
+      "tam": 0.4
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "We passed my house. The lights were *on*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "mujer",
+      "x": 0.73,
+      "y": 0.92,
+      "tam": 0.6
+     }
+    ],
+    "ceniza": true
+   },
+   "move": "sway",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I saw *myself* in there, making dinner.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "bosque",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.92,
+      "tam": 0.75
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "line",
+     "text": "She's settling in nicely. Don't you *think*?",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "iglesia",
+    "elementos": [
+     {
+      "tipo": "multitud",
+      "x": 0.5,
+      "y": 0.84,
+      "tam": 0.46
+     }
+    ],
+    "ceniza": true
+   },
+   "twist": true,
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "At the church, they were burying *me*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "puerta_ayuntamiento",
+   "voice": [
+    {
+     "who": "line",
+     "text": "Last *stop*.",
+     "mood": "slow"
+    }
+   ]
+  },
+  {
+   "image": "puerta_abierta",
+   "move": "approach",
+   "voice": [
+    {
+     "who": "dani",
+     "text": "Come on. We kept your bed *warm*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Comment *run*... or *open* the door.",
+     "mood": "normal"
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "RUN",
+    "b": "OPEN"
+   },
+   "pause": 1.0
+  }
+ ]
+}
