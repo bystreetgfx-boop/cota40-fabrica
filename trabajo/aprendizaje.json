@@ -304,7 +304,19 @@
       "hora": 1,
       "duracion": 64.3,
       "guion": "auto_ep26_a",
-      "vistas": 35,
+      "vistas": 36,
+      "comentarios": 1,
+      "retencion": null,
+      "votos": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    "27": {
+      "hora": 4,
+      "duracion": 66.5,
+      "guion": "auto_ep27_a",
+      "vistas": 0,
       "comentarios": 1,
       "retencion": null,
       "votos": null
@@ -313,6 +325,6 @@
   "ajustes": {
     "duracion_max": 60,
     "velocidad_voz": 1.0,
-    "retencion_media": 82.6
+    "retencion_media": 42.9
   }
 }
