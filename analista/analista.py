@@ -33,8 +33,7 @@ def ejecutar(demo=False):
         registro.append("datos inventados para la demostración")
     else:
         db = abrir_db()
-        for nombre, fn in [("YouTube", fuentes.youtube), ("Instagram", fuentes.instagram), ("Facebook", fuentes.facebook),
-                           ("TikTok", fuentes.tiktok), ("Entrada manual", fuentes.manual)]:
+        for nombre, fn in [("YouTube", fuentes.youtube)]:   # 29 dic 2026: solo YouTube; las demás redes, desactivadas
             try:
                 registro.append(f"{nombre}: {fn(cfg, db, hoy)}")
             except Exception as ex:  # una plataforma caída no para las demás
@@ -63,10 +62,21 @@ def ejecutar(demo=False):
     return destino
 
 
+def votos_antologia():
+    """Votos por palabra de los últimos vídeos en inglés (motor/antologia.py)."""
+    sys.path.insert(0, str(INFORMES.parent / "motor"))
+    import antologia
+    db, lineas = abrir_db(), []
+    for h in antologia.estado()["history"][-3:]:
+        a, b = antologia.recuento(db, h)
+        lineas.append(f"🗳 {h['title']}: {h['words'][0]} {a} · {h['words'][1]} {b}")
+    return "\n".join(lineas)
+
+
 def avisar_telegram(cfg, r, texto):
     t = cfg.get("telegram", {})
     alertas = "\n".join(f"{'🔴' if n == 'roja' else '🟡' if n == 'amarilla' else '🟢'} {a}" for n, a in r["alertas"])
-    votos = "\n".join(f"🗳 {v['nombre']}: A {v['A']} · B {v['B']}" for v in r["votaciones"] if v["total"])
+    votos = votos_antologia()
     msg = f"☢️ Búnker · {r['hoy']}\n\n{alertas}\n{votos}\n\n{texto}"[:4000]
     if not t.get("activo"):  # 2 dic 2026: Telegram muerto → el informe diario llega por ntfy
         avisar_ntfy(cfg, msg, titulo=f"COTA −40 · analista {r['hoy']}", etiqueta="bar_chart", prioridad=2)

@@ -1,0 +1,164 @@
+{
+ "id": "en_04",
+ "title": "She only draws things before they happen",
+ "hook_text": "SHE DREW ME DEAD",
+ "description": "Nerea is eight and she never speaks. She draws, and then it happens. Tonight she drew me. Would you burn the drawing or run?",
+ "pinned": "She's drawing again. BURN the page or RUN? 🖍️",
+ "cover": {
+  "shot": 6,
+  "text": "IT HAPPENS TONIGHT"
+ },
+ "source": "reserva",
+ "shots": [
+  {
+   "image": "dibujo_nerea",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "This little girl draws people before they *die*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.5,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "bidones",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Monday, she drew the nurse in *water*. Tuesday, we found her.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "dibujo_trampilla",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Tonight she drew the hatch. And *me*, underneath it.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "geiger",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I took her crayons. I locked them in a *box*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0.8,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "dani_litera",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I woke up to the sound of *scratching*.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "aranazo",
+     "at": 0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "image": "rejilla",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "She was asleep. The scratching came from *under* the floor.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.6,
+     "vol": 0.9
+    }
+   ],
+   "twist": true
+  },
+  {
+   "compose": {
+    "fondo": "pozo",
+    "elementos": [
+     {
+      "tipo": "mano",
+      "x": 0.55,
+      "y": 0.6,
+      "tam": 0.25
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "She doesn't draw the future. Something down there sends her *orders*.",
+     "mood": "tense"
+    }
+   ]
+  },
+  {
+   "image": "tunel",
+   "voice": [
+    {
+     "who": "nerea",
+     "text": "It wants to know why you're still *up here*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": -0.5,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Burn the drawing, or run? Comment *burn*... or *run*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0,
+     "vol": 0.7
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "BURN",
+    "b": "RUN"
+   },
+   "pause": 1.3
+  }
+ ]
+}

@@ -1,0 +1,444 @@
+"""CORTO (29 dic 2026): monta un mini relato de COTA -40 en inglés, 1080x1920, 25-35 s, con ritmo de Short.
+
+  python corto.py <guion.json> [--previa]      → salida/<id>/<id>.mp4 + portada + hoja de contactos + SRT
+
+Qué hace distinto del montaje antiguo (archivo/serie_es/montar.py):
+  · Cada plano se parte en cortes de 1-2 s: general → acercamiento → detalle, buscando ojos, cabezas y luces.
+  · Parallax real: fondo, siluetas y ceniza cercana se mueven a distinta velocidad (capas.py).
+  · Temblor en cada golpe. Sin destellos blancos: los sustos oscurecen, nunca aclaran.
+  · Subtítulos grandes de 1-3 palabras, sincronizados palabra a palabra, dentro de la zona segura de Shorts.
+  · Gancho escrito en pantalla desde el primer fotograma, sin intro ni número de episodio.
+  · Final con una sola pregunta: COMMENT <PALABRA> OR <PALABRA>.
+"""
+import json
+import math
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw
+
+AQUI = Path(__file__).resolve().parent
+RAIZ = AQUI.parent
+sys.path.insert(0, str(AQUI))
+import capas  # noqa: E402
+import sonido  # noqa: E402
+import voz_en  # noqa: E402
+from tipografia import letra  # noqa: E402
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+W, H, FPS, SR = 1080, 1920, 30, sonido.SR
+SOBRE = 1.35                       # las escenas se dibujan más grandes que el vídeo para poder acercarse
+PAPEL, TINTA, VERDE = (240, 232, 212), (14, 13, 11), (182, 255, 59)
+MIN_S, MAX_S = 25.0, 35.0
+CORTE = 1.55                       # duración ideal de cada corte
+SUB_Y = 1180                       # centro de los subtítulos: por encima de los botones y el título de Shorts
+ANCHO_SEGURO = 860
+GOLPES = {"golpe_metal": 1.0, "golpe_grave": 0.8}
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+# ======================= LÍNEA DE TIEMPO =======================
+def linea_de_tiempo(g, cache):
+    """Coloca las voces y reparte cada plano en cortes de 1-2 s."""
+    planos, t = [], 0.0
+    for i, s in enumerate(g["shots"]):
+        cursor, voces = float(s.get("wait", 0.0)), []
+        for v in s.get("voice", []):
+            a, pal = voz_en.hablar(v, cache)
+            cursor += float(v.get("wait", 0.0))
+            voces.append({"t": t + cursor, "a": a, "pal": pal, "who": v["who"], "text": v["text"]})
+            cursor += len(a) / SR + 0.06
+        dur = max(float(s.get("min", 0.0)), cursor + float(s.get("pause", 0.12)))
+        planos.append({"i": i, "s": s, "ini": t, "dur": dur, "voces": voces})
+        t += dur
+    return planos, t
+
+
+def cortes(planos):
+    """[(ini, fin, plano, encuadre)] · encuadre = (zoom0, zoom1, punto, giro)"""
+    out = []
+    for p in planos:
+        n = max(1, round(p["dur"] / CORTE))
+        if p["dur"] / n > 2.0:
+            n += 1
+        pts, r = p["pts"], np.random.default_rng(100 + p["i"])
+        for k in range(n):
+            a, b = p["ini"] + p["dur"] * k / n, p["ini"] + p["dur"] * (k + 1) / n
+            pt = pts[(max(0, k - 1)) % len(pts)]
+            giro = float(r.uniform(-1.4, 1.4))
+            if k == 0:                                   # general, entrando
+                enc = (1.04, 1.20, (0.5 * 0.55 + pt[0] * 0.45, 0.5 * 0.55 + pt[1] * 0.45), giro * 0.4)
+            elif k % 2 == 1:                             # primer plano, sigue entrando
+                enc = (1.75, 2.05, pt, giro)
+            else:                                        # medio, saliendo despacio
+                enc = (1.50, 1.32, pt, -giro)
+            if p["s"].get("closeup"):
+                enc = (enc[0] * 1.25, enc[1] * 1.3, enc[2], enc[3])
+            out.append((a, b, p, enc))
+    return out
+
+
+# ======================= SONIDO =======================
+def _impacto():
+    """Golpe seco para el primer segundo: grave + metal, corto."""
+    a, b = sonido.BANCO["golpe_grave"](), sonido.BANCO["golpe_metal"]()
+    n = max(len(a), len(b))
+    x = np.zeros(n, np.float32)
+    x[:len(a)] += a * 0.8
+    x[:len(b)] += b * 0.6
+    return x
+
+
+def _subida(seg):
+    """Tensión que crece hacia el giro (ruido filtrado y un tono que sube)."""
+    n = int(seg * SR)
+    t = np.arange(n) / SR
+    f = 90 * (1 + 1.6 * (t / seg) ** 2)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + np.sin(2 * np.pi * np.cumsum(f * 1.503) / SR) * 0.3
+    r = np.random.default_rng(5).standard_normal(n).astype(np.float32)
+    r = sonido._paso_bajo_rapido(r, 900) * 1.2
+    return ((x + r) * (t / seg) ** 2.2 * 0.5).astype(np.float32)
+
+
+def mezcla(g, planos, total, destino):
+    n = int((total + 0.05) * SR)
+    voz, efe, fondo = (np.zeros(n, np.float32) for _ in range(3))
+
+    def pon(pista, t, a, vol=1.0):
+        i = max(0, int(t * SR))
+        a = a[:max(0, n - i)]
+        pista[i:i + len(a)] += a * vol
+
+    pon(efe, 0.0, _impacto(), 0.9)
+    golpes = [(0.0, 1.0)]
+    for p in planos:
+        for v in p["voces"]:
+            pon(voz, v["t"], v["a"])
+        pon(efe, p["ini"], sonido.BANCO["golpe_grave"]()[:int(0.35 * SR)], 0.16)     # pulso en cada cambio de plano
+        for s in p["s"].get("sounds", []):
+            t = p["ini"] + (p["dur"] + s["at"] if s.get("at", 0) < 0 else s.get("at", 0.0))
+            fn = sonido.BANCO[s["s"]]
+            seg = s.get("dur") or (p["dur"] if s["s"] in ("siseo", "viento", "pasos", "aranazo", "geiger", "geiger_loco") else None)
+            pon(efe, t, fn(seg=seg) if seg else fn(), s.get("vol", 0.7))
+            if s["s"] in GOLPES:
+                golpes.append((t, GOLPES[s["s"]] * s.get("vol", 0.7)))
+    giro = next((p["ini"] for p in planos if p["s"].get("twist")), total * 0.7)
+    sub = min(9.0, giro - 1.0)
+    pon(fondo, giro - sub, _subida(sub), 0.30)
+    fondo += sonido.drone(total + 1)[:n] * 0.16
+    a, z = int((giro - 0.02) * SR), int((giro + 0.35) * SR)                         # silencio justo en el giro
+    fondo[a:z] *= 0.05
+    env = np.convolve(np.abs(voz), np.ones(9600, np.float32) / 9600, mode="same")
+    hablando = np.clip(env / 0.06, 0, 1)
+    x = voz * 1.25 + efe * 0.42 * (1 - 0.5 * hablando) + fondo * (1 - 0.45 * hablando)
+    x[-int(0.25 * SR):] *= np.linspace(1, 0, int(0.25 * SR))
+    x = np.tanh(x * 1.2) / 1.2
+    bruto = destino.with_name("bruto.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                    "-af", "highpass=f=35,acompressor=threshold=-24dB:ratio=2.5:attack=10:release=200", str(bruto)],
+                   input=x.astype(np.float32).tobytes(), check=True)
+    med = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(bruto), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                          "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+    m = json.loads(med[med.rindex("{"):med.rindex("}") + 1])
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(bruto), "-af",
+                    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+                    f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", "-ar", str(SR), str(destino)], check=True)
+    return golpes
+
+
+# ======================= SUBTÍTULOS Y RÓTULOS =======================
+def subtitulos(planos):
+    """[(ini, fin, [(palabra, clave)])] de 1 a 3 palabras."""
+    ev = []
+    for p in planos:
+        if p["s"].get("question"):
+            continue
+        for v in p["voces"]:
+            claves = {re.sub(r"\W", "", w).lower() for m in re.findall(r"\*([^*]+)\*", v["text"]) for w in m.split()}
+            grupo, crudo = [], []
+            for k, (w, a, b) in enumerate(v["pal"]):
+                w = w.strip().replace("“", "").replace("”", "").replace('"', "")
+                if not w:
+                    continue
+                grupo.append((w, re.sub(r"\W", "", w).lower() in claves, a, b))
+                largo = sum(len(x[0]) + 1 for x in grupo)
+                hueco = v["pal"][k + 1][1] - b if k + 1 < len(v["pal"]) else 9
+                if len(grupo) == 3 or largo > 13 or re.search(r"[.,!?;:…—]$", w) or hueco > 0.25:
+                    crudo.append(grupo)
+                    grupo = []
+            if grupo:
+                crudo.append(grupo)
+            for k, gr in enumerate(crudo):
+                ini = v["t"] + gr[0][2]
+                fin = v["t"] + (crudo[k + 1][0][2] if k + 1 < len(crudo) else len(v["a"]) / SR)
+                ev.append((ini, max(fin, ini + 0.18), [(re.sub(r"[.,;:—]+$", "", w).upper(), c) for w, c, _, _ in gr]))
+    return ev
+
+
+def _cabe(d, texto, tam, ancho):
+    while d.textlength(texto, font=letra(tam)) > ancho and tam > 40:
+        tam -= 4
+    return letra(tam)
+
+
+def capa_sub(palabras):
+    im = Image.new("RGBA", (W, 260), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    txt = " ".join(w for w, _ in palabras)
+    f = _cabe(d, txt, 150, ANCHO_SEGURO)
+    x = (W - d.textlength(txt, font=f)) / 2
+    for w, c in palabras:
+        d.text((x, 130), w, font=f, fill=(VERDE if c else PAPEL) + (255,), stroke_width=13, stroke_fill=TINTA + (255,), anchor="lm")
+        x += d.textlength(w + " ", font=f)
+    return np.asarray(im)
+
+
+def _lineas(d, texto, tam, ancho):
+    f, out, act = letra(tam), [], ""
+    for w in texto.split():
+        pr = (act + " " + w).strip()
+        if act and d.textlength(pr, font=f) > ancho:
+            out.append(act)
+            act = w
+        else:
+            act = pr
+    return out + [act]
+
+
+def capa_gancho(texto):
+    """Rótulo del gancho: cartel verde sobre negro, como una etiqueta de Protección Civil."""
+    im = Image.new("RGBA", (W, 620), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    tam = 158
+    while True:
+        ls = _lineas(d, texto.upper(), tam, 840)
+        if (len(ls) <= 3 and max(d.textlength(x, font=letra(tam)) for x in ls) <= 840) or tam <= 80:
+            break
+        tam -= 6
+    alto = int(tam * 1.12)
+    y = (620 - alto * len(ls)) // 2
+    for k, x in enumerate(ls):
+        an = d.textlength(x, font=letra(tam))
+        cy = y + alto * k + alto // 2
+        d.rectangle([(W - an) / 2 - 26, cy - alto / 2 + 3, (W + an) / 2 + 26, cy + alto / 2 - 3], fill=VERDE + (255,))
+        d.text((W / 2, cy), x, font=letra(tam), fill=TINTA + (255,), anchor="mm")
+    return np.asarray(im.rotate(-2.2, resample=Image.BICUBIC))
+
+
+def capa_pregunta(q):
+    """COMMENT / OPEN or BURN: dos placas grandes, nada más."""
+    im = Image.new("RGBA", (W, 1000), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.text((W / 2, 80), q["text"].upper(), font=_cabe(d, q["text"].upper(), 92, 880), fill=PAPEL + (255,), stroke_width=9,
+           stroke_fill=TINTA + (255,), anchor="mm")
+    d.text((W / 2, 215), "COMMENT", font=letra(120), fill=VERDE + (255,), stroke_width=11, stroke_fill=TINTA + (255,), anchor="mm")
+    for y, w, fondo, tinta in ((300, q["a"], VERDE, TINTA), (590, q["b"], PAPEL, TINTA)):
+        d.rounded_rectangle([140, y, W - 140, y + 215], radius=22, fill=fondo + (255,), outline=TINTA + (255,), width=10)
+        d.text((W / 2, y + 108), w.upper(), font=_cabe(d, w.upper(), 200, 700), fill=tinta + (255,), anchor="mm")
+    d.text((W / 2, 552), "OR", font=letra(76), fill=PAPEL + (255,), stroke_width=9, stroke_fill=TINTA + (255,), anchor="mm")
+    return np.asarray(im)
+
+
+def pega(img, capa, y, alfa=1.0, escala=1.0):
+    if escala != 1.0:
+        h, w = capa.shape[:2]
+        M = cv2.getRotationMatrix2D((w / 2, h / 2), 0, escala)
+        capa = cv2.warpAffine(capa, M, (w, h), flags=cv2.INTER_LINEAR)
+    y0, y1 = max(0, y), min(H, y + capa.shape[0])
+    c = capa[y0 - y:y1 - y]
+    m = c[..., 3:].astype(np.float32) / 255 * alfa
+    z = img[y0:y1].astype(np.float32)
+    img[y0:y1] = (z * (1 - m) + c[..., :3] * m).astype(np.uint8)
+
+
+# ======================= IMAGEN =======================
+def _matriz(iw, ih, zoom, cx, cy, giro, dx, dy):
+    """Lleva la escena (iw x ih) al fotograma, con el punto (cx, cy) lo más centrado posible sin enseñar los bordes."""
+    e = zoom * W / iw
+    mx, my = 0.5 / zoom, 0.5 / zoom
+    cx, cy = min(max(cx, mx), 1 - mx) + dx, min(max(cy, my), 1 - my) + dy
+    a = math.radians(giro)
+    c, s = e * math.cos(a), e * math.sin(a)
+    x, y = cx * iw, cy * ih
+    return np.float32([[c, -s, W / 2 - c * x + s * y], [s, c, H / 2 - s * x - c * y]])
+
+
+class Ceniza:
+    """Motas delante de la cámara: la capa más cercana del parallax."""
+
+    def __init__(self):
+        r = np.random.default_rng(1)
+        self.n = 46
+        self.x, self.y, self.z = r.random(self.n), r.random(self.n), r.uniform(0.4, 2.2, self.n)
+        self.f, self.verde = r.random(self.n) * 6.28, r.random(self.n) < 0.15
+
+    def pinta(self, img, t, ox, oy):
+        for i in range(self.n):
+            z = self.z[i]
+            x = ((self.x[i] + ox * z * 0.6 + 0.02 * math.sin(t * 1.1 + self.f[i])) % 1) * W
+            y = ((self.y[i] + oy * z * 0.6 + 0.05 * z * t) % 1) * H
+            cv2.circle(img, (int(x * 8), int(y * 8)), int((1.6 + 2.6 * z) * 8), VERDE if self.verde[i] else (150, 145, 132), -1, cv2.LINE_AA, 3)
+
+
+def _vineta():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.sqrt(((xx / W - 0.5) / 0.62) ** 2 + ((yy / H - 0.48) / 0.62) ** 2)
+    return (1 - 0.55 * np.clip((d - 0.55) / 0.6, 0, 1) ** 1.5)[..., None].astype(np.float32)
+
+
+def _marco():
+    """Algo oscuro y desenfocado pegado a la cámara (una tubería, un quicio): da profundidad a las escenas sin personajes."""
+    m = np.zeros((H // 4, W // 2), np.float32)
+    cv2.fillPoly(m, [np.int32([(0, 0), (120, 0), (92, 160), (104, 300), (84, 480), (0, 480)])], 1.0)
+    m = cv2.GaussianBlur(m, (0, 0), 11)
+    return cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)[..., None].clip(0, 1) * 0.93
+
+
+def fotogramas(g, planos, cor, ev, golpes, total):
+    vin, cen, marco = _vineta(), Ceniza(), _marco()
+    subs = [(a, b, capa_sub(p)) for a, b, p in ev]
+    gancho = capa_gancho(g["hook_text"])
+    q = next((p for p in planos if p["s"].get("question")), None)
+    preg = capa_pregunta(q["s"]["question"]) if q else None
+    fin_gancho = min(2.6, planos[0]["ini"] + planos[0]["dur"])
+    giro_t = next((p["ini"] for p in planos if p["s"].get("twist")), -9)
+    r = np.random.default_rng(3)
+    for k in range(int(total * FPS)):
+        t = k / FPS
+        a, b, p, (z0, z1, (cx, cy), giro) = next((c for c in cor if c[0] <= t < c[1]), cor[-1])
+        f = (t - a) / (b - a)
+        entra = 1 - (1 - min(1.0, (t - a) / 0.22)) ** 3                 # cada corte entra con un empujón corto
+        z = (z0 + (z1 - z0) * f) * (1.07 - 0.07 * entra)
+        lado = 1 if (p["i"] + int(a * 10)) % 2 else -1
+        ox, oy = lado * 0.030 * (f - 0.5), 0.012 * (f - 0.5)
+        sx = sy = tg = 0.0
+        for tg0, fu in golpes:                                          # temblor en los golpes
+            if 0 <= t - tg0 < 0.45:
+                q0 = (1 - (t - tg0) / 0.45) ** 2 * fu
+                sx, sy, tg = sx + r.uniform(-1, 1) * 0.020 * q0, sy + r.uniform(-1, 1) * 0.012 * q0, tg + r.uniform(-1, 1) * 1.3 * q0
+        sx += 0.0016 * math.sin(t * 2.3)                                # cámara en mano, casi nada
+        sy += 0.0012 * math.sin(t * 3.1 + 1)
+        fondo, frente = p["fondo"], p["frente"]
+        ih, iw = fondo.shape[:2]
+        M = _matriz(iw, ih, z, cx, cy, giro + tg, sx - ox * 0.35, sy - oy * 0.35)
+        img = cv2.warpAffine(fondo, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+        if frente is not None:                                          # las siluetas se mueven más y crecen más
+            M2 = _matriz(iw, ih, z * (1.02 + 0.05 * f), cx, cy, giro + tg * 1.3, sx * 1.6 + ox * 0.55, sy * 1.6 + oy * 0.55)
+            fr = cv2.warpAffine(frente, M2, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+            m = fr[..., 3:].astype(np.float32) / 255
+            img = (img * (1 - m) + fr[..., :3] * m).astype(np.uint8)
+        elif z < 1.6:                                                   # sin personajes: marco cercano que cruza más deprisa
+            mm = marco if lado > 0 else marco[:, ::-1]
+            d = int(-lado * (150 + 260 * f * (1 if p["i"] % 2 else -1) * 0.5 + sx * 3000))
+            mm = cv2.warpAffine(mm, np.float32([[1, 0, d], [0, 1, 0]]), (W, H), borderMode=cv2.BORDER_REPLICATE)[..., None]
+            img = (img * (1 - mm)).astype(np.uint8)
+        luz = 1.0 - 0.05 * (math.sin(t * 13) * math.sin(t * 7.7) > 0.55)   # fluorescente cansado (solo baja, nunca destella)
+        if 0 <= t - giro_t < 0.30:
+            luz *= 0.35 + 0.65 * ((t - giro_t) / 0.30)                  # el giro entra desde la oscuridad
+        en_q = q is not None and t >= q["ini"]
+        if en_q:
+            luz *= 0.42
+        img = (img * (vin * luz)).astype(np.uint8)
+        cen.pinta(img, t, ox * 2 + cx, oy * 2 + cy)
+        if t < fin_gancho:                                              # gancho ya puesto en el fotograma 0
+            pega(img, gancho, 260, min(1.0, (fin_gancho - t) / 0.15), 1.0 + 0.10 * max(0.0, 1 - t / 0.14) + 0.02 * t)
+        if en_q:
+            lt = t - q["ini"]
+            pega(img, preg, 400, min(1.0, lt / 0.10 + 0.3), 1.0 + 0.12 * max(0.0, 1 - lt / 0.16) + 0.012 * math.sin(lt * 7))
+        else:
+            for s0, s1, c in subs:
+                if s0 <= t < s1:
+                    pega(img, c, SUB_Y - 130, 1.0, 0.86 + 0.14 * min(1.0, (t - s0) / 0.09 + 0.25))
+                    break
+        yield img
+
+
+def srt(ev, destino):
+    def ts(x):
+        ms = int(round(x * 1000))
+        return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+    destino.write_text("\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{' '.join(w for w, _ in p)}\n" for i, (a, b, p) in enumerate(ev, 1)),
+                       encoding="utf-8")
+
+
+def portada(g, planos, destino):
+    p = next((p for p in planos if p["i"] == g.get("cover", {}).get("shot", 0)), planos[0])
+    f = p["fondo"].copy()
+    if p["frente"] is not None:
+        m = p["frente"][..., 3:] / 255
+        f = (f * (1 - m) + p["frente"][..., :3] * m).astype(np.uint8)
+    ih, iw = f.shape[:2]
+    img = cv2.warpAffine(f, _matriz(iw, ih, 1.45, *p["pts"][0], 0, 0, 0), (W, H), flags=cv2.INTER_AREA)
+    img = (img * _vineta()).astype(np.uint8)
+    pega(img, capa_gancho(g.get("cover", {}).get("text") or g["hook_text"]), 1000)
+    Image.fromarray(img).save(destino, quality=92)
+
+
+def montar(ruta, previa=False):
+    t0 = time.time()
+    g = json.loads(Path(ruta).read_text(encoding="utf-8"))
+    nombre = g.get("id") or Path(ruta).stem
+    trabajo, salida = RAIZ / "trabajo" / nombre, RAIZ / "salida" / nombre
+    trabajo.mkdir(parents=True, exist_ok=True)
+    salida.mkdir(parents=True, exist_ok=True)
+    log("1/4 voz (Kokoro, inglés)")
+    planos, total = linea_de_tiempo(g, trabajo / "voz")
+    log(f"    dura {total:.1f} s")
+    if total < MIN_S:                       # le falta aire: se reparte en las pausas (como mucho 0,45 s por plano)
+        extra = min(0.45, (MIN_S + 0.3 - total) / len(g["shots"]))
+        for s in g["shots"]:
+            s["pause"] = s.get("pause", 0.12) + extra
+        planos, total = linea_de_tiempo(g, trabajo / "voz")
+    elif total > MAX_S:
+        f = min(1.12, total / (MAX_S - 0.4))
+        for s in g["shots"]:
+            s["pause"] = min(s.get("pause", 0.12), 0.05)
+            for v in s.get("voice", []):
+                v["speed"] = v.get("speed", 1.0) * f
+        planos, total = linea_de_tiempo(g, trabajo / "voz")
+    if not MIN_S - 0.5 <= total <= MAX_S + 0.5:
+        raise ValueError(f"dura {total:.1f} s y tiene que durar entre {MIN_S:.0f} y {MAX_S:.0f}")
+    log(f"    final {total:.1f} s · 2/4 escenas por capas")
+    iw, ih = int(W * SOBRE), int(H * SOBRE)
+    for p in planos:
+        p["fondo"], p["frente"], p["pts"] = capas.capas(p["s"], iw, ih, RAIZ / "trabajo" / "capas_cache")
+        if p["s"].get("focus"):
+            p["pts"] = [tuple(p["s"]["focus"])] + p["pts"]
+    cor = cortes(planos)
+    log(f"    {len(cor)} cortes, uno cada {total / len(cor):.2f} s · 3/4 sonido")
+    golpes = mezcla(g, planos, total, trabajo / "mezcla.wav")
+    ev = subtitulos(planos)
+    srt(ev, salida / f"{nombre}.srt")
+    log("4/4 imagen")
+    destino = salida / f"{nombre}.mp4"
+    esc = ["-vf", "scale=540:960"] if previa else []
+    pr = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-i", str(trabajo / "mezcla.wav"), "-map", "0:v", "-map", "1:a", *esc, "-c:v", "libx264",
+                           "-preset", "veryfast" if previa else "medium", "-crf", "24" if previa else "20", "-pix_fmt", "yuv420p",
+                           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(destino)], stdin=subprocess.PIPE)
+    for k, img in enumerate(fotogramas(g, planos, cor, ev, golpes, total)):
+        pr.stdin.write(img.tobytes())
+        if k % (FPS * 10) == 0:
+            log(f"    {k / FPS:4.1f} / {total:.1f} s")
+    pr.stdin.close()
+    if pr.wait():
+        raise RuntimeError("ffmpeg falló al codificar")
+    portada(g, planos, salida / f"{nombre}_portada.jpg")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(destino), "-vf", "fps=1.25,scale=216:384,tile=10x5", "-frames:v", "1",
+                    str(salida / f"{nombre}_hoja.jpg")], check=True)
+    log(f"hecho en {(time.time() - t0) / 60:.1f} min → {destino}")
+    return destino, total
+
+
+if __name__ == "__main__":
+    montar(sys.argv[1], previa="--previa" in sys.argv)

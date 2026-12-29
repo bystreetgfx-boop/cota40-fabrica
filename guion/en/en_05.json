@@ -1,0 +1,167 @@
+{
+ "id": "en_05",
+ "title": "This bunker was never built to keep us safe",
+ "hook_text": "IT'S NOT A SHELTER",
+ "description": "Every bolt on the bunker door is on the wrong side. The old man who built it finally told me why. Would you dig or seal it?",
+ "pinned": "It's awake. DIG down or SEAL it forever? ⛏️",
+ "cover": {
+  "shot": 5,
+  "text": "IT'S A LID"
+ },
+ "source": "reserva",
+ "shots": [
+  {
+   "image": "puerta_dentro",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "The locks on this door are on the *wrong* side.",
+     "mood": "tense"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": 0.9,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "image": "mano_volante",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "You can't lock anything *out*. Only in.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "tres_siluetas",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I asked the old man who built it.",
+     "mood": "normal"
+    },
+    {
+     "who": "ramiro",
+     "text": "We weren't digging a *shelter*, kid.",
+     "mood": "slow"
+    }
+   ]
+  },
+  {
+   "image": "tunel",
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "We were digging a well. At forty metres... the ground was *warm*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "image": "sala_filtros",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "That fan has run since nineteen eighty six. It has no *motor*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "viento",
+     "at": 0,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "pozo_dentro",
+    "elementos": [
+     {
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.45,
+      "tam": 0.34
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "ramiro",
+     "text": "That's not a fan, kid. That's it *breathing*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": -0.5,
+     "vol": 0.9
+    }
+   ],
+   "twist": true
+  },
+  {
+   "image": "palanca",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "And tonight, for the first time... it *stopped*.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "image": "rejilla",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Something knocked. From *below*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": 0.2,
+     "vol": 0.9
+    },
+    {
+     "s": "golpe_metal",
+     "at": 0.9,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "pasillo_apagado",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Go down, or seal it forever? Comment *dig*... or *seal*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0,
+     "vol": 0.7
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "DIG",
+    "b": "SEAL"
+   },
+   "pause": 1.3
+  }
+ ]
+}

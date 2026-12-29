@@ -1,0 +1,232 @@
+{
+ "id": "en_06",
+ "title": "Everyone in my village is facing the wall",
+ "hook_text": "THEY'RE ALL AWAKE",
+ "description": "I left the shelter after three days. The whole village is home, standing in the dark, facing the wall. Would you knock or leave?",
+ "pinned": "One of them just moved. KNOCK or LEAVE? 🏚️",
+ "cover": {
+  "shot": 1,
+  "text": "DON'T LOOK IN"
+ },
+ "source": "reserva",
+ "shots": [
+  {
+   "image": "balcon_calle",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Everyone in my village is standing in the *dark*.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0.6,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "figura",
+      "x": 0.74,
+      "y": 0.82,
+      "tam": 0.45
+     },
+     {
+      "tipo": "nino",
+      "x": 0.4,
+      "y": 0.86,
+      "tam": 0.45
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "In every house. *Facing* the wall.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "calle_pueblo",
+    "elementos": [
+     {
+      "tipo": "farola",
+      "x": 0.22,
+      "y": 0.85,
+      "tam": 0.5
+     },
+     {
+      "tipo": "huellas",
+      "x": 0.5,
+      "y": 0.98,
+      "tam": 0.4
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I went down to the bunker for three days. The tape said: come up *slowly*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "pasos",
+     "at": 0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "image": "radiocasete",
+   "voice": [
+    {
+     "who": "tape",
+     "text": "Do not *greet* them. They are not finished.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "clac_casete",
+     "at": 0,
+     "vol": 0.8
+    },
+    {
+     "s": "siseo",
+     "at": 0.1,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "iglesia",
+    "elementos": [
+     {
+      "tipo": "multitud",
+      "x": 0.5,
+      "y": 0.72,
+      "tam": 0.2
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I found my mother. Same dress. Same grey *hair*.",
+     "mood": "normal"
+    }
+   ]
+  },
+  {
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "mujer",
+      "x": 0.24,
+      "y": 0.92,
+      "tam": 0.62
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "I touched her shoulder. It was still *soft*. Like clay.",
+     "mood": "slow"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_metal",
+     "at": -0.6,
+     "vol": 0.8
+    }
+   ],
+   "twist": true
+  },
+  {
+   "compose": {
+    "fondo": "plaza",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.5,
+      "y": 0.9,
+      "tam": 0.55
+     }
+    ],
+    "ceniza": true
+   },
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Someone is making *copies*. And hers isn't dry.",
+     "mood": "whisper"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "susurro",
+     "at": 0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "image": "espalda_puerta",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "At my house, there's one facing the wall. In *my* jacket.",
+     "mood": "tense"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": -0.5,
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "image": "puerta_ayuntamiento",
+   "voice": [
+    {
+     "who": "narrator",
+     "text": "Would you knock, or leave? Comment *knock*... or *leave*.",
+     "mood": "normal"
+    }
+   ],
+   "sounds": [
+    {
+     "s": "golpe_grave",
+     "at": 0,
+     "vol": 0.7
+    }
+   ],
+   "question": {
+    "text": "WHAT WOULD YOU DO?",
+    "a": "KNOCK",
+    "b": "LEAVE"
+   },
+   "pause": 1.3
+  }
+ ]
+}

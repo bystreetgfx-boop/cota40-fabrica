@@ -37,3 +37,5 @@ graphify-out/
 .claude/
 CLAUDE.md
 .graphifyignore
+
+voz_cache/
