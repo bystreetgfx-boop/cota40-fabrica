@@ -5,7 +5,7 @@
  "description": "Nerea is eight and she never speaks. She draws, and then it happens. Tonight she drew me. Would you burn the drawing or run?",
  "pinned": "She's drawing again. BURN the page or RUN? 🖍️",
  "cover": {
-  "shot": 6,
+  "shot": 7,
   "text": "IT HAPPENS TONIGHT"
  },
  "source": "reserva",
@@ -48,7 +48,6 @@
    ]
   },
   {
-   "image": "geiger",
    "voice": [
     {
      "who": "narrator",
@@ -62,7 +61,19 @@
      "at": 0.8,
      "vol": 0.8
     }
-   ]
+   ],
+   "compose": {
+    "fondo": "interior_casa",
+    "elementos": [
+     {
+      "tipo": "nino",
+      "x": 0.62,
+      "y": 0.9,
+      "tam": 0.62
+     }
+    ],
+    "ceniza": true
+   }
   },
   {
    "image": "dani_litera",
@@ -101,13 +112,13 @@
   },
   {
    "compose": {
-    "fondo": "pozo",
+    "fondo": "pozo_dentro",
     "elementos": [
      {
-      "tipo": "mano",
-      "x": 0.55,
-      "y": 0.6,
-      "tam": 0.25
+      "tipo": "ojos",
+      "x": 0.5,
+      "y": 0.5,
+      "tam": 0.36
      }
     ],
     "ceniza": true
@@ -121,7 +132,6 @@
    ]
   },
   {
-   "image": "tunel",
    "voice": [
     {
      "who": "nerea",
@@ -135,7 +145,25 @@
      "at": -0.5,
      "vol": 0.8
     }
-   ]
+   ],
+   "compose": {
+    "fondo": "dormitorio",
+    "elementos": [
+     {
+      "tipo": "figura_alta",
+      "x": 0.3,
+      "y": 0.93,
+      "tam": 0.74
+     },
+     {
+      "tipo": "nino",
+      "x": 0.6,
+      "y": 0.94,
+      "tam": 0.55
+     }
+    ],
+    "ceniza": true
+   }
   },
   {
    "image": "palanca",
@@ -154,5 +182,6 @@
    },
    "pause": 1.0
   }
- ]
+ ],
+ "teaser": 7
 }

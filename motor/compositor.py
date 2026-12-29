@@ -99,8 +99,8 @@ def f_interior_casa(L, r):
     L.poli([(0, 0.68), (1, 0.68), (1, 1), (0, 1)], 0.40, 0)
     for k in range(10):
         L.linea([(k * 0.11, 0.68), (k * 0.11 - 0.15, 1)], 3, tono=0.2)                # tarima
-    L.rect(0.60, 0.16, 0.88, 0.46, 0.04)                                              # ventana de noche
-    L.linea([(0.74, 0.16), (0.74, 0.46)], 8, tono=0.5); L.linea([(0.60, 0.31), (0.88, 0.31)], 8, tono=0.5)
+    L.rect(0.60, 0.16, 0.88, 0.46, 0.62)                                              # ventana de noche
+    L.linea([(0.74, 0.16), (0.74, 0.46)], 8, tono=0.05); L.linea([(0.60, 0.31), (0.88, 0.31)], 8, tono=0.05)
     L.rect(0.08, 0.50, 0.46, 0.68, 0.22, 0); L.rect(0.08, 0.44, 0.46, 0.52, 0.30, 0)   # sofá
     L.rect(0.18, 0.12, 0.34, 0.30, 0.5); L.rect(0.20, 0.14, 0.32, 0.28, 0.25)          # cuadro
 
@@ -108,8 +108,8 @@ def f_interior_casa(L, r):
 def f_dormitorio(L, r):
     L.rect(0, 0, 1, 0.62, 0.26, 90, contorno=False)
     L.poli([(0, 0.62), (1, 0.62), (1, 1), (0, 1)], 0.36, 0)
-    L.rect(0.12, 0.14, 0.40, 0.42, 0.04)
-    L.linea([(0.26, 0.14), (0.26, 0.42)], 7, tono=0.5)
+    L.rect(0.12, 0.14, 0.40, 0.42, 0.60)                                              # ventana con luna: las siluetas se recortan
+    L.linea([(0.26, 0.14), (0.26, 0.42)], 7, tono=0.05)
     L.poli([(0.40, 0.58), (1, 0.55), (1, 0.85), (0.32, 0.90)], 0.66, 20)               # cama
     L.elipse(0.85, 0.57, 0.12, 0.03, 0.80)
     L.rect(0.40, 0.48, 0.44, 0.92, 0.18, 90)
@@ -148,7 +148,8 @@ def f_pozo_dentro(L, r):
         f = (k / 10) ** 1.4
         rr = 0.75 * (1 - f) + 0.03
         L.anillo(0.5, 0.5, rr, max(3, 22 * (1 - f)), tono=0.25 + 0.4 * (1 - f))
-    L.luz_verde(elipse=(0.5, 0.5, 0.035, 0.02))
+    if not getattr(L, "en_pozo", False):                                              # con ojos, esta luz parecía una boca
+        L.luz_verde(elipse=(0.5, 0.5, 0.035, 0.02))
     for k in range(12):                                                               # peldaños metálicos
         f = k / 12
         L.linea([(0.12 + 0.3 * f, 0.15 + 0.32 * f), (0.18 + 0.29 * f, 0.13 + 0.32 * f)], 8 * (1 - f) + 2, tono=0.7)
@@ -203,6 +204,7 @@ def elemento(L, e, r):
     x, y, s = float(e.get("x", 0.5)), float(e.get("y", 0.8)), float(e.get("tam", 0.3))
     k = L.w / L.h
     if t in ("figura", "mujer", "hombre", "viejo"):
+        L.luz(x, y - s * 0.6, s * 0.55, 0.38)                    # resplandor detrás para que no sea una mancha
         figura(L, x, y, s, coleta=(t == "mujer"), gorra=(t == "viejo"), encorvado=0.4 if t == "viejo" else 0.0)
     elif t == "nino":
         figura(L, x, y, s * 0.55)
@@ -221,6 +223,8 @@ def elemento(L, e, r):
             figura(L, x - s * 0.6 + i * s * 0.3, y + (i % 2) * 0.01, s * (0.9 + 0.2 * ((i * 7) % 3) / 3))
     elif t == "ojos":
         g = s * 0.15
+        if getattr(L, "en_pozo", False):                         # en el fondo del pozo, los ojos sustituyen a la luz
+            x, y = 0.5, 0.5
         L.luz_verde(elipse=(x - g, y, g * 0.6, g * 0.35 * k)); L.luz_verde(elipse=(x + g, y, g * 0.6, g * 0.35 * k))
     elif t == "coche":
         w_, h_ = s * 0.9, s * 0.30
@@ -272,6 +276,7 @@ def elemento(L, e, r):
     elif t == "bidon":
         barril(L, x, y, s * 0.12, s * 0.35, 0.55)
     elif t == "mano":                                            # una mano que asoma por el borde
+        L.luz(x, y, s * 1.6, 0.5, verde=0.5)
         lado = 1 if x > 0.5 else -1
         L.silueta(pts=[(1 if lado > 0 else 0, y - s * 0.05), (x, y - s * 0.08), (x - lado * s * 0.05, y - s * 0.02),
                        (x, y + s * 0.04), (1 if lado > 0 else 0, y + s * 0.05)])
@@ -317,6 +322,7 @@ def dibujar(spec, w=1080, h=1920):
     L = Lienzo(w, h, semilla=int(r.integers(1, 9999)), fondo=15, periodo=w / 140)
     import random
     rr = random.Random(int(r.integers(1, 9999)))
+    L.en_pozo = spec["fondo"] == "pozo_dentro" and any(e.get("tipo") == "ojos" for e in spec.get("elementos", []))
     FONDOS[spec["fondo"]][0](L, rr)
     for e in sorted(spec.get("elementos", []), key=lambda e: float(e.get("y", 0.8))):   # lo de atrás primero
         elemento(L, e, rr)

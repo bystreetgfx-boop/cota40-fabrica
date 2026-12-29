@@ -1,0 +1,151 @@
+{
+  "id": "en_02",
+  "title": "We counted the people in the bunker twice",
+  "hook_text": "ONE TOO MANY",
+  "description": "Four people went down into the shelter. Tonight there are five, and everybody remembers everybody. Would you count again or hide?",
+  "pinned": "Five people. Four went in. Would you COUNT again or HIDE? 👀",
+  "cover": {
+    "shot": 5,
+    "text": "WHO IS THE FIFTH?"
+  },
+  "source": "reserva",
+  "shots": [
+    {
+      "image": "tres_siluetas",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "There are *five* of us in this bunker.",
+          "mood": "slow"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_grave",
+          "at": 0.6,
+          "vol": 0.7
+        }
+      ]
+    },
+    {
+      "image": "puerta_ayuntamiento",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Only *four* came in.",
+          "mood": "normal"
+        }
+      ]
+    },
+    {
+      "image": "bidones",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Nobody is a stranger. I remember all of them. I remember their *birthdays*.",
+          "mood": "normal"
+        }
+      ]
+    },
+    {
+      "image": "dibujo_nerea",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "So I asked the little girl to draw us.",
+          "mood": "normal"
+        }
+      ]
+    },
+    {
+      "image": "sala_filtros",
+      "voice": [
+        {
+          "who": "nerea",
+          "text": "I can only draw the ones who *breathe*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "viento",
+          "at": 0,
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "compose": {
+        "fondo": "hospital",
+        "elementos": [
+          {
+            "tipo": "figura_alta",
+            "x": 0.5,
+            "y": 0.8,
+            "tam": 0.55
+          }
+        ],
+        "ceniza": true
+      },
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "She drew four people... and one empty *coat*.",
+          "mood": "slow"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_metal",
+          "at": -0.6,
+          "vol": 0.7
+        }
+      ],
+      "twist": true
+    },
+    {
+      "image": "espalda_puerta",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "I looked down. I am the only one wearing a *coat*.",
+          "mood": "whisper"
+        }
+      ]
+    },
+    {
+      "image": "pasillo_apagado",
+      "voice": [
+        {
+          "who": "ramiro",
+          "text": "Lights out. Everybody, *count* again.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_grave",
+          "at": -0.4,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "image": "tunel",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Comment *count* them again... or *hide*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [],
+      "question": {
+        "text": "WHAT WOULD YOU DO?",
+        "a": "COUNT",
+        "b": "HIDE"
+      },
+      "pause": 1.0
+    }
+  ]
+}

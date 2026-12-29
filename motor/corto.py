@@ -219,7 +219,7 @@ def capa_sub(palabras, dichas=9):
     f = _cabe(d, txt, 150, ANCHO_SEGURO)
     x = (W - d.textlength(txt, font=f)) / 2
     for k, (w, c) in enumerate(palabras):
-        color = (VERDE if c else PAPEL) if k < dichas else (112, 108, 98)
+        color = (VERDE if c else PAPEL) if k < dichas else (150, 145, 132)
         d.text((x, 130), w, font=f, fill=color + (255,), stroke_width=13, stroke_fill=TINTA + (255,), anchor="lm")
         x += d.textlength(w + " ", font=f)
     return np.asarray(im)
@@ -257,7 +257,8 @@ def capa_gancho(texto, placa=VERDE, tinta=TINTA):
     for k, x in enumerate(ls):
         an = d.textlength(x, font=letra(tam))
         cy = y + alto * k + alto // 2
-        d.rectangle([(W - an) / 2 - 26, cy - alto / 2 + 3, (W + an) / 2 + 26, cy + alto / 2 - 3], fill=placa + (255,))
+        d.rectangle([(W - an) / 2 - 26, cy - alto / 2 + 3, (W + an) / 2 + 26, cy + alto / 2 - 3], fill=placa + (255,),
+                    outline=(TINTA if placa == VERDE else VERDE) + (255,), width=7)
         d.text((W / 2, cy), x, font=letra(tam), fill=tinta + (255,), anchor="mm")
     return np.asarray(im.rotate(-2.2, resample=Image.BICUBIC))
 
