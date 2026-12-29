@@ -92,6 +92,9 @@ def video_del_episodio(h):
 
 
 def main(prueba=False):
+    if not prueba and not (RAIZ / "NUBE_EPISODIOS").exists():   # 29 dic 2026: publicación en pausa (giro a Shorts en inglés)
+        print("publicación en pausa (falta NUBE_EPISODIOS): no se hace resumen")
+        return
     cfg = comun.cargar_config()
     estado = leer(ESTADO, {})
     if not estado.get("historial"):
