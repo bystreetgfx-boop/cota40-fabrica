@@ -64,6 +64,18 @@ def linea_de_tiempo(g, cache):
     return planos, t
 
 
+def cabezas(s):
+    """En las escenas compuestas la cámara busca la cara de las figuras antes que las luces."""
+    out = []
+    for e in (s.get("compose") or {}).get("elementos", []):
+        alto = {"figura_alta": 0.95, "nino": 0.51, "multitud": 0.85, "figura": 0.93, "mujer": 0.93, "hombre": 0.93, "viejo": 0.90}.get(e["tipo"])
+        if alto:
+            out.append((min(0.85, max(0.15, e["x"])), max(0.08, e["y"] - e["tam"] * alto)))
+    if len(out) == 2 and abs(out[0][0] - out[1][0]) < 0.45 and abs(out[0][1] - out[1][1]) < 0.2:      # caben las dos
+        out = [((out[0][0] + out[1][0]) / 2, (out[0][1] + out[1][1]) / 2)]
+    return out[:2]
+
+
 def cortes(planos):
     """[(ini, fin, plano, encuadre)] · encuadre = (zoom0, zoom1, punto, giro)"""
     out = []
@@ -95,7 +107,7 @@ def gancho_visual(g, planos, cor):
         return 3 if el & {"figura_alta", "ojos"} else 2 if p["i"] == g.get("cover", {}).get("shot") else 0
     p = planos[g["teaser"]] if "teaser" in g else max(planos[1:-1], key=miedo)
     a, b, p0, enc = cor[0]
-    if p is planos[0] or b - a < 1.0:
+    if p is planos[0] or b - a < 1.0 or ("teaser" not in g and not miedo(p)):
         return cor
     fin = 0.6
     return [(0.0, fin, p, (1.9, 2.25, p["pts"][0], -1.5)), (fin, b, p0, enc)] + cor[1:]
@@ -291,11 +303,11 @@ def pega(img, capa, y, alfa=1.0, escala=1.0):
 
 
 # ======================= IMAGEN =======================
-def _matriz(iw, ih, zoom, cx, cy, giro, dx, dy):
+def _matriz(iw, ih, zoom, cx, cy, giro, dx, dy, libre=False):
     """Lleva la escena (iw x ih) al fotograma, con el punto (cx, cy) lo más centrado posible sin enseñar los bordes."""
     e = zoom * W / iw
     mx, my = 0.5 / zoom, 0.5 / zoom
-    cx, cy = min(max(cx, mx), 1 - mx) + dx, min(max(cy, my), 1 - my) + dy
+    cx, cy = min(max(cx, mx), 1 - mx) + dx, (cy if libre else min(max(cy, my), 1 - my)) + dy
     a = math.radians(giro)
     c, s = e * math.cos(a), e * math.sin(a)
     x, y = cx * iw, cy * ih
@@ -384,7 +396,7 @@ def animar(p, t):
         if (k * 7919) % 5 < 2:
             r["giro"], r["x"] = ((k * 31) % 7 - 3) * 1.1, ((k * 17) % 5 - 2) * 0.008
     elif m == "flicker":
-        r["luz"] = 0.22 if (s % 1.15) < 0.13 or 0.30 < (s % 1.9) < 0.38 else 1.0     # solo baja, y menos de 3 veces por segundo
+        r["luz"] = 0.22 if 0.45 < (s % 1.15) < 0.58 or 0.95 < (s % 1.9) < 1.03 else 1.0     # solo baja, y menos de 3 veces por segundo
     elif m == "blackout" and u >= at:
         r["apagon"] = min(1.0, pasado / 0.08)
     return r
@@ -416,13 +428,20 @@ def fotogramas(g, planos, cor, ev, golpes, total):
                 sx, sy, tg = sx + r.uniform(-1, 1) * 0.020 * q0, sy + r.uniform(-1, 1) * 0.012 * q0, tg + r.uniform(-1, 1) * 1.3 * q0
         sx += 0.0016 * math.sin(t * 2.3)                                # cámara en mano, casi nada
         sy += 0.0012 * math.sin(t * 3.1 + 1)
+        libre = t < p["ini"]                                            # gancho del segundo cero: la cabeza, siempre bajo el rótulo
         fondo, frente = p["fondo"], p["frente"]
         an = animar(p, t)
         ih, iw = fondo.shape[:2]
-        M = _matriz(iw, ih, z, cx, cy, giro + tg, sx - ox * 0.35, sy - oy * 0.35)
+        M = _matriz(iw, ih, z, cx, cy, giro + tg, sx - ox * 0.35, sy - oy * 0.35, libre)
         img = cv2.warpAffine(fondo, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
         if frente is not None:                                          # las siluetas se mueven más y crecen más
-            M2 = _matriz(iw, ih, z * (1.02 + 0.05 * f) * an["escala"], cx, cy, giro + tg * 1.3 + an["giro"], sx * 1.6 + ox * 0.55, sy * 1.6 + oy * 0.55)
+            M2 = _matriz(iw, ih, z * (1.02 + 0.05 * f), cx, cy, giro + tg * 1.3 + an["giro"], sx * 1.6 + ox * 0.55, sy * 1.6 + oy * 0.55, libre)
+            if an["escala"] != 1.0:                                     # crece desde la cabeza: así no se sale de cuadro
+                hx, hy = M2 @ np.float32([p["pts"][0][0] * iw, p["pts"][0][1] * ih, 1])
+                hy = min(max(hy, 0.16 * H), 0.6 * H)
+                M2[:, :2] *= an["escala"]
+                M2[0, 2] = hx + (M2[0, 2] - hx) * an["escala"]
+                M2[1, 2] = hy + (M2[1, 2] - hy) * an["escala"]
             M2[0, 2] += an["x"] * W
             M2[1, 2] += an["y"] * H
             fr = cv2.warpAffine(frente, M2, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
@@ -517,6 +536,7 @@ def montar(ruta, previa=False):
     iw, ih = int(W * SOBRE), int(H * SOBRE)
     for p in planos:
         p["fondo"], p["frente"], p["pts"] = capas.capas(p["s"], iw, ih, RAIZ / "trabajo" / "capas_cache")
+        p["pts"] = cabezas(p["s"]) + p["pts"]
         if p["s"].get("focus"):
             p["pts"] = [tuple(p["s"]["focus"])] + p["pts"]
     cor = gancho_visual(g, planos, cortes(planos))

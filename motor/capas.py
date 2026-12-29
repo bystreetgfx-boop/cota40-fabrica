@@ -30,7 +30,7 @@ ESCENAS["pasillo_apagado"] = lambda w, h: escenas_p1.pasillo(w, h, lamparas=Fals
 CON_TEXTO = {"pantalla_remitente", "pantalla_alerta", "cuaderno_1986", "dibujo_plano"}
 VERSION = "2"
 # dónde mirar en las escenas en las que no basta con buscar siluetas y luces verdes
-FOCOS = {"dani_litera": [(0.43, 0.51)], "puerta_pies": [(0.39, 0.81), (0.39, 0.50)],
+FOCOS = {"tres_siluetas": [(0.46, 0.41)], "palanca": [(0.46, 0.39)], "dani_litera": [(0.43, 0.51)], "puerta_pies": [(0.39, 0.81), (0.39, 0.50)],
          "dibujo_nerea": [(0.55, 0.29), (0.42, 0.50)], "dibujo_trampilla": [(0.50, 0.66), (0.50, 0.14)], "puerta_dentro": [(0.39, 0.50), (0.50, 0.80)],
          "radiocasete": [(0.50, 0.48), (0.24, 0.48)], "balcon_calle": [(0.55, 0.42), (0.18, 0.40)], "tunel": [(0.50, 0.40)],
          "puerta_ayuntamiento": [(0.30, 0.60), (0.62, 0.75)], "rejilla": [(0.50, 0.60), (0.50, 0.93)], "sala_filtros": [(0.50, 0.27), (0.50, 0.80)]}

@@ -146,21 +146,21 @@
     "elementos": [
      {
       "tipo": "figura_alta",
-      "x": 0.28,
-      "y": 0.92,
-      "tam": 0.7
+      "x": 0.38,
+      "y": 0.9,
+      "tam": 0.66
      },
      {
       "tipo": "figura_alta",
-      "x": 0.72,
+      "x": 0.62,
       "y": 0.95,
-      "tam": 0.78
+      "tam": 0.72
      }
     ],
     "ceniza": true
    },
    "move": "appear",
-   "at": 0.35,
+   "at": 0.15,
    "voice": [
     {
      "who": "narrator",

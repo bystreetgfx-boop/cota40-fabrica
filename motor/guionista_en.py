@@ -151,6 +151,8 @@ def validar(g):
         mal.append("images repeated")
     for i, s in enumerate(sh):
         mal += [f"shot {i}: {x}" for x in capas.validar(s)]
+        if not isinstance(s.get("at", 0.5), (int, float)) or not 0 <= s.get("at", 0.5) <= 1:
+            mal.append(f"shot {i}: at must go from 0 to 1")
         if s.get("move") and s["move"] not in MOVIMIENTOS:
             mal.append(f"shot {i}: move '{s['move']}' does not exist")
         for x in s.get("sounds", []):
