@@ -1,0 +1,189 @@
+{
+  "id": "cota_20261229",
+  "title": "I opened the door forty seconds too soon",
+  "hook_text": "DO NOT OPEN",
+  "description": "I opened the shelter door early to let Dani inside. Then we heard screaming beneath the floor. Would you lock the grate or jump below?",
+  "pinned": "Be honest: would you LOCK the grate or JUMP below? 🔒🕳️",
+  "cover": {
+    "shot": 7,
+    "text": "IT IS NOT HIM"
+  },
+  "shots": [
+    {
+      "image": "mano_volante",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "I *opened* the door before forty minutes passed.",
+          "mood": "tense"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "volante",
+          "at": 0,
+          "vol": 0.8
+        },
+        {
+          "s": "golpe_metal",
+          "at": 1.0,
+          "vol": 0.9
+        }
+      ]
+    },
+    {
+      "image": "puerta_abierta",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Dani stood there, but he cast no *shadow*.",
+          "mood": "slow"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "drone",
+          "at": 0,
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "image": "radiocasete",
+      "voice": [
+        {
+          "who": "tape",
+          "text": "Rule four. The water is for the *living*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "clac_casete",
+          "at": 0,
+          "vol": 0.8
+        },
+        {
+          "s": "siseo",
+          "at": 0.2,
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "image": "bidones",
+      "voice": [
+        {
+          "who": "lucia",
+          "text": "Look at his hands. They are completely *dry*.",
+          "mood": "whisper"
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "image": "pasillo",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "A smell of wet *rot* followed him inside.",
+          "mood": "tense"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "pasos",
+          "at": 0.2,
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "image": "espalda_puerta",
+      "voice": [
+        {
+          "who": "ramiro",
+          "text": "That is not Dani. Look through the *grate*.",
+          "mood": "tense"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "susurro",
+          "at": 0,
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "image": "rejilla",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Under our feet, the real Dani was *screaming*.",
+          "mood": "tense"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_grave",
+          "at": 0,
+          "vol": 0.9
+        }
+      ],
+      "twist": true
+    },
+    {
+      "compose": {
+        "fondo": "dormitorio",
+        "elementos": [
+          {
+            "tipo": "figura_alta",
+            "x": 0.5,
+            "y": 0.95,
+            "tam": 0.82
+          }
+        ],
+        "ceniza": true
+      },
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "The thing beside me slowly began to *unfold*.",
+          "mood": "whisper"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "aranazo",
+          "at": 0.3,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "image": "palanca",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Comment *lock* the grate... or *jump* below.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_metal",
+          "at": 0,
+          "vol": 0.7
+        }
+      ],
+      "question": {
+        "text": "WHAT WOULD YOU DO?",
+        "a": "LOCK",
+        "b": "JUMP"
+      },
+      "pause": 1.0
+    }
+  ],
+  "source": "gemini"
+}
