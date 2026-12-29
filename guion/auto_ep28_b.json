@@ -1,0 +1,387 @@
+{
+ "_ayuda": "Guion escrito por Claude por adelantado.",
+ "serie": "COTA −40",
+ "miniserie": "EL PUEBLO",
+ "parte": 1,
+ "duracion_max": 60,
+ "velocidad_voz": 1.0,
+ "gancho": "Bajas al pozo… y huele a casa",
+ "titulo": "COTA -40 · EP 28 · Bajas al pozo… y huele a casa",
+ "votos": {
+  "A": [
+   "dejas",
+   "dani"
+  ],
+  "B": [
+   "quedas",
+   "abajo"
+  ]
+ },
+ "publicacion": {
+  "texto": "Bajas al pozo… y huele a casa ☢️\nA = Dejas a Dani abajo  ·  B = Te quedas tú abajo\nComenta A o B 👇 Lo más votado decide el siguiente episodio.\n#historiasdeterror #terror #tudecides #historiasinteractivas #refugio",
+  "comentario_fijado": "🗳️ ¿Dejas a Dani abajo o Te quedas tú abajo? Comenta A o B 👇"
+ },
+ "portada": {
+  "plano": "f1",
+  "texto": "¿ES CASA?"
+ },
+ "planos": [
+  {
+   "id": "f1",
+   "imagen": "dibujo_trampilla",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f1",
+     "tipo": "narrador",
+     "texto": "Bajáis, peldaño a peldaño, hacia el frío. El pozo no huele a agua. Huele a *casa*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2,
+   "sonidos": [
+    {
+     "s": "golpe_metal",
+     "en": 0.0,
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "imagen": "tunel",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f2",
+     "tipo": "dani",
+     "texto": "«Hermano, aquí abajo vuelvo a *sentirlo* todo. Aquí vuelvo a ser yo.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f3",
+   "imagen": "palanca",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f3",
+     "tipo": "narrador",
+     "texto": "La palanca del fondo tiene marcas de *dientes*. Humanos. Pequeños. De niño."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f4",
+   "imagen": "sala_filtros",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f4",
+     "tipo": "ramiro",
+     "texto": "«Muchacho, esto no es un pozo. Es un *estómago*. Y nosotros, la comida.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f5",
+   "imagen": "geiger",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f5",
+     "tipo": "narrador",
+     "texto": "El contador marca cero. Cero es peor. Aquí abajo, algo se *come* hasta la radiación."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f6",
+   "imagen": "dibujo_nerea",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f6",
+     "tipo": "nerea",
+     "texto": "«No mires abajo. Mamá ya te *ha visto*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f7",
+   "imagen": "bidones",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f7",
+     "tipo": "narrador",
+     "texto": "Del fondo suben bidones llenos de manos. Cientos, cerradas en puño. Todas apuntan a *Dani*."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f8",
+   "imagen": "dani_litera",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f8",
+     "tipo": "dani",
+     "texto": "«Yo llevo aquí cuarenta años. Tú eres el *relevo*, hermano.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f9",
+   "imagen": "telefono_colgando",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f9",
+     "tipo": "linea",
+     "texto": "«Elige, hijo. Uno sube. El otro *se queda*.»"
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "f10",
+   "imagen": "puerta_dentro",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "f10",
+     "tipo": "narrador",
+     "texto": "Arriba, la trampilla se cierra sola sobre vosotros. Otra vez *encerrados*, como al principio."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 0.2
+  },
+  {
+   "id": "99",
+   "imagen": "tarjetas",
+   "tarjetas": {
+    "A": "Dejas a Dani abajo",
+    "B": "Te quedas tú abajo",
+    "pie": "VOTA A O B EN LOS COMENTARIOS",
+    "mini_a": [
+     "dibujo_trampilla",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ],
+    "mini_b": [
+     "puerta_dentro",
+     [
+      140,
+      700,
+      940,
+      1400
+     ]
+    ]
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "centro": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "voces": [
+    {
+     "id": "q99",
+     "tipo": "narrador",
+     "texto": "¿Dejas a Dani abajo o te quedas tú? *Comenta A o B.* Corre."
+    }
+   ],
+   "voz_en": 0.1,
+   "pausa": 1.0,
+   "sin_subtitulos": true,
+   "sonidos": [
+    {
+     "s": "clic",
+     "en": 0.05,
+     "vol": 0.6
+    }
+   ]
+  }
+ ]
+}

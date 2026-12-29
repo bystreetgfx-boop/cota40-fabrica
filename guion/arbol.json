@@ -577,8 +577,8 @@
     },
     "auto_ep27_a": {
       "siguiente": {
-        "A": "auto_ep28",
-        "B": "auto_ep28"
+        "A": "auto_ep28_a",
+        "B": "auto_ep28_b"
       },
       "sello": {
         "A": "ABRES A SU BRAZO",
@@ -595,6 +595,30 @@
       "sello": {
         "A": "SUBES A LA PLAZA",
         "B": "BAJAS A CERRAR LA TRAMPILLA"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep28_a": {
+      "siguiente": {
+        "A": "auto_ep29",
+        "B": "auto_ep29"
+      },
+      "sello": {
+        "A": "SIGUES AL BRAZO ABAJO",
+        "B": "HUYES CON DANI A LA PLAZA"
+      },
+      "defecto": "A",
+      "escrito_por": "claude"
+    },
+    "auto_ep28_b": {
+      "siguiente": {
+        "A": "auto_ep29",
+        "B": "auto_ep29"
+      },
+      "sello": {
+        "A": "DEJAS A DANI ABAJO",
+        "B": "TE QUEDAS TÚ ABAJO"
       },
       "defecto": "A",
       "escrito_por": "claude"
