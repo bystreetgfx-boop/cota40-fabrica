@@ -282,6 +282,17 @@
     "opciones": {
       "A": "Cortas el brazo de Dani",
       "B": "Rompes el sello por él"
+    },
+    "eligieron": "A (Cortas el brazo de Dani) con 0 votos A y 0 votos B"
+  },
+  {
+    "ep": 27,
+    "guion": "auto_ep27_a",
+    "resumen": "",
+    "narracion": "El hacha cae. No sale sangre. Sale ceniza gris, fría, como de un saco roto. «No duele, hermano. Qué raro. No duele nada.» El sello encaja. El brazo queda fuera, atado al hilo verde. Y se mueve solo. El contador se calla de golpe. Dani ya no lo asusta. «Muchacho, eso no era un hueso. Era un cabo. Y alguien acaba de soltarlo.» En la libreta de Ramiro, una línea subrayada: «El pozo no quiere gente. Quiere manos.» Por la rejilla llegan golpes. Cinco. Despacio. Como un dedo sobre una mesa. «Norma dos. No abras nunca a quien te llame por tu nombre.» «Hijo mío. Tu hermano se ha dejado algo fuera.» Los golpes dicen tu nombre, en morse. Dani se mira el muñón y sonríe. Fuera, la mano araña el hierro. Y a tus pies, el hacha sigue goteando ceniza.",
+    "opciones": {
+      "A": "Abres a su brazo",
+      "B": "Bajas con Dani al pozo"
     }
   }
 ]
