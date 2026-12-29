@@ -158,7 +158,7 @@
       "voice": [
         {
           "who": "narrator",
-          "text": "Behind me, something sits up. And *whispers*.",
+          "text": "Behind me, something stands up. And *whispers*.",
           "mood": "whisper"
         }
       ],
@@ -192,23 +192,17 @@
       "voice": [
         {
           "who": "narrator",
-          "text": "Open the door, or burn the bed? Comment *open*... or *burn*.",
+          "text": "Comment *open* the door... or *burn* the bed.",
           "mood": "normal"
         }
       ],
-      "sounds": [
-        {
-          "s": "golpe_grave",
-          "at": 0,
-          "vol": 0.7
-        }
-      ],
+      "sounds": [],
       "question": {
         "text": "WHAT WOULD YOU DO?",
         "a": "OPEN",
         "b": "BURN"
       },
-      "pause": 1.3
+      "pause": 1.0
     }
   ]
 }
