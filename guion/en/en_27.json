@@ -35,7 +35,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "I looked under the door. A child's *shoes*.",
+     "text": "I looked under the door. A child's *shoes*. Red ones. Very clean.",
      "mood": "normal"
     }
    ]
@@ -55,7 +55,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "What do you want to be when you grow up?",
+     "text": "So I asked her. What do you want to be when you grow up?",
      "mood": "normal"
     }
    ],
@@ -89,7 +89,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "I looked again. There were no feet in the *shoes*.",
+     "text": "I looked again. The shoes were still there. There were no *feet* in them.",
      "mood": "slow"
     }
    ],
@@ -136,7 +136,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Then the door started to *bend*.",
+     "text": "Then forty centimetres of steel started to *bend*.",
      "mood": "normal"
     }
    ],

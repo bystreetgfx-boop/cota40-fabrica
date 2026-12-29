@@ -58,7 +58,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "I found Nerea in ten *seconds*.",
+     "text": "I found Nerea in ten *seconds*. She wasn't even trying.",
      "mood": "normal"
     }
    ]
@@ -90,7 +90,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "What other one?",
+     "text": "What other one? There's only *us* down here.",
      "mood": "normal"
     }
    ],

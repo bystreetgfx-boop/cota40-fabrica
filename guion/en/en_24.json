@@ -88,7 +88,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Every night the same man walks by.",
+     "text": "Every night, at three, the same man walks by.",
      "mood": "normal"
     }
    ],
@@ -117,7 +117,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Every night, he's *closer*.",
+     "text": "Every night he walks a little *closer* to the glass.",
      "mood": "normal"
     }
    ],
@@ -145,7 +145,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Then he's on the *inside*.",
+     "text": "Then he's not outside. He's on the *inside*.",
      "mood": "slow"
     }
    ],

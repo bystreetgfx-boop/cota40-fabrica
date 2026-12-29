@@ -40,7 +40,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "The first night, it only *breathed*.",
+     "text": "The first night, it only *breathed*. Slowly. Like us.",
      "mood": "normal"
     }
    ],
@@ -110,7 +110,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "I leaned down and said hello.",
+     "text": "So I put my mouth to the grate, and said *hello*.",
      "mood": "normal"
     }
    ],

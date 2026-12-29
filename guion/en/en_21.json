@@ -35,7 +35,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "I hadn't *asked* it yet.",
+     "text": "I hadn't *asked* it yet. I had only thought it.",
      "mood": "normal"
     }
    ]
@@ -62,7 +62,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "So I thought of a question I'd never say out *loud*.",
+     "text": "So I thought of the one question I'd never say out *loud*. When do I die?",
      "mood": "normal"
     }
    ]
@@ -72,7 +72,7 @@
    "voice": [
     {
      "who": "line",
-     "text": "Tonight. While you *sleep*.",
+     "text": "Tonight. While you *sleep*. She'll be quick.",
      "mood": "slow"
     }
    ],

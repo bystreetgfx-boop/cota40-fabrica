@@ -72,7 +72,7 @@
    "voice": [
     {
      "who": "dani",
-     "text": "Somebody's looking *after* us.",
+     "text": "That's nice. Somebody's looking *after* us.",
      "mood": "normal"
     }
    ],
@@ -108,7 +108,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Then the exit light, far ahead...",
+     "text": "Then we saw the exit light, green, far ahead...",
      "mood": "normal"
     }
    ],

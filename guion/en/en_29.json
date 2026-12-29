@@ -79,7 +79,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "We passed my house. The lights were *on*.",
+     "text": "We passed my house. I live alone. The lights were *on*.",
      "mood": "normal"
     }
    ]
@@ -175,7 +175,7 @@
    "voice": [
     {
      "who": "line",
-     "text": "Last *stop*.",
+     "text": "Last *stop*. Mind the step. It's forty metres.",
      "mood": "slow"
     }
    ]
