@@ -1,0 +1,214 @@
+{
+  "id": "en_01",
+  "title": "My brother is knocking. He's also behind me.",
+  "hook_text": "HE'S ALREADY INSIDE",
+  "description": "Someone is knocking on the bunker door with my brother's voice. My brother is asleep behind me. Would you open the door or burn the bed?",
+  "pinned": "Be honest: would you OPEN the door or BURN the bed? 🚪🔥",
+  "cover": {
+    "shot": 8,
+    "text": "DON'T LET HIM IN"
+  },
+  "source": "reserva",
+  "shots": [
+    {
+      "image": "puerta_dentro",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "My brother is *knocking* on the bunker door.",
+          "mood": "tense"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_metal",
+          "at": 1.0,
+          "vol": 0.9
+        },
+        {
+          "s": "golpe_metal",
+          "at": 1.5,
+          "vol": 0.7
+        }
+      ]
+    },
+    {
+      "image": "dani_litera",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "But my brother is *asleep*. Right behind me.",
+          "mood": "slow"
+        }
+      ]
+    },
+    {
+      "image": "radiocasete",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "The old tape gave us one rule.",
+          "mood": "normal"
+        },
+        {
+          "who": "tape",
+          "text": "Never open to anyone who knows your *name*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "clac_casete",
+          "at": 0,
+          "vol": 0.8
+        },
+        {
+          "s": "siseo",
+          "at": 0.2,
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "image": "puerta_pies",
+      "voice": [
+        {
+          "who": "dani",
+          "text": "Emma? It's *freezing* out here. Please.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_metal",
+          "at": -0.5,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "image": "geiger",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "The Geiger counter starts to *click*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "geiger",
+          "at": 0,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "image": "puerta_dentro",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "I point it at the door. *Silence*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "geiger",
+          "at": 0,
+          "vol": 0.25
+        }
+      ],
+      "focus": [
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "image": "geiger_loco",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "I point it at the bed. It *screams*.",
+          "mood": "tense"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "geiger_loco",
+          "at": 0.9,
+          "vol": 0.9
+        }
+      ],
+      "twist": true
+    },
+    {
+      "compose": {
+        "fondo": "dormitorio",
+        "elementos": [
+          {
+            "tipo": "figura_alta",
+            "x": 0.3,
+            "y": 0.93,
+            "tam": 0.74
+          }
+        ],
+        "ceniza": true
+      },
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Behind me, something sits up. And *whispers*.",
+          "mood": "whisper"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "susurro",
+          "at": 0,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "image": "puerta_abierta",
+      "voice": [
+        {
+          "who": "dani",
+          "text": "Don't let him in. He looks just like *me*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_grave",
+          "at": 0,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "image": "mano_volante",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Open the door, or burn the bed? Comment *open*... or *burn*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_grave",
+          "at": 0,
+          "vol": 0.7
+        }
+      ],
+      "question": {
+        "text": "WHAT WOULD YOU DO?",
+        "a": "OPEN",
+        "b": "BURN"
+      },
+      "pause": 1.3
+    }
+  ]
+}
