@@ -3,12 +3,12 @@
   "title": "My brother is knocking. He's also behind me.",
   "hook_text": "HE'S ALREADY INSIDE",
   "description": "Someone is knocking on the bunker door with my brother's voice. My brother is asleep behind me. Would you open the door or burn the bed?",
-  "pinned": "Be honest: would you OPEN the door or BURN the bed? 🚪🔥",
+  "pinned": "Be honest: OPEN or BURN? The most voted word starts the next story 👇",
   "cover": {
     "shot": 8,
     "text": "DON'T LET HIM IN"
   },
-  "source": "reserva",
+  "source": "a mano",
   "shots": [
     {
       "image": "puerta_dentro",
@@ -40,7 +40,8 @@
           "text": "But my brother is *asleep*. Right behind me.",
           "mood": "slow"
         }
-      ]
+      ],
+      "move": "sway"
     },
     {
       "image": "radiocasete",
@@ -168,7 +169,9 @@
           "at": 0,
           "vol": 0.6
         }
-      ]
+      ],
+      "move": "rise",
+      "at": 0.3
     },
     {
       "image": "puerta_abierta",
@@ -185,7 +188,8 @@
           "at": 0,
           "vol": 0.6
         }
-      ]
+      ],
+      "move": "approach"
     },
     {
       "image": "mano_volante",
@@ -204,5 +208,8 @@
       },
       "pause": 1.0
     }
+  ],
+  "serves": [
+    "OPEN"
   ]
 }
