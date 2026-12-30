@@ -441,7 +441,7 @@ def fotogramas(g, planos, cor, ev, golpes, total):
     caen = tiempos_pregunta(q) if q else []
     fin_gancho = min(2.6, planos[0]["ini"] + planos[0]["dur"])
     giro_t = next((p["ini"] for p in planos if p["s"].get("twist")), -9)
-    r = np.random.default_rng(3)
+    r, antes = np.random.default_rng(3), 999.0
     for k in range(int(total * FPS)):
         t = k / FPS
         a, b, p, (z0, z1, (cx, cy), giro) = next((c for c in cor if c[0] <= t < c[1]), cor[-1])
@@ -494,6 +494,11 @@ def fotogramas(g, planos, cor, ev, golpes, total):
             luz *= 0.42
         brillo = float(img[::24, ::24].mean()) * luz * 0.85             # exposición: una puerta verde llena de luz no deslumbra
         luz *= min(1.0, 95 / max(1.0, brillo))
+        brillo = float(img[::24, ::24].mean()) * luz * 0.85 * (1 - 0.88 * an["apagon"])
+        if brillo > antes + 300 / FPS:                                         # de oscuro a claro se sube en unas décimas, nunca de golpe
+            luz *= (antes + 300 / FPS) / brillo
+            brillo = antes + 300 / FPS
+        antes = brillo
         if an["apagon"]:                                                # sin luz: solo brilla lo verde puro
             c = img.astype(np.int16)
             vivo = ((c[..., 1] > 170) & (c[..., 1] - c[..., 2] > 110) & (c[..., 1] - c[..., 0] > 35)).astype(np.float32)
