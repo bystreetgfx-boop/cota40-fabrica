@@ -9,6 +9,8 @@ Qué hace distinto del montaje antiguo (archivo/serie_es/montar.py):
   · Subtítulos grandes de 1-3 palabras, sincronizados palabra a palabra, dentro de la zona segura de Shorts.
   · Gancho escrito en pantalla desde el primer fotograma, sin intro ni número de episodio.
   · Final con una sola pregunta: COMMENT <PALABRA> OR <PALABRA>.
+  · Retención (30 dic 2026; en los episodios antiguos la gente se iba a los 10-15 s): tres pares de ojos blancos escondidos con marcador
+    0/3, cortes y latido que se aceleran hasta el giro, y un final que enlaza con el primer fotograma para que el vídeo se repita solo.
 """
 import json
 import math
@@ -37,7 +39,8 @@ W, H, FPS, SR = 1080, 1920, 30, sonido.SR
 SOBRE = 1.35                       # las escenas se dibujan más grandes que el vídeo para poder acercarse
 PAPEL, TINTA, VERDE = (240, 232, 212), (14, 13, 11), (182, 255, 59)
 MIN_S, MAX_S = 25.0, 35.0
-CORTE = 1.55                       # duración ideal de cada corte
+CORTE = 1.55                       # duración ideal de cada corte (baja hasta 1,0 s según se acerca el giro)
+BUCLE = 0.45                       # lo que dura el enlace del final con el principio
 SUB_Y = 1165                       # centro de los subtítulos: por encima de los botones y el título de Shorts
 ANCHO_SEGURO = 860
 GOLPES = {"golpe_metal": 1.0, "golpe_grave": 0.8}
@@ -77,12 +80,18 @@ def cabezas(s):
 
 
 def cortes(planos):
-    """[(ini, fin, plano, encuadre)] · encuadre = (zoom0, zoom1, punto, giro)"""
+    """[(ini, fin, plano, encuadre)] · encuadre = (zoom0, zoom1, punto, giro). Los cortes se acortan hasta el giro; el giro va en uno solo."""
     out = []
-    for p in planos:
-        n = max(1, round(p["dur"] / CORTE))
+    g = next((k for k, p in enumerate(planos) if p["s"].get("twist")), len(planos) - 2)
+    for j, p in enumerate(planos):
+        ideal = CORTE - 0.55 * (j / max(1, g - 1)) ** 1.5 if j < g else CORTE
+        n = max(1, round(p["dur"] / ideal))
         if p["dur"] / n > 1.75:
             n += 1
+        if j == g and p["dur"] <= 2.8:                   # después de tanto corte, aguantar la mirada pesa más
+            pt = p["pts"][0]
+            out.append((p["ini"], p["ini"] + p["dur"], p, (1.25, 1.95, pt, 0.8)))
+            continue
         pts, r = p["pts"], np.random.default_rng(100 + p["i"])
         for k in range(n):
             a, b = p["ini"] + p["dur"] * k / n, p["ini"] + p["dur"] * (k + 1) / n
@@ -113,7 +122,75 @@ def gancho_visual(g, planos, cor):
     return [(0.0, fin, p, (1.9, 2.25, p["pts"][0], -1.5)), (fin, b, p0, enc)] + cor[1:]
 
 
+def bucle(cor, total):
+    """El último medio segundo ya se acerca a la imagen del fotograma 0: al repetirse, el vídeo no parece que haya terminado."""
+    _, _, p0, (z0, _, pt, giro) = cor[0]
+    a, b, p, enc = cor[-1]
+    ini = total - BUCLE
+    return cor[:-1] + [(a, ini, p, enc), (ini, b, p0, (z0 * 0.80, z0 * 1.07, pt, giro))]
+
+
+def latidos(planos, total):
+    """Momentos del latido: empieza lento a los 4 s, se acelera y se para de golpe justo antes del giro."""
+    giro = next((p["ini"] for p in planos if p["s"].get("twist")), total * 0.7)
+    out, t = [], 4.0
+    while t < giro - 0.25:
+        out.append(t)
+        t += 1.05 - 0.60 * ((t - 4.0) / max(1.0, giro - 4.0)) ** 1.3
+    return out
+
+
+def escondites(planos, cor, total):
+    """Dónde y cuándo se esconden los tres pares de ojos: [(ini, fin, plano, (x, y) en la escena, tamaño)].
+    Busca el rincón más oscuro de cada corte, lejos de la figura, del rótulo del gancho y de los subtítulos."""
+    giro = next((p["ini"] for p in planos if p["s"].get("twist")), total * 0.7)
+    cand = []
+    for a, b, p, (z0, z1, (cx, cy), g0) in cor:
+        if a < 2.8 or b - a < 0.8 or p["s"].get("question") or p["s"].get("twist") or b > total - BUCLE:
+            continue
+        pena = 5.0 if p["s"].get("move") in ("rise", "appear", "vanish", "enter", "cross", "blackout") else 0.0      # ahí ya pasa algo: solo si no hay otro
+        ih, iw = p["fondo"].shape[:2]
+        M = _matriz(iw, ih, (z0 + z1) / 2, cx, cy, g0, 0, 0)
+        im = cv2.warpAffine(p["fondo"], M, (W, H)).astype(np.float32).mean(2)
+        if p["frente"] is not None:
+            fig = cv2.warpAffine(p["frente"][..., 3], M, (W, H))
+            im = np.where(cv2.dilate(fig, np.ones((90, 90), np.uint8)) > 60, 255, im)
+        im = cv2.resize(im, (W // 10, H // 10), interpolation=cv2.INTER_AREA)
+        caja = cv2.blur(im, (20, 9)) + 0.6 * cv2.blur(np.abs(im - cv2.blur(im, (20, 9))), (20, 9))
+        zona = caja[36:100, 17:88]
+        y, x = np.unravel_index(int(zona.argmin()), zona.shape)
+        px, py = (x + 17.5) * 10, (y + 36.5) * 10
+        sx, sy = cv2.invertAffineTransform(M) @ np.float32([px, py, 1])
+        cand.append((a, b, p, (float(sx), float(sy)), float(zona.min()) / 12 + pena))
+    out = []
+    for n, meta in enumerate((4.8, 9.5, giro + 0.62 * (planos[-1]["ini"] - giro))):                 # el segundo cae donde se iba la gente
+        libres = [c for c in cand if all(c[0] >= o[1] + 1.0 or c[1] <= o[0] - 1.0 for o in out) and (not out or c[0] > out[-1][0])]
+        if not libres:
+            continue
+        a, b, p, xy, _ = min(libres, key=lambda c: abs(c[0] - meta) + c[4])
+        out.append((a + 0.10, min(b - 0.03, a + 1.45), p, xy, (44, 56, 72)[n]))                      # cada vez más cerca
+    return out
+
+
 # ======================= SONIDO =======================
+def _latido():
+    """Dos golpes de corazón. Lleva armónicos de 110-170 Hz porque el altavoz de un móvil no da los graves."""
+    t = np.arange(int(0.42 * SR)) / SR
+    def g(t0, f, v):
+        u = np.clip(t - t0, 0, None)
+        return v * (t >= t0) * np.minimum(1, u / 0.006) * np.exp(-u * 24) * (np.sin(2 * np.pi * f * u) + 0.7 * np.sin(2 * np.pi * f * 2.1 * u))
+    return (g(0, 56, 0.6) + g(0.17, 68, 0.42)).astype(np.float32)
+
+
+def _soplido(seg=0.30):
+    """Aire que pasa al cambiar de escena: sube y se corta en el cambio."""
+    n = int(seg * SR)
+    u = np.arange(n) / n
+    r = np.random.default_rng(21).standard_normal(n).astype(np.float32)
+    r = sonido._paso_alto_rapido(sonido._paso_bajo_rapido(r, 2600), 350)
+    return (r / np.abs(r).max() * u ** 2.5 * np.minimum(1, (1 - u) / 0.06)).astype(np.float32)
+
+
 def _impacto():
     """Golpe seco para el primer segundo: grave + metal, corto."""
     a, b = sonido.BANCO["golpe_grave"](), sonido.BANCO["golpe_metal"]()
@@ -135,7 +212,7 @@ def _subida(seg):
     return ((x + r) * (t / seg) ** 2.2 * 0.5).astype(np.float32)
 
 
-def mezcla(g, planos, total, destino):
+def mezcla(g, planos, total, destino, ojos=()):
     n = int((total + 0.05) * SR)
     voz, efe, fondo = (np.zeros(n, np.float32) for _ in range(3))
 
@@ -149,8 +226,8 @@ def mezcla(g, planos, total, destino):
     for p in planos:
         for v in p["voces"]:
             pon(voz, v["t"], v["a"])
-        if p["i"] % 2 == 0 and p["i"] and not p["s"].get("sounds"):                                 # pulso suave, no en todos: repetido suena a plantilla
-            pon(efe, p["ini"], sonido.BANCO["golpe_grave"]()[:int(0.35 * SR)], 0.16)
+        if p["i"] and not p["s"].get("twist"):
+            pon(efe, p["ini"] - 0.30, _soplido(), 0.34 if p["i"] % 2 else 0.22)
         for s in p["s"].get("sounds", []):
             t = p["ini"] + (p["dur"] + s["at"] if s.get("at", 0) < 0 else s.get("at", 0.0))
             fn = sonido.BANCO[s["s"]]
@@ -162,6 +239,10 @@ def mezcla(g, planos, total, destino):
             for t in tiempos_pregunta(p):
                 pon(efe, t, sonido.BANCO["golpe_grave"]()[:int(0.5 * SR)], 0.45)
                 golpes.append((t, 0.35))
+    for t in latidos(planos, total):
+        pon(efe, t, _latido(), 0.75)
+    for o in ojos:                                                                  # el marcador suma: un clic seco
+        pon(efe, o[1], sonido.BANCO["clic"](), 0.9)
     giro = next((p["ini"] for p in planos if p["s"].get("twist")), total * 0.7)
     sub = min(9.0, giro - 1.0)
     pon(fondo, giro - sub, _subida(sub), 0.30)
@@ -171,7 +252,11 @@ def mezcla(g, planos, total, destino):
     env = np.convolve(np.abs(voz), np.ones(9600, np.float32) / 9600, mode="same")
     hablando = np.clip(env / 0.06, 0, 1)
     x = voz * 1.25 + efe * 0.42 * (1 - 0.5 * hablando) + fondo * (1 - 0.45 * hablando)
-    x[-int(0.25 * SR):] *= np.linspace(1, 0, int(0.25 * SR))
+    fin = min(1.1, total - max(v["t"] + len(v["a"]) / SR for v in planos[-1]["voces"]) + 0.1)      # tras la voz, tensión que resuelve el golpe del segundo 0
+    sube = _subida(fin)
+    i = max(0, len(x) - len(sube))
+    x[i:] += sube[:len(x) - i] * 0.42
+    x[-int(0.012 * SR):] *= np.linspace(1, 0, int(0.012 * SR))
     x = np.tanh(x * 1.2) / 1.2
     bruto = destino.with_name("bruto.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
@@ -293,6 +378,56 @@ def capa_pregunta(q):
     d = ImageDraw.Draw(o)
     d.text((W / 2, 50), "OR", font=letra(76), fill=PAPEL + (255,), stroke_width=9, stroke_fill=TINTA + (255,), anchor="mm")
     return np.asarray(im), placas, np.asarray(o)
+
+
+def _ojo(d, cx, cy, an, abierto, color):
+    """Un ojo almendrado con la pupila en rendija. an = ancho; abierto 0-1."""
+    al = max(1.5, an * 0.30 * abierto)
+    arco = [(cx + an / 2 * math.cos(k * math.pi / 12), cy - al * math.sin(k * math.pi / 12)) for k in range(24)]
+    d.polygon(arco, fill=color)
+    if abierto > 0.35:
+        d.ellipse([cx - an * 0.09, cy - al * 0.82, cx + an * 0.09, cy + al * 0.82], fill=TINTA + (255,))
+
+
+def capa_ojos(an, abierto):
+    """El par de ojos blancos escondido, con un poco de negro alrededor para que se lea sobre el rayado."""
+    lx, ly = int(an * 4), int(an * 2.2)
+    im = Image.new("RGBA", (lx * 2, ly * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([lx * 0.18, ly * 0.30, lx * 1.82, ly * 1.70], fill=(4, 4, 4, 235))
+    x = cv2.GaussianBlur(np.asarray(im), (0, 0), an * 0.22)
+    im = Image.fromarray(x)
+    d = ImageDraw.Draw(im)
+    for lado in (-1, 1):
+        _ojo(d, lx + lado * an * 1.5, ly, an * 2, abierto, PAPEL + (255,))
+    return np.asarray(im.resize((lx, ly), Image.LANCZOS))
+
+
+def capa_marcador(van, total, largo):
+    """Etiqueta de arriba: los ojos que hay que encontrar y cuántos llevas."""
+    im = Image.new("RGBA", (W, 110), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    f = letra(64)
+    txt = f"FIND THE WHITE EYES  {van}/{total}" if largo else f"{van}/{total}"
+    an = d.textlength(txt, font=f) + 128
+    x = (W - an) / 2
+    d.rectangle([x - 22, 8, x + an + 22, 102], fill=TINTA + (255,), outline=PAPEL + (255,), width=5)
+    _ojo(d, x + 24, 55, 46, 1.0, PAPEL + (255,))
+    _ojo(d, x + 78, 55, 46, 1.0, PAPEL + (255,))
+    d.text((x + 120, 55), txt, font=f, fill=PAPEL + (255,), anchor="lm")
+    return np.asarray(im)
+
+
+def pega_en(img, capa, cx, cy, alfa=1.0):
+    """Pega una capa pequeña centrada en (cx, cy)."""
+    h, w = capa.shape[:2]
+    x, y = int(cx - w / 2), int(cy - h / 2)
+    x0, x1, y0, y1 = max(0, x), min(W, x + w), max(0, y), min(H, y + h)
+    if x0 >= x1 or y0 >= y1:
+        return
+    c = capa[y0 - y:y1 - y, x0 - x:x1 - x]
+    m = c[..., 3:].astype(np.float32) / 255 * alfa
+    img[y0:y1, x0:x1] = (img[y0:y1, x0:x1] * (1 - m) + c[..., :3] * m).astype(np.uint8)
 
 
 def pega(img, capa, y, alfa=1.0, escala=1.0):
@@ -431,7 +566,7 @@ def sombra(mascara, detras, lado, escala):
     return cv2.resize(cv2.GaussianBlur(m, (0, 0), 3.2 * escala) * (1 - luz), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
 
 
-def fotogramas(g, planos, cor, ev, golpes, total):
+def fotogramas(g, planos, cor, ev, golpes, total, ojos=()):
     vin, cen, marco = _vineta(), Ceniza(), _marco()
     subs = [(a, b, [capa_sub(p, k + 1) for k in range(len(p))], ts, next((x for x, w in zip(ts, p) if w[1]), None))
             for a, b, p, ts in ev]
@@ -441,6 +576,8 @@ def fotogramas(g, planos, cor, ev, golpes, total):
     caen = tiempos_pregunta(q) if q else []
     fin_gancho = min(2.6, planos[0]["ini"] + planos[0]["dur"])
     giro_t = next((p["ini"] for p in planos if p["s"].get("twist")), -9)
+    pulso = latidos(planos, total)
+    marcas = [(capa_marcador(n, len(ojos), True), capa_marcador(n, len(ojos), False)) for n in range(len(ojos) + 1)]
     r, antes = np.random.default_rng(3), 999.0
     for k in range(int(total * FPS)):
         t = k / FPS
@@ -449,6 +586,9 @@ def fotogramas(g, planos, cor, ev, golpes, total):
         entra = 1 - (1 - min(1.0, (t - a) / 0.22)) ** 3                 # cada corte entra con un empujón corto
         fz = f * f * (3 - 2 * f) if z1 > z0 and z0 > 1.6 else 1 - (1 - f) ** 2.2   # primer plano: suave por los dos lados; resto: frena largo
         z = (z0 + (z1 - z0) * fz) * (1.07 - 0.07 * entra)
+        for tp in pulso:                                                # la imagen late con el corazón, casi nada
+            if 0 <= t - tp < 0.4:
+                z *= 1 + 0.014 * math.exp(-(t - tp) / 0.10)
         lado = 1 if (p["i"] + int(a * 10)) % 2 else -1
         ox, oy = lado * 0.030 * (f - 0.5), 0.012 * (f - 0.5)
         sx = sy = tg = 0.0
@@ -458,9 +598,10 @@ def fotogramas(g, planos, cor, ev, golpes, total):
                 sx, sy, tg = sx + r.uniform(-1, 1) * 0.020 * q0, sy + r.uniform(-1, 1) * 0.012 * q0, tg + r.uniform(-1, 1) * 1.3 * q0
         sx += 0.0016 * math.sin(t * 2.3)                                # cámara en mano, casi nada
         sy += 0.0012 * math.sin(t * 3.1 + 1)
-        libre = t < p["ini"]                                            # gancho del segundo cero: la cabeza, siempre bajo el rótulo
+        vuelve = a > 0 and a >= total - BUCLE - 1e-6                     # ya enlaza con el fotograma 0
+        libre = t < p["ini"] or (vuelve and cor[0][2] is not planos[0])  # gancho del segundo cero: la cabeza, siempre bajo el rótulo
         fondo, frente = p["fondo"], p["frente"]
-        an = animar(p, t)
+        an = animar(p, -1.0 if libre else t)
         ih, iw = fondo.shape[:2]
         M = _matriz(iw, ih, z, cx, cy, giro + tg, sx - ox * 0.35, sy - oy * 0.35, libre)
         img = cv2.warpAffine(fondo, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
@@ -491,7 +632,7 @@ def fotogramas(g, planos, cor, ev, golpes, total):
             luz *= 0.6
         en_q = q is not None and t >= q["ini"]
         if en_q:
-            luz *= 0.42
+            luz *= 0.42 + (0.30 * f if vuelve else 0.0)
         brillo = float(img[::24, ::24].mean()) * luz * 0.85             # exposición: una puerta verde llena de luz no deslumbra
         luz *= min(1.0, 95 / max(1.0, brillo))
         brillo = float(img[::24, ::24].mean()) * luz * 0.85 * (1 - 0.88 * an["apagon"])
@@ -505,9 +646,19 @@ def fotogramas(g, planos, cor, ev, golpes, total):
             vivo = cv2.GaussianBlur(cv2.erode(vivo, np.ones((3, 3), np.uint8)), (0, 0), 2.0)[..., None]
             img = (img * (1 - an["apagon"] * (0.88 - 0.88 * np.clip(vivo * 1.4, 0, 1)))).astype(np.uint8)
         img = (img * (vin * luz)).astype(np.uint8)
+        for o0, o1, po, (ex, ey), tam in ojos:                          # los ojos escondidos: se abren, parpadean y se van
+            if o0 <= t < o1 and po is p:
+                s, d = t - o0, o1 - o0
+                abre = min(1.0, s / 0.10, (d - s) / 0.08, 0.05 + abs(s - d * 0.62) / 0.07)
+                qx, qy = M @ np.float32([ex, ey, 1])
+                pega_en(img, capa_ojos(tam, max(0.05, abre)), qx, qy)
         cen.pinta(img, t, ox * 2 + cx, oy * 2 + cy)
         if t < fin_gancho:                                              # gancho ya puesto en el fotograma 0
             pega(img, gancho, 260, min(1.0, (fin_gancho - t) / 0.15), 1.0 + 0.10 * max(0.0, 1 - t / 0.14))
+        if ojos and fin_gancho <= t and not en_q:                       # marcador: primero explica el juego, luego solo cuenta
+            van = sum(o[1] <= t for o in ojos)
+            ult = max([o[1] for o in ojos if o[1] <= t], default=-9)
+            pega(img, marcas[van][0 if t < fin_gancho + 2.0 else 1], 165, min(1.0, (t - fin_gancho) / 0.12), 1.0 + 0.16 * (1 - _suave((t - ult) / 0.25)))
         if en_q:
             pega(img, preg[0], 400, 1.0, 1.0 + 0.07 * (1 - _suave((t - q["ini"]) / 0.2)))
             for n, x in enumerate(caen):                                # cae solo la placa que se nombra; la otra no se mueve
@@ -581,9 +732,12 @@ def montar(ruta, previa=False):
         p["pts"] = cabezas(p["s"]) or p["pts"]             # si hay alguien, la cámara no se va a otro sitio
         if p["s"].get("focus"):
             p["pts"] = [tuple(p["s"]["focus"])] + p["pts"]
-    cor = gancho_visual(g, planos, cortes(planos))
+    cor = bucle(gancho_visual(g, planos, cortes(planos)), total)
+    ojos = escondites(planos, cor, total)
+    if len(ojos) < 3:
+        log(f"    AVISO: solo caben {len(ojos)} pares de ojos escondidos")
     log(f"    {len(cor)} cortes, uno cada {total / len(cor):.2f} s · 3/4 sonido")
-    golpes = mezcla(g, planos, total, trabajo / "mezcla.wav")
+    golpes = mezcla(g, planos, total, trabajo / "mezcla.wav", ojos)
     ev = subtitulos(planos)
     srt(ev, salida / f"{nombre}.srt")
     log("4/4 imagen")
@@ -594,7 +748,7 @@ def montar(ruta, previa=False):
                            "-preset", "veryfast" if previa else "medium", "-crf", "24" if previa else "20", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(destino)], stdin=subprocess.PIPE)
     brillo, antes, quieto, peor_quieto = [], None, 0.0, 0.0
-    for k, img in enumerate(fotogramas(g, planos, cor, ev, golpes, total)):
+    for k, img in enumerate(fotogramas(g, planos, cor, ev, golpes, total, ojos)):
         pr.stdin.write(img.tobytes())
         mini = cv2.resize(img, (54, 96), interpolation=cv2.INTER_AREA).astype(np.float32)
         brillo.append(float(mini.mean()))

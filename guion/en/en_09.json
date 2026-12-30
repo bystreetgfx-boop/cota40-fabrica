@@ -18,8 +18,8 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "We played *hide* and seek in the bunker. Once.",
-     "mood": "normal"
+     "text": "Never play *hide* and seek in this bunker.",
+     "mood": "whisper"
     }
    ]
   },

@@ -30,7 +30,7 @@ palanca > n: Comment *burn* me again... or *run*.
 
 = 09 | The little girl always wins at hide and seek | WHO ELSE IS HIDING? | HIDE/LOOK | HIDE | 7, DON'T TURN AROUND
 ~ We played hide and seek in the bunker. I found her in ten seconds. She told me to find the other one.
-pasillo > n: We played *hide* and seek in the bunker. Once.
+pasillo > n.whisper: Never play *hide* and seek in this bunker.
 sala_filtros > n: I counted to forty, with my eyes *closed*. ; siseo@0:0.4
 dormitorio+nino(0.62,0.94,0.6) appear:0.35 > n: I found Nerea in ten *seconds*. She wasn't even trying.
 interior_casa+nino(0.5,0.92,0.7) > k: You found me. Now find the *other* one.
@@ -54,8 +54,8 @@ mano_volante > n: Comment *run* with it... or *hide*.
 
 = 11 | My mother calls the bunker every night | SHE DIED IN MARCH | ANSWER/HIDE | ANSWER | 7, FOUND IT, LOVE
 ~ My mother calls every night and I always answer. She died in March. Tonight she asked where the door is.
-telefono > n: My mother calls me every night at *three*. ; timbre@0:0.7
-telefono_colgando > n: I always *answer*. She died in March.
+telefono > n: My *dead* mother calls me every night at three. ; timbre@0:0.7
+telefono_colgando > n: She died in March. I always *answer*. You would too.
 dormitorio+mujer(0.27,0.93,0.62) sway > l.slow: Are you eating, love? Are you *warm*? ; siseo@0:0.4
 pasillo > n: She never asked where I was. Until *tonight*.
 calle_pueblo+mujer(0.5,0.9,0.42)+farola(0.2,0.85,0.5) recede > l: I'm in the village, love. I can't find the *door*. ; viento@0:0.5
@@ -66,8 +66,8 @@ telefono > n: Comment *answer* her... or *hide*. ; timbre@0:0.4
 
 = 12 | Never count the stairs on the way back up | ONE STEP TOO MANY | COUNT/RUN | COUNT | 7, IT MOVED
 ~ Two hundred steps down to the bunker. Two hundred and one going back up. One of them is warm.
-tunel > n: Two hundred steps down to the bunker. *Count* them.
-puerta_ayuntamiento > n: Going back up, there are two hundred and *one*. ; viento@0:0.4
+tunel > n: Never *count* the stairs in this bunker.
+puerta_ayuntamiento > n: Two hundred going down. Going back up, two hundred and *one*. ; viento@0:0.4
 palanca > r: Don't step on the extra one. It's *new*.
 pasillo > n: How do I know which one it is?
 pozo_dentro > r.slow: It's *warm*. ; golpe_grave@0:0.8
@@ -114,9 +114,9 @@ mano_volante > n: Comment *wake* the others... or *hide*.
 
 = 16 | We dug for water and hit a door | IT OPENS FROM BELOW | DIG/RUN | DIG | 6, IT RANG
 ~ Three metres under the bunker the shovel hit a door. An old one. With a bell.
-pozo > n: We *dug* for water under the bunker. ; golpe_metal@0.5:0.5
-rejilla > n: Three metres down, the shovel hit *wood*. ; golpe_metal@1.1:0.9
-dibujo_trampilla > r: That's a door, kid. An old one. With a *bell*.
+pozo > n: We *dug* under the bunker, and hit a *door*. ; golpe_metal@0.5:0.5
+rejilla > n: Three metres down. Old wood. No handle on *our* side. ; golpe_metal@1.1:0.9
+dibujo_trampilla > r: That's an old one, kid. And it has a *bell*.
 pasillo > n: Who puts a bell on a *buried* door?
 palanca > r.slow: Somebody who wants to know when it's *answered*.
 espalda_puerta > n: We covered it. Nobody touched the *bell*.

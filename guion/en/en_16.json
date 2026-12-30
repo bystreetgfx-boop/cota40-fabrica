@@ -22,7 +22,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "We *dug* for water under the bunker.",
+     "text": "We *dug* under the bunker, and hit a *door*.",
      "mood": "normal"
     }
    ],
@@ -39,7 +39,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Three metres down, the shovel hit *wood*.",
+     "text": "Three metres down. Old wood. No handle on *our* side.",
      "mood": "normal"
     }
    ],
@@ -56,7 +56,7 @@
    "voice": [
     {
      "who": "ramiro",
-     "text": "That's a door, kid. An old one. With a *bell*.",
+     "text": "That's an old one, kid. And it has a *bell*.",
      "mood": "normal"
     }
    ]

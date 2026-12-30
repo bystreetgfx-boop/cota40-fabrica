@@ -160,7 +160,7 @@ def textos(g, cfg=None):
     desc = g["description"].strip()
     if not (re.search(rf"\b{q['a']}\b", desc) and re.search(rf"\b{q['b']}\b", desc)):
         desc += f"\nComment {q['a']} or {q['b']} 👇"
-    return g["title"].strip(), f"{desc}\n\nCOTA -40: horror stories from a shelter forty metres underground.{pie}\n\n{HASHTAGS}", g["pinned"].strip()
+    return g["title"].strip(), f"{desc}\n\nCOTA -40: horror stories from a shelter forty metres underground.{pie}\n\n{HASHTAGS}", g["pinned"].strip() + "\nAnd did you catch all three pairs of white eyes? 👀"
 
 
 # ======================= ENSAYO =======================

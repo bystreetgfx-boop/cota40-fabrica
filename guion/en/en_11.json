@@ -18,7 +18,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "My mother calls me every night at *three*.",
+     "text": "My *dead* mother calls me every night at three.",
      "mood": "normal"
     }
    ],
@@ -35,7 +35,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "I always *answer*. She died in March.",
+     "text": "She died in March. I always *answer*. You would too.",
      "mood": "normal"
     }
    ]

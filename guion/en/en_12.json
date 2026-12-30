@@ -18,7 +18,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Two hundred steps down to the bunker. *Count* them.",
+     "text": "Never *count* the stairs in this bunker.",
      "mood": "normal"
     }
    ]
@@ -28,7 +28,7 @@
    "voice": [
     {
      "who": "narrator",
-     "text": "Going back up, there are two hundred and *one*.",
+     "text": "Two hundred going down. Going back up, two hundred and *one*.",
      "mood": "normal"
     }
    ],
