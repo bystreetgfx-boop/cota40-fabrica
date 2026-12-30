@@ -246,7 +246,9 @@ def turno():
     if not g:
         raise RuntimeError("no hay ningún guion que se pueda montar")
     espera = (dt.datetime.combine(t.date(), PUBLICA, MADRID) - ahora()).total_seconds()
-    if espera > 0:
+    if espera > 0 and os.environ.get("PUBLICA_YA") == "1":
+        log("publicación inmediata pedida a mano: no espero a la hora")
+    elif espera > 0:
         log(f"listo «{g['title']}»; espero {espera / 60:.0f} min hasta las {PUBLICA:%H:%M}")
         time.sleep(espera)
     if ahora().time() > CIERRA or ahora().date() != t.date():

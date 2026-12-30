@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       tarea:
-        description: "episodio | respuestas | analista | comprobar | ensayo (prueba sin publicar) | ensayo-ia (prueba con guion nuevo) | duraciones (mide los relatos)"
+        description: "episodio | episodio-ya (publica en cuanto esté montado, sin esperar a las 19:30) | respuestas | analista | comprobar | ensayo (prueba sin publicar) | ensayo-ia (prueba con guion nuevo) | duraciones (mide los relatos)"
         default: "respuestas"
 permissions:
   contents: write
@@ -55,6 +55,7 @@ jobs:
               *) T=episodio ;;
             esac
           fi
+          if [ "$T" = "episodio-ya" ]; then T=episodio; echo "PUBLICA_YA=1" >> "$GITHUB_ENV"; fi
           # ¿puede tocar publicar? (así solo se instala la voz cuando hace falta)
           H=$(TZ=Europe/Madrid date +%H)
           M=no
