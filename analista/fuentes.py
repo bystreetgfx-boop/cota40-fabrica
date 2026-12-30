@@ -55,6 +55,28 @@ def youtube(cfg, db, hoy):
                           likes=int(s.get("likeCount", 0)), comentarios=int(s.get("commentCount", 0)))
 
     # comentarios (los 100 más recientes de cada vídeo; los ya vistos no se repiten)
+    _comentarios(db, hoy, ids, _get, k)
+
+    if rellenado(c.get("refresh_token")):
+        _youtube_analytics(c, db, hoy)
+    return f"{len(ids)} vídeos"
+
+
+def token_youtube(cfg):
+    c = cfg["youtube"]
+    return pedir("https://oauth2.googleapis.com/token", "POST", form={
+        "client_id": c["client_id"], "client_secret": c["client_secret"],
+        "refresh_token": c["refresh_token"], "grant_type": "refresh_token"})["access_token"]
+
+
+def youtube_comentarios(db, hoy, ids, tok):
+    """Solo los comentarios de unos vídeos (gasta 1 unidad por vídeo): para contestar a menudo sin acabar el cupo."""
+    cab = {"Authorization": f"Bearer {tok}"}
+    _comentarios(db, hoy, ids, lambda url, params, **kw: pedir(
+        url, params={a: b for a, b in params.items() if a != "key"}, cabeceras=cab, **kw), "")
+
+
+def _comentarios(db, hoy, ids, _get, k):
     for vid in ids:
         try:
             r = _get(f"{YT}/commentThreads", {"part": "snippet,replies", "videoId": vid, "maxResults": 100,
@@ -65,14 +87,30 @@ def youtube(cfg, db, hoy):
             sn = t["snippet"]["topLevelComment"]["snippet"]
             guardar_comentario(db, hoy, "youtube", vid, t["id"], sn.get("authorDisplayName"), sn.get("textOriginal"),
                                sn.get("publishedAt"), sn.get("likeCount", 0))
-            for rp in (t.get("replies") or {}).get("comments", []):   # 8 dic 2026: «A» contestado al comentario fijado también vota
+            hilo = (t.get("replies") or {}).get("comments", [])
+            if t["snippet"].get("totalReplyCount", 0) > len(hilo):      # YouTube solo adjunta unas pocas: el resto se pide aparte
+                hilo = _hilo_entero(_get, k, t["id"]) or hilo
+            for rp in hilo:   # 8 dic 2026: «A» contestado al comentario fijado también vota
                 rs = rp["snippet"]
                 guardar_comentario(db, hoy, "youtube", vid, rp["id"], rs.get("authorDisplayName"), rs.get("textOriginal"),
                                    rs.get("publishedAt"), rs.get("likeCount", 0))
 
-    if rellenado(c.get("refresh_token")):
-        _youtube_analytics(c, db, hoy)
-    return f"{len(ids)} vídeos"
+
+def _hilo_entero(_get, k, padre):
+    todo, token = [], None
+    for _ in range(5):                                       # hasta 500 respuestas por hilo
+        p = {"part": "snippet", "parentId": padre, "maxResults": 100, "textFormat": "plainText", "key": k}
+        if token:
+            p["pageToken"] = token
+        try:
+            r = _get(f"{YT}/comments", p, intentos=1)
+        except ErrorAPI:
+            break
+        todo += r.get("items", [])
+        token = r.get("nextPageToken")
+        if not token:
+            break
+    return todo
 
 
 def _youtube_analytics(c, db, hoy):

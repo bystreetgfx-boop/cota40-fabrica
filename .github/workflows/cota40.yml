@@ -126,7 +126,10 @@ jobs:
 
       - name: Vídeo del día (solo si existe NUBE_EPISODIOS y toca)
         if: steps.que.outputs.montar == 'si' && (steps.que.outputs.tarea == 'episodio' || steps.que.outputs.tarea == 'respuestas')
-        run: python motor/antologia.py
+        run: |
+          antes=$(md5sum trabajo/antologia.json 2>/dev/null || true)
+          python motor/antologia.py
+          if [ "$antes" != "$(md5sum trabajo/antologia.json 2>/dev/null || true)" ]; then echo "RECIEN_PUBLICADO=1" >> "$GITHUB_ENV"; fi
 
       - name: Vigía del robot PZF (avisa si su cadena se para)
         if: always()
@@ -137,17 +140,20 @@ jobs:
         if: always()
         env:
           TAREA: ${{ steps.que.outputs.tarea }}
-        run: |
-          rm -f config.json
-          git config user.name "cota40-bot"
-          git config user.email "cota40-bot@users.noreply.github.com"
-          for r in trabajo/*.json trabajo/auto datos/bunker.db logs/*.log; do [ -e "$r" ] && git add -A "$r"; done
-          git commit -m "estado: $TAREA $(date +%F_%H%M)" || echo "sin cambios"
-          # reintenta y, si no logra guardar, la ejecución sale en ROJO. En el rebase gana lo que acaba de hacer el bot.
-          ok=0
-          for i in 1 2 3 4 5; do
-            if git pull --rebase -X theirs && git push; then ok=1; break; fi
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 10))
-          done
-          [ "$ok" = 1 ] || { echo "::error::No se pudo guardar el estado en el repositorio"; exit 1; }
+        run: bash herramientas/guardar_estado.sh
+
+      # el vídeo ya está publicado y guardado: hora y media contestando a los primeros que comentan
+      - name: Contestar comentarios tras publicar
+        if: env.RECIEN_PUBLICADO == '1'
+        continue-on-error: true
+        run: cd analista && python responder.py --rondas 90
+
+      - name: Guardar las respuestas
+        if: always() && env.RECIEN_PUBLICADO == '1'
+        env:
+          TAREA: respuestas
+        run: bash herramientas/guardar_estado.sh
+
+      - name: Borrar las claves de la máquina
+        if: always()
+        run: rm -f config.json

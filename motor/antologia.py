@@ -63,7 +63,9 @@ def guardar(e):
 # ======================= VOTOS =======================
 def voto(texto, a, b):
     """'A' o 'B' si el comentario dice una de las dos palabras (y no las dos)."""
-    t = (texto or "").lower()
+    t = (texto or "").lower().replace("’", "'")
+    for x, y in ((a, b), (b, a)):                 # «don't open it» es un voto a BURN, no a OPEN
+        t = re.sub(rf"\b(don'?t|do not|never|not|wouldn'?t)( ever| you)? {re.escape(x.lower())}\b", f" {y.lower()} ", t)
     hay = [k for k, w in (("A", a), ("B", b)) if re.search(rf"\b{re.escape(w.lower())}\b", t)]
     return hay[0] if len(hay) == 1 else None
 
@@ -221,6 +223,15 @@ def ya_salio_hoy(e, db):
     return False
 
 
+def _espera_contestando(segundos):
+    """Espera a la hora de publicar y, mientras, contesta comentarios. Para 15 min antes: nada puede retrasar el vídeo."""
+    fin = time.monotonic() + segundos
+    if segundos > 25 * 60:
+        import responder
+        responder.rondas(int(segundos / 60) - 25)
+    time.sleep(max(0, fin - time.monotonic()))
+
+
 def turno():
     if not INTERRUPTOR.exists():
         print("antología: publicación en pausa (no existe NUBE_EPISODIOS)")
@@ -250,7 +261,7 @@ def turno():
         log("publicación inmediata pedida a mano: no espero a la hora")
     elif espera > 0:
         log(f"listo «{g['title']}»; espero {espera / 60:.0f} min hasta las {PUBLICA:%H:%M}")
-        time.sleep(espera)
+        _espera_contestando(espera)
     if ahora().time() > CIERRA or ahora().date() != t.date():
         log(f"son las {ahora():%H:%M}: demasiado tarde, no publico hoy")
         return
