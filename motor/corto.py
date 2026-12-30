@@ -149,6 +149,8 @@ def escondites(planos, cor, total):
         if a < 2.8 or b - a < 0.8 or p["s"].get("question") or p["s"].get("twist") or b > total - BUCLE:
             continue
         pena = 5.0 if p["s"].get("move") in ("rise", "appear", "vanish", "enter", "cross", "blackout") else 0.0      # ahí ya pasa algo: solo si no hay otro
+        if any(e.get("tipo") == "ojos" for e in (p["s"].get("compose") or {}).get("elementos", [])):              # ya hay unos ojos verdes
+            pena += 4.0
         ih, iw = p["fondo"].shape[:2]
         M = _matriz(iw, ih, (z0 + z1) / 2, cx, cy, g0, 0, 0)
         im = cv2.warpAffine(p["fondo"], M, (W, H)).astype(np.float32).mean(2)
@@ -157,17 +159,17 @@ def escondites(planos, cor, total):
             im = np.where(cv2.dilate(fig, np.ones((90, 90), np.uint8)) > 60, 255, im)
         im = cv2.resize(im, (W // 10, H // 10), interpolation=cv2.INTER_AREA)
         caja = cv2.blur(im, (20, 9)) + 0.6 * cv2.blur(np.abs(im - cv2.blur(im, (20, 9))), (20, 9))
-        zona = caja[36:100, 17:88]
-        y, x = np.unravel_index(int(zona.argmin()), zona.shape)
-        px, py = (x + 17.5) * 10, (y + 36.5) * 10
-        sx, sy = cv2.invertAffineTransform(M) @ np.float32([px, py, 1])
-        cand.append((a, b, p, (float(sx), float(sy)), float(zona.min()) / 12 + pena))
+        for lado, x0 in ((0, 17), (1, 56)):                                                       # el mejor rincón de cada mitad
+            zona = caja[36:100, x0:x0 + 32]
+            y, x = np.unravel_index(int(zona.argmin()), zona.shape)
+            sx, sy = cv2.invertAffineTransform(M) @ np.float32([(x + x0 + 0.5) * 10, (y + 36.5) * 10, 1])
+            cand.append((a, b, p, (float(sx), float(sy)), float(zona.min()) / 12 + pena, lado))
     out = []
     for n, meta in enumerate((4.8, 9.5, giro + 0.62 * (planos[-1]["ini"] - giro))):                 # el segundo cae donde se iba la gente
         libres = [c for c in cand if all(c[0] >= o[1] + 1.0 or c[1] <= o[0] - 1.0 for o in out) and (not out or c[0] > out[-1][0])]
         if not libres:
             continue
-        a, b, p, xy, _ = min(libres, key=lambda c: abs(c[0] - meta) + c[4])
+        a, b, p, xy, _, previo = min(libres, key=lambda c: abs(c[0] - meta) + c[4] + (0 if not out else 2.0 * (c[5] == previo) + 3.0 * (c[2] is out[-1][2])))
         out.append((a + 0.10, min(b - 0.03, a + 1.45), p, xy, (44, 56, 72)[n]))                      # cada vez más cerca
     return out
 
@@ -601,7 +603,7 @@ def fotogramas(g, planos, cor, ev, golpes, total, ojos=()):
         vuelve = a > 0 and a >= total - BUCLE - 1e-6                     # ya enlaza con el fotograma 0
         libre = t < p["ini"] or (vuelve and cor[0][2] is not planos[0])  # gancho del segundo cero: la cabeza, siempre bajo el rótulo
         fondo, frente = p["fondo"], p["frente"]
-        an = animar(p, -1.0 if libre else t)
+        an = animar(p, -1.0 if libre else p["ini"] if vuelve else t)        # al enlazar, la figura está como en el fotograma 0
         ih, iw = fondo.shape[:2]
         M = _matriz(iw, ih, z, cx, cy, giro + tg, sx - ox * 0.35, sy - oy * 0.35, libre)
         img = cv2.warpAffine(fondo, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
