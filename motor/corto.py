@@ -275,19 +275,24 @@ def capa_gancho(texto, placa=VERDE, tinta=TINTA):
     return np.asarray(im.rotate(-2.2, resample=Image.BICUBIC))
 
 
-def capa_pregunta(q, placas=2):
-    """COMMENT / OPEN or BURN: dos placas grandes, nada más. Cada una cae cuando la voz la nombra."""
-    im = Image.new("RGBA", (W, 1000), (0, 0, 0, 0))
+def capa_pregunta(q):
+    """COMMENT / OPEN or BURN → (texto fijo, placa A, placa B). Las placas son carteles rectos, iguales que el del gancho."""
+    im = Image.new("RGBA", (W, 300), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.text((W / 2, 80), q["text"].upper(), font=_cabe(d, q["text"].upper(), 92, 780), fill=PAPEL + (255,), stroke_width=9,
            stroke_fill=TINTA + (255,), anchor="mm")
     d.text((W / 2, 215), "COMMENT", font=letra(120), fill=VERDE + (255,), stroke_width=11, stroke_fill=TINTA + (255,), anchor="mm")
-    for y, w, fondo, tinta in ((300, q["a"], VERDE, TINTA), (590, q["b"], PAPEL, TINTA))[:placas]:
-        d.rounded_rectangle([190, y, W - 190, y + 215], radius=22, fill=fondo + (255,), outline=TINTA + (255,), width=10)
-        d.text((W / 2, y + 108), w.upper(), font=_cabe(d, w.upper(), 200, 620), fill=tinta + (255,), anchor="mm")
-    if placas == 2:
-        d.text((W / 2, 552), "OR", font=letra(76), fill=PAPEL + (255,), stroke_width=9, stroke_fill=TINTA + (255,), anchor="mm")
-    return np.asarray(im)
+    placas = []
+    for w, fondo in ((q["a"], VERDE), (q["b"], PAPEL)):
+        pl = Image.new("RGBA", (W, 400), (0, 0, 0, 0))
+        d = ImageDraw.Draw(pl)
+        d.rectangle([190, 92, W - 190, 307], fill=fondo + (255,), outline=TINTA + (255,), width=10)
+        d.text((W / 2, 200), w.upper(), font=_cabe(d, w.upper(), 200, 620), fill=TINTA + (255,), anchor="mm")
+        placas.append(np.asarray(pl))
+    o = Image.new("RGBA", (W, 100), (0, 0, 0, 0))
+    d = ImageDraw.Draw(o)
+    d.text((W / 2, 50), "OR", font=letra(76), fill=PAPEL + (255,), stroke_width=9, stroke_fill=TINTA + (255,), anchor="mm")
+    return np.asarray(im), placas, np.asarray(o)
 
 
 def pega(img, capa, y, alfa=1.0, escala=1.0):
@@ -361,33 +366,47 @@ def _suave(x):
 
 
 def animar(p, t):
-    """Lo que hace la figura dentro del plano → dict(escala, x, y, giro, alfa, luz, apagon). x, y en fracciones de pantalla.
+    """Lo que hace la figura dentro del plano → dict(escala, x, y, giro, alfa, luz, apagon, atras). x, y en fracciones de pantalla.
+
+    Normas de movimiento (guías de LottieFiles y GSAP): nada se mueve a velocidad constante; lo que entra frena y lo que sale acelera;
+    antes de un movimiento grande hay un aviso pequeño (asoma, espera y sale); la figura respira aunque esté quieta; y cuando ella
+    actúa, el fondo se apaga un poco (atras) para que se la mire a ella.
 
     rise: se levanta desde abajo · appear / vanish: está o deja de estar tras un parpadeo a oscuras · approach / recede: viene o se va ·
     enter: entra de lado · cross: cruza el plano · sway: se mece · twitch: da tirones · flicker: la luz falla · blackout: se va la luz y
     solo queda lo verde (los ojos).  "at" (0-1) = cuándo pasa dentro del plano."""
     m = p["s"].get("move")
-    r = dict(escala=1.0, x=0.0, y=0.0, giro=0.0, alfa=1.0, luz=1.0, apagon=0.0)
-    if not m or t < p["ini"]:                                  # (en el gancho del segundo cero la figura sale entera)
+    r = dict(escala=1.0, x=0.0, y=0.0, giro=0.0, alfa=1.0, luz=1.0, apagon=0.0, atras=1.0)
+    if t < p["ini"]:                                  # (en el gancho del segundo cero la figura sale entera)
         return r
     u, s = (t - p["ini"]) / p["dur"], t - p["ini"]
+    r["escala"] = 1 + 0.007 * math.sin(s * 1.7)                # respira: casi no se ve, pero deja de parecer un recorte
+    if not m:
+        return r
     at = p["s"].get("at", 0.45)
     pasado = (u - at) * p["dur"]                               # segundos desde el momento clave
     lado = 1 if p["i"] % 2 else -1
     if m == "rise":
-        r["y"] = 0.62 * (1 - _suave(pasado / 0.9)) if u >= at else 0.62
+        r["y"] = 0.47 * (1 - _suave(pasado / 0.9)) if u >= at else 0.62 - 0.15 * _suave((pasado + 0.5) / 0.3)     # asoma, espera y se levanta
+        r["giro"] = 1.6 * math.sin(max(0.0, pasado) * 5) * math.exp(-max(0.0, pasado) * 2.2)                      # el cuerpo llega y aún se mece
+        r["atras"] = 1 - 0.28 * _suave(pasado / 0.9)
     elif m in ("appear", "vanish"):
         esta = u >= at
         r["alfa"] = float(esta if m == "appear" else not esta)
         r["luz"] = 0.12 if abs(pasado) < 0.07 else 1.0
     elif m == "approach":
-        r["escala"] = 1 + 0.42 * u ** 1.8
+        r["escala"] *= 1 + 0.42 * u ** 1.8
+        r["atras"] = 1 - 0.34 * u ** 1.5
     elif m == "recede":
-        r["escala"] = 1.30 - 0.30 * _suave(u)
+        r["escala"] *= 1.30 - 0.30 * _suave(u)
+        r["atras"] = 0.76 + 0.24 * _suave(u)
     elif m == "enter":
-        r["x"] = lado * 0.85 * (1 - _suave(pasado / 0.7)) if u >= at else lado * 0.85
+        r["x"] = lado * (0.50 * (1 - _suave(pasado / 0.7)) if u >= at else 0.85 - 0.35 * _suave((pasado + 0.5) / 0.3))
+        r["atras"] = 1 - 0.22 * _suave(pasado / 0.7)
     elif m == "cross":
-        r["x"] = lado * (0.9 - 1.8 * u)
+        v = 2 * u - 1                                          # entra deprisa, casi se para delante de ti y se va acelerando
+        r["x"] = -lado * 0.68 * math.copysign(abs(v) ** 1.6, v)
+        r["y"], r["giro"] = -0.010 * abs(math.sin(s * 6.5)), 0.9 * math.sin(s * 6.5)                              # pasos
     elif m == "sway":
         r["giro"] = 2.2 * math.sin(s * 2.4)
         r["x"] = 0.012 * math.sin(s * 2.4 + 0.6)
@@ -402,12 +421,23 @@ def animar(p, t):
     return r
 
 
+def sombra(mascara, detras, lado, escala):
+    """Sombra que la figura echa sobre lo que tiene detrás: cuanto más cerca de la cámara, más separada y más blanda.
+    A contraluz no hay sombra: sobre una puerta verde encendida la luz viene de atrás."""
+    m = cv2.resize(mascara, (W // 8, H // 8), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    m = cv2.warpAffine(m, np.float32([[1, 0, -lado * 6 * escala ** 2], [0, 1, 3 * escala ** 2]]), (W // 8, H // 8))
+    c = cv2.resize(detras, (W // 8, H // 8), interpolation=cv2.INTER_AREA).astype(np.float32)
+    luz = cv2.GaussianBlur(np.clip((c[..., 1] - c[..., 2] - 60) / 60, 0, 1), (0, 0), 3.0)
+    return cv2.resize(cv2.GaussianBlur(m, (0, 0), 3.2 * escala) * (1 - luz), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+
+
 def fotogramas(g, planos, cor, ev, golpes, total):
     vin, cen, marco = _vineta(), Ceniza(), _marco()
-    subs = [(a, b, [capa_sub(p, k + 1) for k in range(len(p))], ts) for a, b, p, ts in ev]
+    subs = [(a, b, [capa_sub(p, k + 1) for k in range(len(p))], ts, next((x for x, w in zip(ts, p) if w[1]), None))
+            for a, b, p, ts in ev]
     gancho = capa_gancho(g["hook_text"])
     q = next((p for p in planos if p["s"].get("question")), None)
-    preg = [capa_pregunta(q["s"]["question"], k) for k in range(3)] if q else None
+    preg = capa_pregunta(q["s"]["question"]) if q else None
     caen = tiempos_pregunta(q) if q else []
     fin_gancho = min(2.6, planos[0]["ini"] + planos[0]["dur"])
     giro_t = next((p["ini"] for p in planos if p["s"].get("twist")), -9)
@@ -446,7 +476,8 @@ def fotogramas(g, planos, cor, ev, golpes, total):
             M2[1, 2] += an["y"] * H
             fr = cv2.warpAffine(frente, M2, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
             m = fr[..., 3:].astype(np.float32) / 255 * an["alfa"]
-            img = (img * (1 - m) + fr[..., :3] * m).astype(np.uint8)
+            som = sombra(fr[..., 3], img, lado, an["escala"]) * an["alfa"]
+            img = (img * ((1 - 0.5 * som) * an["atras"]) * (1 - m) + fr[..., :3] * m).astype(np.uint8)
         elif z < 1.6:                                                   # sin personajes: marco cercano que cruza más deprisa
             mm = marco if lado > 0 else marco[:, ::-1]
             d = int(-lado * (150 + 260 * f * (1 if p["i"] % 2 else -1) * 0.5 + sx * 3000))
@@ -473,14 +504,20 @@ def fotogramas(g, planos, cor, ev, golpes, total):
         if t < fin_gancho:                                              # gancho ya puesto en el fotograma 0
             pega(img, gancho, 260, min(1.0, (fin_gancho - t) / 0.15), 1.0 + 0.10 * max(0.0, 1 - t / 0.14))
         if en_q:
-            hay = sum(x <= t for x in caen)
-            lt = t - ([q["ini"]] + caen)[hay]
-            pega(img, preg[hay], 400, 1.0, 1.0 + 0.07 * max(0.0, 1 - lt / 0.16) ** 2)
+            pega(img, preg[0], 400, 1.0, 1.0 + 0.07 * (1 - _suave((t - q["ini"]) / 0.2)))
+            for n, x in enumerate(caen):                                # cae solo la placa que se nombra; la otra no se mueve
+                if t >= x:
+                    if n:
+                        pega(img, preg[2], 902, min(1.0, (t - x) / 0.1))
+                    pega(img, preg[1][n], 608 + 290 * n, min(1.0, (t - x) / 0.06), 1.0 + 0.24 * (1 - _suave((t - x) / 0.2)))
         else:
-            for s0, s1, cs, ts in subs:
+            for s0, s1, cs, ts, clave in subs:
                 if s0 <= t < s1:
                     c = cs[max(0, sum(x <= t + 0.03 for x in ts) - 1)]
-                    pega(img, c, SUB_Y - 130, 1.0, 0.86 + 0.14 * min(1.0, (t - s0) / 0.09 + 0.25))
+                    esc = 0.86 + 0.14 * _suave((t - s0) / 0.13 + 0.25)
+                    if clave is not None and t + 0.03 >= clave:         # la palabra que importa pega al decirse y se asienta
+                        esc += 0.075 * (1 - _suave((t + 0.03 - clave) / 0.26))
+                    pega(img, c, SUB_Y - 130, 1.0, esc)
                     break
         yield img
 
