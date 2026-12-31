@@ -12,6 +12,24 @@
         "BURN"
       ],
       "built_on": null,
+      "source": "a mano",
+      "votes": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "en_05",
+      "title": "This bunker was never built to keep us safe",
+      "hook": "IT'S NOT A SHELTER",
+      "date": "2026-12-31T20:03+01:00",
+      "youtube": "rcKl-Zf2x6o",
+      "duration": 30.4,
+      "words": [
+        "DIG",
+        "RUN"
+      ],
+      "built_on": "OPEN",
       "source": "a mano"
     }
   ]
