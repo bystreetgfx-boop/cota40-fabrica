@@ -30,6 +30,24 @@
         "RUN"
       ],
       "built_on": "OPEN",
+      "source": "a mano",
+      "votes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "en_02",
+      "title": "We counted the people in the bunker twice",
+      "hook": "ONE TOO MANY",
+      "date": "2027-01-01T19:30+01:00",
+      "youtube": "0wFaT7WDHgY",
+      "duration": 26.2,
+      "words": [
+        "COUNT",
+        "HIDE"
+      ],
+      "built_on": null,
       "source": "a mano"
     }
   ]
