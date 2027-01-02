@@ -48,6 +48,24 @@
         "HIDE"
       ],
       "built_on": null,
+      "source": "a mano",
+      "votes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "en_03",
+      "title": "The phone in the bunker has no cable",
+      "hook": "DON'T ANSWER IT",
+      "date": "2027-01-02T19:30+01:00",
+      "youtube": "yZwxJHWians",
+      "duration": 30.5,
+      "words": [
+        "ANSWER",
+        "HIDE"
+      ],
+      "built_on": null,
       "source": "a mano"
     }
   ]

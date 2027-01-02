@@ -1,0 +1,181 @@
+{
+  "id": "en_03",
+  "title": "The phone in the bunker has no cable",
+  "hook_text": "DON'T ANSWER IT",
+  "description": "The shelter phone was cut off in 1986. Tonight it rings, and the voice on the line knows what happens next. Would you answer or hide?",
+  "pinned": "Be honest: ANSWER or HIDE? The most voted word starts the next story 👇",
+  "cover": {
+    "shot": 0,
+    "text": "IT HAS NO CABLE"
+  },
+  "source": "a mano",
+  "shots": [
+    {
+      "image": "telefono",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "This phone has been *dead* for forty years.",
+          "mood": "tense"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "timbre",
+          "at": 0,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "image": "telefono_colgando",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "No cable. I *checked*. And it's ringing.",
+          "mood": "normal"
+        }
+      ]
+    },
+    {
+      "image": "pasillo",
+      "voice": [
+        {
+          "who": "line",
+          "text": "Listen. In ten seconds the lights go out.",
+          "mood": "normal"
+        },
+        {
+          "who": "narrator",
+          "text": "It was *my* voice.",
+          "mood": "slow"
+        }
+      ]
+    },
+    {
+      "image": "pasillo_apagado",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Ten seconds later, the lights went *out*.",
+          "mood": "tense"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_grave",
+          "at": -0.7,
+          "vol": 0.9
+        }
+      ],
+      "move": "flicker"
+    },
+    {
+      "image": "puerta_pies",
+      "voice": [
+        {
+          "who": "line",
+          "text": "Now it's standing at the door. *Don't* breathe.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "pasos",
+          "at": 0,
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "image": "palanca",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "I held my breath. Something *sniffed* the air, and left.",
+          "mood": "whisper"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "aranazo",
+          "at": 0.8,
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "image": "tunel",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "How do I survive this? I asked.",
+          "mood": "normal"
+        },
+        {
+          "who": "line",
+          "text": "You *don't*. I'm calling to keep you still.",
+          "mood": "slow"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "golpe_metal",
+          "at": -0.7,
+          "vol": 0.9
+        }
+      ],
+      "twist": true
+    },
+    {
+      "compose": {
+        "fondo": "pozo_dentro",
+        "elementos": [
+          {
+            "tipo": "ojos",
+            "x": 0.5,
+            "y": 0.5,
+            "tam": 0.34
+          }
+        ],
+        "ceniza": true
+      },
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "Behind me, something started to *breathe*.",
+          "mood": "whisper"
+        }
+      ],
+      "sounds": [
+        {
+          "s": "susurro",
+          "at": 0,
+          "vol": 0.6
+        }
+      ],
+      "move": "blackout",
+      "at": 0.35
+    },
+    {
+      "image": "mano_volante",
+      "voice": [
+        {
+          "who": "narrator",
+          "text": "It's ringing again. Comment *answer*... or *hide*.",
+          "mood": "normal"
+        }
+      ],
+      "sounds": [],
+      "question": {
+        "text": "IT RINGS AGAIN",
+        "a": "ANSWER",
+        "b": "HIDE"
+      },
+      "pause": 1.0
+    }
+  ],
+  "serves": [
+    "ANSWER"
+  ]
+}
